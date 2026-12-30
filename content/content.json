@@ -1,0 +1,4613 @@
+[
+  {
+    "id": "motor",
+    "name": "Induction motor",
+    "domain": "Electrical",
+    "description": "Trace heat and vibration through the motor frame, cooling fan and end support.",
+    "view": [
+      1.3,
+      0.7,
+      1.6
+    ],
+    "path": "../../outputs/Inspected models/03 Induction motor - 66b2ea9e.glb",
+    "parts": [
+      {
+        "name": "Motor frame",
+        "info": "The ribbed shell carries the internal electromagnetic assembly and sheds heat to the air.",
+        "meshes": [
+          5
+        ]
+      },
+      {
+        "name": "Cooling fan",
+        "info": "This rear fan moves air across the cooling fins. Isolate it to inspect its blade pattern.",
+        "meshes": [
+          1
+        ]
+      },
+      {
+        "name": "Drive end plate",
+        "info": "This annular plate supports the shaft at the drive end and helps maintain alignment.",
+        "meshes": [
+          2
+        ]
+      },
+      {
+        "name": "Frame fasteners",
+        "info": "The fasteners clamp the end housings to the motor frame.",
+        "meshes": [
+          3
+        ]
+      },
+      {
+        "name": "Cable entry",
+        "info": "This gland supports the supply cable at the terminal box.",
+        "meshes": [
+          4
+        ]
+      },
+      {
+        "name": "Identification plate",
+        "info": "The rating plate identifies the motor and normally lists its operating limits.",
+        "meshes": [
+          0
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Loose cooling fan hub",
+        "complaint": "The motor reaches operating speed but develops a heat warning during sustained work.",
+        "part": "Cooling fan",
+        "cause": "Slip at the hub lets the shaft spin faster than the cooling fan. The weak airflow explains why heat builds up.",
+        "why_keywords": [
+          "fan",
+          "slip",
+          "airflow"
+        ],
+        "tests": [
+          [
+            "Compare phase currents",
+            "Current log",
+            3,
+            "The three phase currents are balanced.",
+            "The three phase currents are balanced.",
+            false
+          ],
+          [
+            "Compare rotation markers",
+            "Slow-motion replay",
+            6,
+            "The fan hub slips relative to the shaft marker.",
+            "Both markers turn together.",
+            true
+          ],
+          [
+            "Inspect frame mounting",
+            "Mounting survey",
+            7,
+            "The feet remain seated through the run.",
+            "The feet remain seated through the run.",
+            false
+          ],
+          [
+            "Compare cooling airflow",
+            "Airflow trace",
+            4,
+            "Air movement across the fins falls at steady shaft speed.",
+            "Air movement remains steady.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Drive-end bearing wear",
+        "complaint": "A rough rumble continues while the disconnected motor coasts to a stop.",
+        "part": "Drive end plate",
+        "cause": "Vibration follows shaft speed after power is removed. Pits in the drive-end bearing race explain the repeating impacts.",
+        "why_keywords": [
+          "bearing",
+          "race",
+          "vibration"
+        ],
+        "tests": [
+          [
+            "Inspect the bearing track",
+            "Maintenance image",
+            5,
+            "Pits break the running surface of the drive-end bearing race.",
+            "The race has a continuous smooth track.",
+            true
+          ],
+          [
+            "Locate vibration on coastdown",
+            "Vibration map",
+            2,
+            "Repeated impacts concentrate at the drive end and slow with the shaft.",
+            "Both end supports run smoothly.",
+            true
+          ],
+          [
+            "Compare winding temperatures",
+            "Thermal record",
+            5,
+            "The phase temperatures are even.",
+            "The phase temperatures are even.",
+            false
+          ],
+          [
+            "Check external load",
+            "Coupling log",
+            2,
+            "The driven machine was disengaged for the recorded coastdown.",
+            "The driven machine was disengaged for the recorded coastdown.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Loose frame fasteners",
+        "complaint": "A metallic buzz appears during acceleration and fades once the motor reaches speed.",
+        "part": "Frame fasteners",
+        "cause": "The end housing moves relative to the frame. Loose fasteners let the joint vibrate during acceleration.",
+        "why_keywords": [
+          "frame",
+          "joint",
+          "loose"
+        ],
+        "tests": [
+          [
+            "Compare joint condition",
+            "Clamp inspection",
+            4,
+            "The frame fasteners beside the moving seam are loose.",
+            "All fasteners hold the joint closed.",
+            true
+          ],
+          [
+            "Review phase balance",
+            "Current record",
+            6,
+            "Each phase follows the same load pattern.",
+            "Each phase follows the same load pattern.",
+            false
+          ],
+          [
+            "Compare fan speed",
+            "Speed replay",
+            2,
+            "The fan stays in step with the shaft.",
+            "The fan stays in step with the shaft.",
+            false
+          ],
+          [
+            "Locate movement",
+            "Slow-motion video",
+            3,
+            "The housing seam opens and closes slightly during the buzz.",
+            "The two sides of the seam move together.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Loose supply cable gland",
+        "complaint": "The supply cable moves at the terminal box whenever the machine vibrates.",
+        "part": "Cable entry",
+        "cause": "The terminal box remains fixed while the cable jacket slides through the entry. Lost grip at the gland leaves the cable unsupported.",
+        "why_keywords": [
+          "cable",
+          "gland",
+          "grip"
+        ],
+        "tests": [
+          [
+            "Inspect the entry clamp",
+            "Inspection photo",
+            5,
+            "The gland has a visible gap around the jacket and no grip on the cable.",
+            "The gland sits evenly against the jacket.",
+            true
+          ],
+          [
+            "Review cooling flow",
+            "Airflow chart",
+            4,
+            "Air moves evenly over the frame.",
+            "Air moves evenly over the frame.",
+            false
+          ],
+          [
+            "Compare cable and box motion",
+            "Motion replay",
+            3,
+            "The cable shifts relative to the terminal box as the frame moves.",
+            "The cable and terminal box move together.",
+            true
+          ],
+          [
+            "Compare bearing vibration",
+            "Bearing history",
+            7,
+            "Both bearing signatures are smooth.",
+            "Both bearing signatures are smooth.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Cooling fins obstructed",
+        "complaint": "The fan turns normally, but one side of the machine stays much hotter than the other.",
+        "part": "Motor frame",
+        "cause": "The hot zone follows the blocked channels between the cooling fins. Lint prevents air from carrying heat away from the motor frame.",
+        "why_keywords": [
+          "fins",
+          "air",
+          "heat"
+        ],
+        "tests": [
+          [
+            "Compare fin passages",
+            "Air path inspection",
+            4,
+            "Packed lint fills the hot channels while the opposite side is open.",
+            "Air can pass between all cooling fins.",
+            true
+          ],
+          [
+            "Review coupling response",
+            "Motion chart",
+            5,
+            "The driven equipment follows the shaft.",
+            "The driven equipment follows the shaft.",
+            false
+          ],
+          [
+            "Inspect plate seating",
+            "Mounting photo",
+            1,
+            "The identification plate lies flush.",
+            "The identification plate lies flush.",
+            false
+          ],
+          [
+            "Locate the heating pattern",
+            "Thermal image",
+            2,
+            "Heat concentrates along adjacent frame ribs on one side.",
+            "Heat disperses evenly along the ribs.",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac",
+    "name": "Split air conditioner",
+    "domain": "Climate control",
+    "description": "Compare indoor air delivery with heat rejection at the outdoor unit.",
+    "view": [
+      -0.7,
+      0.5,
+      2
+    ],
+    "path": "../../outputs/Sketchfab originals/3d_air_conditioner_ac_-_mid_poly.glb",
+    "parts": [
+      {
+        "name": "Outdoor unit",
+        "info": "The outdoor case houses the condenser and compressor. Its side intake admits outdoor air.",
+        "meshes": [
+          0,
+          1,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "name": "Outdoor fan",
+        "info": "The fan draws air through the outdoor heat exchanger and expels it through the guard.",
+        "meshes": [
+          2,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      {
+        "name": "Fan guard",
+        "info": "This grille protects the fan opening while allowing air to leave the unit.",
+        "meshes": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "name": "Mounting brackets",
+        "info": "These brackets support the outdoor unit and transmit its vibration to the mounting surface.",
+        "meshes": [
+          29
+        ]
+      },
+      {
+        "name": "Indoor unit",
+        "info": "The indoor case houses a return filter, evaporator, blower and condensate collection path.",
+        "meshes": [
+          33,
+          36
+        ]
+      },
+      {
+        "name": "Discharge louvres",
+        "info": "The outlet vanes direct cooled air into the room. Their position changes the distribution of the air.",
+        "meshes": [
+          34,
+          35,
+          37,
+          38,
+          39
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Obstructed outdoor guard",
+        "complaint": "The room cools briefly, then the unit struggles on warm afternoons.",
+        "part": "Fan guard",
+        "cause": "The outdoor fan turns normally but debris restricts the guard. Poor airflow limits heat rejection.",
+        "why_keywords": [
+          "guard",
+          "airflow",
+          "debris"
+        ],
+        "tests": [
+          [
+            "Review condensate flow",
+            "Drain monitor",
+            4,
+            "Water drains without pooling.",
+            "Water drains without pooling.",
+            false
+          ],
+          [
+            "Review room demand",
+            "Controller log",
+            1,
+            "The room calls for steady cooling.",
+            "The room calls for steady cooling.",
+            false
+          ],
+          [
+            "Locate the flow restriction",
+            "Inspection image",
+            6,
+            "A mat of leaves covers the outlet guard. The intake is clear.",
+            "Both faces are clear.",
+            true
+          ],
+          [
+            "Compare outdoor fan and air speed",
+            "Flow replay",
+            3,
+            "The fan holds speed while airflow at the outlet stays weak.",
+            "Outlet airflow rises with fan speed.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Stuck outlet louvre",
+        "complaint": "The room stays warm at desk height while the ceiling area becomes cold.",
+        "part": "Discharge louvres",
+        "cause": "The unit supplies cold air, but the outlet louvre stays in one position. The air reaches only part of the room.",
+        "why_keywords": [
+          "louvre",
+          "air",
+          "position"
+        ],
+        "tests": [
+          [
+            "Trace air distribution",
+            "Room airflow map",
+            4,
+            "Cold air stays along the ceiling through the entire swing cycle.",
+            "The cold air changes direction across the room.",
+            true
+          ],
+          [
+            "Compare outdoor conditions",
+            "Weather record",
+            2,
+            "Outdoor temperature stays steady.",
+            "Outdoor temperature stays steady.",
+            false
+          ],
+          [
+            "Compare vane angle to request",
+            "Outlet camera",
+            5,
+            "The swing request changes while the horizontal louvre remains fixed.",
+            "The louvre follows the swing request.",
+            true
+          ],
+          [
+            "Review the drain tray",
+            "Inspection image",
+            6,
+            "The tray is draining normally.",
+            "The tray is draining normally.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Outdoor fan imbalance",
+        "complaint": "A pulsing noise develops whenever the outdoor fan starts. The indoor blower is quiet.",
+        "part": "Outdoor fan",
+        "cause": "The pulse follows each fan revolution. The missing blade tip creates an imbalance in the outdoor rotor.",
+        "why_keywords": [
+          "fan",
+          "blade",
+          "imbalance"
+        ],
+        "tests": [
+          [
+            "Check room sensor",
+            "Controller record",
+            3,
+            "The room sensor agrees with the independent reference.",
+            "The room sensor agrees with the independent reference.",
+            false
+          ],
+          [
+            "Check mounting surfaces",
+            "Support survey",
+            6,
+            "The brackets remain seated against the wall.",
+            "The brackets remain seated against the wall.",
+            false
+          ],
+          [
+            "Compare blade outlines",
+            "Profile overlay",
+            6,
+            "One blade is missing its outer tip.",
+            "All outdoor blades match the reference outline.",
+            true
+          ],
+          [
+            "Synchronise sound and motion",
+            "Rotation replay",
+            3,
+            "Each pulse coincides with the same outdoor fan position.",
+            "No pulse follows the fan position.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Indoor drain obstruction",
+        "complaint": "Water drips from the indoor casing after cooling has run for a while.",
+        "part": "Indoor unit",
+        "cause": "An obstruction at the indoor tray outlet stops the water from reaching the drain. Condensate accumulates until it spills over the tray.",
+        "why_keywords": [
+          "drain",
+          "tray",
+          "obstruction"
+        ],
+        "tests": [
+          [
+            "Locate the break in flow",
+            "Drain path image",
+            5,
+            "Debris blocks the tray outlet inside the indoor unit.",
+            "The tray outlet is clear.",
+            true
+          ],
+          [
+            "Inspect louvre travel",
+            "Motion replay",
+            7,
+            "The vanes complete their sweep.",
+            "The vanes complete their sweep.",
+            false
+          ],
+          [
+            "Compare water collection and discharge",
+            "Drain history",
+            2,
+            "Tray level rises but almost no water reaches the discharge.",
+            "Discharge increases as condensate collects.",
+            true
+          ],
+          [
+            "Check fan speed outdoors",
+            "Fan record",
+            4,
+            "The outdoor fan follows the cooling request.",
+            "The outdoor fan follows the cooling request.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Outdoor bracket movement",
+        "complaint": "A low buzz can be heard through the wall during operation. Cooling remains normal.",
+        "part": "Mounting brackets",
+        "cause": "The outdoor casing and wall move differently across one support. The loose bracket amplifies vibration at the building connection.",
+        "why_keywords": [
+          "bracket",
+          "vibration",
+          "wall"
+        ],
+        "tests": [
+          [
+            "Check discharge direction",
+            "Indoor camera",
+            2,
+            "The outlet vane follows the selected angle.",
+            "The outlet vane follows the selected angle.",
+            false
+          ],
+          [
+            "Trace structural vibration",
+            "Motion map",
+            4,
+            "The strongest motion occurs at one wall attachment rather than at the fan hub.",
+            "The two wall attachments move uniformly.",
+            true
+          ],
+          [
+            "Inspect the drain trend",
+            "Water monitor",
+            3,
+            "The indoor tray drains normally.",
+            "The indoor tray drains normally.",
+            false
+          ],
+          [
+            "Compare bracket surfaces",
+            "Inspection replay",
+            5,
+            "A gap opens between one loose bracket and the wall with each buzz.",
+            "Both brackets remain seated.",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "transformer",
+    "name": "Dry-type transformer",
+    "domain": "Electrical",
+    "description": "Compare the three phases and locate the terminals, coils and cooling paths.",
+    "view": [
+      0.8,
+      0.72,
+      2
+    ],
+    "path": "../../outputs/Sketchfab originals/-dry_type_distribution_transformer.glb",
+    "parts": [
+      {
+        "name": "Coil assembly",
+        "info": "The phase windings surround the core. Air carries heat away from the winding surfaces.",
+        "meshes": [
+          18,
+          25,
+          26,
+          27
+        ]
+      },
+      {
+        "name": "Terminal insulators",
+        "info": "Ribbed insulating supports separate conductive fittings from the frame.",
+        "meshes": [
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          33,
+          34,
+          35
+        ]
+      },
+      {
+        "name": "Phase connections",
+        "info": "The phase links and terminal fittings connect the windings to the external circuit.",
+        "meshes": [
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      {
+        "name": "Instrument housing",
+        "info": "This side box contains the monitoring interface. A displayed warning needs independent confirmation.",
+        "meshes": [
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "name": "Cooling assemblies",
+        "info": "The lower ventilation assemblies distribute cooling air below the coils.",
+        "meshes": [
+          0,
+          1,
+          2,
+          6,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "Support frame",
+        "info": "The upper clamps and foot rails hold the transformer assembly in position.",
+        "meshes": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          36,
+          37
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Resistive phase joint",
+        "complaint": "A thermal warning appears only when the building load rises.",
+        "part": "Phase connections",
+        "cause": "Heat concentrated at one joint and a voltage drop across it point to extra contact resistance in the phase connection.",
+        "why_keywords": [
+          "joint",
+          "heat",
+          "resistance"
+        ],
+        "tests": [
+          [
+            "Compare joint losses",
+            "Voltage drop record",
+            6,
+            "The voltage drop is concentrated across the heated connection.",
+            "No connection has an unusual drop.",
+            true
+          ],
+          [
+            "Compare phase temperatures",
+            "Thermal image",
+            3,
+            "One phase link is hot while the other links stay cool.",
+            "The phase links have similar temperatures.",
+            true
+          ],
+          [
+            "Check fan status",
+            "Cooling log",
+            2,
+            "The fans follow the cooling request.",
+            "The fans follow the cooling request.",
+            false
+          ],
+          [
+            "Review enclosure motion",
+            "Vibration log",
+            7,
+            "The frame remains steady.",
+            "The frame remains steady.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Cooling blower stall",
+        "complaint": "The coils warm unusually quickly during a routine peak-load period.",
+        "part": "Cooling assemblies",
+        "cause": "The lower blower receives a run request but stays still. The loss of airflow lets heat build up in the coil above it.",
+        "why_keywords": [
+          "blower",
+          "airflow",
+          "heat"
+        ],
+        "tests": [
+          [
+            "Compare ventilation paths",
+            "Airflow map",
+            3,
+            "Air barely moves above one lower blower while neighbouring sections have normal flow.",
+            "All lower channels distribute air.",
+            true
+          ],
+          [
+            "Compare phase loading",
+            "Load summary",
+            2,
+            "The phases carry similar loads.",
+            "The phases carry similar loads.",
+            false
+          ],
+          [
+            "Review individual blowers",
+            "Rotation log",
+            5,
+            "One blower remains still despite an active drive request.",
+            "All blowers rotate on demand.",
+            true
+          ],
+          [
+            "Review base alignment",
+            "Survey report",
+            8,
+            "The rails remain aligned.",
+            "The rails remain aligned.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Temperature channel offset",
+        "complaint": "A high-temperature alert appears immediately after a long shutdown, before the first load is applied.",
+        "part": "Instrument housing",
+        "cause": "The displayed temperature differs from the independent reading even at rest. A reference input reproduces the offset inside the monitoring unit.",
+        "why_keywords": [
+          "temperature",
+          "reference",
+          "offset"
+        ],
+        "tests": [
+          [
+            "Compare cold readings",
+            "Thermal comparison",
+            2,
+            "The display reads hot while the coils and room air are at similar temperatures.",
+            "Display and independent readings agree.",
+            true
+          ],
+          [
+            "Review incoming supply",
+            "Supply log",
+            4,
+            "Supply quality is stable.",
+            "Supply quality is stable.",
+            false
+          ],
+          [
+            "Trace the reference signal",
+            "Instrument self-test",
+            4,
+            "A known reference at the monitor input is displayed with the same positive offset.",
+            "The monitor displays the reference correctly.",
+            true
+          ],
+          [
+            "Review coil supports",
+            "Inspection record",
+            6,
+            "The support clamps show no movement.",
+            "The support clamps show no movement.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Damaged terminal insulation",
+        "complaint": "A monitoring system reports a local insulation anomaly after damp weather.",
+        "part": "Terminal insulators",
+        "cause": "The discharge clusters around one terminal. A crack in the insulator interrupts the protective surface at that location.",
+        "why_keywords": [
+          "insulator",
+          "crack",
+          "discharge"
+        ],
+        "tests": [
+          [
+            "Locate the discharge",
+            "Recorded acoustic scan",
+            3,
+            "Activity is concentrated at one upper terminal support.",
+            "No local source stands out.",
+            true
+          ],
+          [
+            "Compare support loads",
+            "Frame survey",
+            6,
+            "The base seats evenly.",
+            "The base seats evenly.",
+            false
+          ],
+          [
+            "Compare insulating surfaces",
+            "Inspection archive",
+            7,
+            "A crack crosses the ribs of the insulator at the recorded position.",
+            "The insulating ribs are continuous.",
+            true
+          ],
+          [
+            "Review cooling demand",
+            "Fan log",
+            1,
+            "Airflow follows the controller request.",
+            "Airflow follows the controller request.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Winding continuity loss",
+        "complaint": "One secondary phase has stopped supplying its load while the other phases still respond.",
+        "part": "Coil assembly",
+        "cause": "The supply is present at the primary and the external links are continuous. An open path within the secondary winding interrupts that phase.",
+        "why_keywords": [
+          "winding",
+          "open",
+          "phase"
+        ],
+        "tests": [
+          [
+            "Review transformer movement",
+            "Mount survey",
+            8,
+            "The base has not shifted.",
+            "The base has not shifted.",
+            false
+          ],
+          [
+            "Compare input and output",
+            "Phase record",
+            4,
+            "All primary phases are present, but one secondary phase delivers no current to its connected load.",
+            "All secondary phases respond to their loads.",
+            true
+          ],
+          [
+            "Locate the interrupted path",
+            "Winding report",
+            7,
+            "The external links are continuous. The affected secondary winding has an open path.",
+            "Every winding and link has continuity.",
+            true
+          ],
+          [
+            "Review airflow",
+            "Ventilation record",
+            5,
+            "Air reaches each coil bank.",
+            "Air reaches each coil bank.",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lathe",
+    "name": "Centre lathe",
+    "domain": "Machining",
+    "description": "Trace a turned surface back to workholding, support, cutting tool and feed motion.",
+    "view": [
+      0.8,
+      0.7,
+      2
+    ],
+    "path": "../../outputs/Inspected models/06 Lathe - ff59679a.glb",
+    "parts": [
+      {
+        "name": "Bed and base",
+        "info": "The bed provides a common reference for the carriage and tailstock. Its supports keep the ways aligned.",
+        "meshes": [
+          0,
+          1,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "name": "Tailstock",
+        "info": "The adjustable centre supports the free end of long work and must align with the spindle.",
+        "meshes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "name": "Chuck and spindle",
+        "info": "The spindle turns the chuck, whose jaws hold the work on the rotational axis.",
+        "meshes": [
+          43,
+          44,
+          45,
+          49
+        ]
+      },
+      {
+        "name": "Headstock drive",
+        "info": "The motor and speed controls supply rotation to the main spindle.",
+        "meshes": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      {
+        "name": "Tool slide",
+        "info": "The tool post and slide locate the cutting edge relative to the rotating work.",
+        "meshes": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          32
+        ]
+      },
+      {
+        "name": "Carriage and feed",
+        "info": "The carriage travels along the bed. The apron controls how feed motion reaches the saddle.",
+        "meshes": [
+          2,
+          3,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      {
+        "name": "Steady rest",
+        "info": "This additional support restrains deflection away from the chuck.",
+        "meshes": [
+          48
+        ]
+      },
+      {
+        "name": "Workstation fittings",
+        "info": "The work light, panel and accessory surfaces surround the cutting area.",
+        "meshes": [
+          16,
+          17,
+          18,
+          46,
+          47,
+          50
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Tailstock offset",
+        "complaint": "A long test bar turns out wider at one end than the other.",
+        "part": "Tailstock",
+        "cause": "The taper appears between centres. The lateral offset at the tailstock puts the bar axis at an angle to carriage travel.",
+        "why_keywords": [
+          "taper",
+          "tailstock",
+          "offset"
+        ],
+        "tests": [
+          [
+            "Inspect the tool edge",
+            "Tool image",
+            6,
+            "The edge is intact.",
+            "The edge is intact.",
+            false
+          ],
+          [
+            "Review centre alignment",
+            "Alignment chart",
+            5,
+            "The tailstock centre sits to one side of the spindle axis.",
+            "The centres share one axis.",
+            true
+          ],
+          [
+            "Compare reference cuts",
+            "Inspection log",
+            2,
+            "Only the bar supported between centres shows a taper.",
+            "The two reference cuts are parallel.",
+            true
+          ],
+          [
+            "Review feed selection",
+            "Gear chart",
+            3,
+            "The selected feed matches the job record.",
+            "The selected feed matches the job record.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Uneven chuck seating",
+        "complaint": "A short workpiece runs eccentrically each time it is clamped.",
+        "part": "Chuck and spindle",
+        "cause": "The spindle turns true but the high spot follows one chuck jaw. Debris on that jaw pushes the work off the spindle axis.",
+        "why_keywords": [
+          "jaw",
+          "debris",
+          "chuck"
+        ],
+        "tests": [
+          [
+            "Review feed speed",
+            "Feed record",
+            2,
+            "The feed follows its setting.",
+            "The feed follows its setting.",
+            false
+          ],
+          [
+            "Compare reference surfaces",
+            "Runout chart",
+            3,
+            "The spindle reference turns true, but the clamped bar moves off centre.",
+            "Both surfaces run true.",
+            true
+          ],
+          [
+            "Inspect the jaw contacts",
+            "Contact image",
+            5,
+            "A trapped chip lifts the bar away from one chuck jaw.",
+            "All jaw contacts lie flat.",
+            true
+          ],
+          [
+            "Inspect tailstock position",
+            "Setup photo",
+            2,
+            "The tailstock is clear of the short workpiece.",
+            "The tailstock is clear of the short workpiece.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Tool post movement",
+        "complaint": "A turned diameter changes abruptly halfway through a cut, leaving a visible step.",
+        "part": "Tool slide",
+        "cause": "The slide position is steady. Movement of the tool under its clamp changes the cutting radius and leaves a step.",
+        "why_keywords": [
+          "tool",
+          "clamp",
+          "movement"
+        ],
+        "tests": [
+          [
+            "Inspect the chip tray",
+            "Workstation image",
+            3,
+            "The tray is clear of the moving carriage.",
+            "The tray is clear of the moving carriage.",
+            false
+          ],
+          [
+            "Review edge position",
+            "Tool camera",
+            6,
+            "Witness marks show the tool slipping under its clamp as cutting load rises.",
+            "The tool stays fixed in its holder.",
+            true
+          ],
+          [
+            "Compare slide and surface",
+            "Travel chart",
+            2,
+            "The surface step appears while slide position remains steady.",
+            "The surface tracks the slide position.",
+            true
+          ],
+          [
+            "Compare spindle speed",
+            "Speed history",
+            1,
+            "Spindle speed is steady.",
+            "Spindle speed is steady.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Feed mechanism backlash",
+        "complaint": "After a change of direction the handwheel turns briefly before the carriage begins to move.",
+        "part": "Carriage and feed",
+        "cause": "Clearance in the feed mechanism absorbs the first part of each reversal. The delay follows direction changes rather than spindle rotation.",
+        "why_keywords": [
+          "feed",
+          "clearance",
+          "reversal"
+        ],
+        "tests": [
+          [
+            "Trace reversal response",
+            "Travel overlay",
+            3,
+            "Carriage motion pauses after reversal but then proceeds smoothly.",
+            "The carriage follows the handwheel immediately.",
+            true
+          ],
+          [
+            "Inspect the chuck jaws",
+            "Contact report",
+            6,
+            "The work remains centred.",
+            "The work remains centred.",
+            false
+          ],
+          [
+            "Inspect feed engagement",
+            "Mechanism replay",
+            4,
+            "The feed screw turns through excess clearance before the nut begins to travel.",
+            "The nut follows the screw through reversal.",
+            true
+          ],
+          [
+            "Review motor current",
+            "Drive record",
+            3,
+            "Current follows the normal pattern.",
+            "Current follows the normal pattern.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Slipping headstock drive",
+        "complaint": "The work slows noticeably as the tool begins to cut even though the motor sounds steady.",
+        "part": "Headstock drive",
+        "cause": "The motor holds its speed while the headstock slows. Slip across the drive coupling interrupts power transfer before the chuck.",
+        "why_keywords": [
+          "drive",
+          "slip",
+          "speed"
+        ],
+        "tests": [
+          [
+            "Trace the rotating members",
+            "Drive replay",
+            5,
+            "The two sides of the engaged headstock coupling slip relative to one another.",
+            "The coupling halves remain aligned.",
+            true
+          ],
+          [
+            "Compare tool shape",
+            "Tool register",
+            7,
+            "The tool matches the job record.",
+            "The tool matches the job record.",
+            false
+          ],
+          [
+            "Review tailstock travel",
+            "Support log",
+            2,
+            "The tailstock stays fixed.",
+            "The tailstock stays fixed.",
+            false
+          ],
+          [
+            "Compare motor and spindle",
+            "Speed traces",
+            3,
+            "Motor speed holds steady while spindle speed falls with cutting load.",
+            "The selected speed relationship holds under load.",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diesel",
+    "name": "Diesel power unit",
+    "domain": "Power systems",
+    "description": "Follow energy from the engine block to the output housing and trace the cooling circuit.",
+    "view": [
+      -0.8,
+      0.9,
+      1.85
+    ],
+    "path": "../../outputs/Sketchfab originals/engine.glb",
+    "parts": [
+      {
+        "name": "Radiator assembly",
+        "info": "The front heat exchanger releases coolant heat to the passing air.",
+        "meshes": [
+          0,
+          1,
+          2,
+          92,
+          93,
+          94
+        ]
+      },
+      {
+        "name": "Engine block",
+        "info": "The central assembly contains the cylinders and crank mechanism. The lower sump collects returning oil.",
+        "meshes": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "Transmission housing",
+        "info": "The output housing joins the engine to the driven equipment.",
+        "meshes": [
+          6,
+          8
+        ]
+      },
+      {
+        "name": "Front drive",
+        "info": "This rotating group sits between the block and radiator. Its linked components drive auxiliary equipment.",
+        "meshes": [
+          7,
+          9,
+          10,
+          11,
+          12,
+          87
+        ]
+      },
+      {
+        "name": "Cylinder head lines",
+        "info": "The paired sets of lines run along the head above the cylinders. Compare patterns across the cylinders.",
+        "meshes": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ]
+      },
+      {
+        "name": "Side manifolds",
+        "info": "These branches and pipes distribute flow between the cylinder groups and the front of the engine.",
+        "meshes": [
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          88,
+          89,
+          90,
+          91
+        ]
+      },
+      {
+        "name": "Mounts and hardware",
+        "info": "Crossmembers and fasteners carry the power unit on its supports.",
+        "meshes": [
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Radiator face restriction",
+        "complaint": "The temperature warning arrives during sustained work even though the engine pulls normally.",
+        "part": "Radiator assembly",
+        "cause": "Airflow is uneven across the radiator. Packed debris blocks the same area and limits heat rejection.",
+        "why_keywords": [
+          "radiator",
+          "debris",
+          "airflow"
+        ],
+        "tests": [
+          [
+            "Compare flow across the cooler",
+            "Airflow map",
+            3,
+            "Air barely passes through the lower half of the radiator.",
+            "Airflow is distributed across the face.",
+            true
+          ],
+          [
+            "Compare transmission speeds",
+            "Speed log",
+            3,
+            "The speed ratio stays steady.",
+            "The speed ratio stays steady.",
+            false
+          ],
+          [
+            "Review cylinder contribution",
+            "Balance report",
+            7,
+            "All cylinders make similar contributions.",
+            "All cylinders make similar contributions.",
+            false
+          ],
+          [
+            "Inspect the cooler surface",
+            "Inspection image",
+            5,
+            "Packed debris fills the fin gaps in the low-flow area.",
+            "The fin gaps are open.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Drive clutch slip",
+        "complaint": "The engine responds to the throttle but the driven shaft lags when load rises.",
+        "part": "Transmission housing",
+        "cause": "Engine and output speed separate under load. Slip across the engaged clutch inside the transmission housing interrupts torque transfer.",
+        "why_keywords": [
+          "clutch",
+          "slip",
+          "torque"
+        ],
+        "tests": [
+          [
+            "Trace motion across the drive",
+            "Coupling replay",
+            4,
+            "The two sides of the engaged clutch rotate at different speeds.",
+            "The engaged clutch turns as one.",
+            true
+          ],
+          [
+            "Review cylinder contribution",
+            "Balance chart",
+            7,
+            "All cylinders deliver similar power.",
+            "All cylinders deliver similar power.",
+            false
+          ],
+          [
+            "Compare speed traces",
+            "Powertrain log",
+            2,
+            "Engine speed rises while the output shaft slows in a fixed ratio setting.",
+            "Engine and output speeds stay proportional.",
+            true
+          ],
+          [
+            "Check radiator airflow",
+            "Cooling log",
+            6,
+            "Air passes evenly through the radiator.",
+            "Air passes evenly through the radiator.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Restricted cylinder fuel delivery",
+        "complaint": "The engine runs unevenly at idle and one cylinder contributes little power.",
+        "part": "Cylinder head lines",
+        "cause": "A weak cylinder can reflect poor compression or poor fuel delivery. The low fuel flow with even compression isolates the head-mounted fuel path.",
+        "why_keywords": [
+          "fuel",
+          "cylinder",
+          "flow"
+        ],
+        "tests": [
+          [
+            "Review radiator flow",
+            "Cooling map",
+            4,
+            "Air passes through the whole radiator face.",
+            "Air passes through the whole radiator face.",
+            false
+          ],
+          [
+            "Check output motion",
+            "Transmission trace",
+            6,
+            "The output follows engine speed at the selected ratio.",
+            "The output follows engine speed at the selected ratio.",
+            false
+          ],
+          [
+            "Correlate fuel and compression",
+            "Cylinder report",
+            7,
+            "Compression is even, but the weak cylinder receives less fuel for the same command.",
+            "Fuel delivery and compression are balanced.",
+            true
+          ],
+          [
+            "Compare cylinder output",
+            "Balance record",
+            3,
+            "One cylinder makes a smaller contribution through the full idle period.",
+            "Each cylinder contributes evenly.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Pressurised air leak",
+        "complaint": "Power drops when the engine is asked to accelerate. A hiss develops under load.",
+        "part": "Side manifolds",
+        "cause": "Pressure builds upstream, then falls before the manifold. The leak in the side pipe lets compressed air escape under load.",
+        "why_keywords": [
+          "air",
+          "leak",
+          "pressure"
+        ],
+        "tests": [
+          [
+            "Review coolant level",
+            "Cooling record",
+            2,
+            "Coolant level stays steady.",
+            "Coolant level stays steady.",
+            false
+          ],
+          [
+            "Trace charge pressure",
+            "Air path log",
+            2,
+            "Pressure builds at the compressor outlet but falls sharply before the intake manifold.",
+            "The manifold receives the expected pressure rise.",
+            true
+          ],
+          [
+            "Review load demand",
+            "Load history",
+            3,
+            "Requested load rises smoothly.",
+            "Requested load rises smoothly.",
+            false
+          ],
+          [
+            "Locate the hiss",
+            "Acoustic image",
+            6,
+            "Escaping air is localised to a split in a side pipe on the intake path.",
+            "The pipe holds pressure without a local hiss.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Loose engine mounting",
+        "complaint": "The entire power unit rocks during torque changes, but cylinder output stays even.",
+        "part": "Mounts and hardware",
+        "cause": "The movement starts where a crossmember meets the support. A loose mount permits the power unit to shift when the torque changes direction.",
+        "why_keywords": [
+          "mount",
+          "movement",
+          "torque"
+        ],
+        "tests": [
+          [
+            "Inspect mounting contacts",
+            "Joint survey",
+            5,
+            "One mount opens a gap beneath its retaining hardware under load.",
+            "All mounting contacts stay seated.",
+            true
+          ],
+          [
+            "Compare fuel flow",
+            "Delivery record",
+            6,
+            "Cylinder fuel delivery is even.",
+            "Cylinder fuel delivery is even.",
+            false
+          ],
+          [
+            "Compare block and support",
+            "Motion replay",
+            3,
+            "The block tilts relative to one crossmember as torque reverses.",
+            "The block follows its supports without a shift.",
+            true
+          ],
+          [
+            "Review coolant level",
+            "Reservoir history",
+            2,
+            "Coolant level stays steady.",
+            "Coolant level stays steady.",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gearbox",
+    "name": "Planetary gearbox",
+    "domain": "Power transmission",
+    "description": "Explore how the central gear, planet gears, ring and carrier share torque.",
+    "view": [
+      1.7,
+      0.75,
+      1.25
+    ],
+    "path": "../../outputs/Inspected models/08 Gearbox - 2bee7992.glb",
+    "parts": [
+      {
+        "name": "Central shafts",
+        "info": "The coaxial shafts carry power into and out of the reduction assembly.",
+        "meshes": [
+          127,
+          129
+        ]
+      },
+      {
+        "name": "Planet gears",
+        "info": "The three planet assemblies turn on their own pins and run inside the ring.",
+        "meshes": [
+          130,
+          131,
+          132,
+          138,
+          139,
+          140
+        ]
+      },
+      {
+        "name": "Ring gear",
+        "info": "Internal teeth surround the planets. In this exercise the housing restrains the ring.",
+        "meshes": [
+          128
+        ]
+      },
+      {
+        "name": "Planet carrier",
+        "info": "The carrier locates the planet pins and transmits their combined motion.",
+        "meshes": [
+          124,
+          125,
+          126,
+          133
+        ]
+      },
+      {
+        "name": "Central gear",
+        "info": "This toothed wheel runs on the centreline. Each damaged tooth produces a repeating disturbance.",
+        "meshes": [
+          134
+        ]
+      },
+      {
+        "name": "Rolling bearings",
+        "info": "Balls and races support the rotating members while limiting play.",
+        "meshes": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          118,
+          119
+        ]
+      },
+      {
+        "name": "Gear housing",
+        "info": "The casing supports the shafts, locates the ring gear and retains lubricant.",
+        "meshes": [
+          1,
+          2,
+          136,
+          137,
+          141
+        ]
+      },
+      {
+        "name": "Mounts and retainers",
+        "info": "These fasteners and retaining rings locate the assembly and hold the components in place.",
+        "meshes": [
+          0,
+          3,
+          4,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          120,
+          121,
+          122,
+          123,
+          135
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Damaged ring tooth",
+        "complaint": "A knock repeats as the planets travel around the gearbox under load.",
+        "part": "Ring gear",
+        "cause": "The knock occurs at one fixed housing position regardless of which planet passes. A chipped tooth on the stationary ring explains that pattern.",
+        "why_keywords": [
+          "ring",
+          "tooth",
+          "knock"
+        ],
+        "tests": [
+          [
+            "Review input speed",
+            "Drive recorder",
+            1,
+            "Input speed is steady.",
+            "Input speed is steady.",
+            false
+          ],
+          [
+            "Compare shaft alignment",
+            "Alignment chart",
+            7,
+            "The shaft axes coincide.",
+            "The shaft axes coincide.",
+            false
+          ],
+          [
+            "Locate the repeated impact",
+            "Motion replay",
+            4,
+            "Each planet causes a knock at the same fixed point on the housing.",
+            "The planets pass this position quietly.",
+            true
+          ],
+          [
+            "Compare internal tooth profiles",
+            "Inspection scan",
+            6,
+            "One tooth on the inner circumference of the ring is chipped.",
+            "All ring teeth follow the reference profile.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Pitted bearing race",
+        "complaint": "A low rumble persists even when very little torque passes through the gearbox.",
+        "part": "Rolling bearings",
+        "cause": "Repeated impacts occur at a shaft support. Pits in the bearing race interrupt the path of the rolling elements.",
+        "why_keywords": [
+          "bearing",
+          "race",
+          "pits"
+        ],
+        "tests": [
+          [
+            "Check base alignment",
+            "Mounting record",
+            4,
+            "The feet sit evenly on the base.",
+            "The feet sit evenly on the base.",
+            false
+          ],
+          [
+            "Review tooth contact",
+            "Contact pattern",
+            7,
+            "Tooth contact remains centred.",
+            "Tooth contact remains centred.",
+            false
+          ],
+          [
+            "Compare housing vibration",
+            "Acoustic map",
+            3,
+            "The strongest repeating impacts occur beside one shaft bearing.",
+            "Both shaft supports are quiet.",
+            true
+          ],
+          [
+            "Inspect rolling surfaces",
+            "Magnified image",
+            6,
+            "Small pits interrupt the polished bearing race.",
+            "The rolling tracks are continuous.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Planet tooth surface damage",
+        "complaint": "A rhythmic tick moves around the casing as the carrier rotates.",
+        "part": "Planet gears",
+        "cause": "The impact travels with one planet because it has a damaged tooth. A defect in the stationary ring would produce a knock at a fixed position.",
+        "why_keywords": [
+          "planet",
+          "tooth",
+          "impact"
+        ],
+        "tests": [
+          [
+            "Compare planet teeth",
+            "Surface inspection",
+            6,
+            "One planet has a flaked tooth face at the position marked by the impact trace.",
+            "The tooth faces have continuous surfaces.",
+            true
+          ],
+          [
+            "Review foot seating",
+            "Mounting record",
+            5,
+            "The housing sits firmly on the base.",
+            "The housing sits firmly on the base.",
+            false
+          ],
+          [
+            "Track the vibration source",
+            "Housing sensor map",
+            2,
+            "The loudest point moves with one planet instead of staying at a fixed location.",
+            "No moving impact is detected.",
+            true
+          ],
+          [
+            "Check oil temperature",
+            "Thermal history",
+            3,
+            "The oil stays within its usual temperature range.",
+            "The oil stays within its usual temperature range.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Worn planet pin",
+        "complaint": "Drive take-up produces a clunk, particularly when the torque direction reverses.",
+        "part": "Planet carrier",
+        "cause": "One planet centre shifts relative to the carrier while the gear remains in mesh. Excess clearance at its pin causes the clunk.",
+        "why_keywords": [
+          "carrier",
+          "pin",
+          "clearance"
+        ],
+        "tests": [
+          [
+            "Review pin fit",
+            "Clearance report",
+            5,
+            "The affected carrier pin has excess play in its support.",
+            "The pins stay within their reference fits.",
+            true
+          ],
+          [
+            "Review shaft speed",
+            "Speed history",
+            2,
+            "The steady-state speed ratio matches the reference.",
+            "The steady-state speed ratio matches the reference.",
+            false
+          ],
+          [
+            "Compare planet centre paths",
+            "Trajectory plot",
+            3,
+            "One planet centre moves sideways on the carrier as torque changes direction.",
+            "The centres keep their spacing on the carrier.",
+            true
+          ],
+          [
+            "Review housing temperature",
+            "Thermal image",
+            4,
+            "Housing temperature is even.",
+            "Housing temperature is even.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Housing seam leak",
+        "complaint": "Oil collects beneath the unit after each shift, but no droplets form at the shaft exits.",
+        "part": "Gear housing",
+        "cause": "The first wet point lies along the housing seam. The break in its sealing line explains the leak while the shaft seals remain dry.",
+        "why_keywords": [
+          "housing",
+          "seam",
+          "leak"
+        ],
+        "tests": [
+          [
+            "Trace the first wet point",
+            "Time-lapse image",
+            3,
+            "Oil first appears along the lower housing seam and spreads downward.",
+            "The housing seam stays dry.",
+            true
+          ],
+          [
+            "Compare sealing surfaces",
+            "Joint inspection",
+            6,
+            "The housing seal has a break at the first wet point.",
+            "The sealing line is continuous.",
+            true
+          ],
+          [
+            "Review speed ratio",
+            "Drive log",
+            1,
+            "The speed reduction is stable.",
+            "The speed reduction is stable.",
+            false
+          ],
+          [
+            "Review tooth wear",
+            "Contact record",
+            7,
+            "The gear faces have even contact.",
+            "The gear faces have even contact.",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hydraulics",
+    "name": "Hydraulic cylinder",
+    "domain": "Fluid power",
+    "description": "Distinguish a loss of pressure inside the actuator from a problem at the sliding rod.",
+    "view": [
+      2,
+      0.85,
+      0.62
+    ],
+    "path": "../../outputs/Sketchfab originals/hydraulic_cylinder.glb",
+    "parts": [
+      {
+        "name": "Cylinder barrel",
+        "info": "Pressure acts on an internal piston inside this barrel. The end gland seals around the moving rod.",
+        "meshes": [
+          0
+        ]
+      },
+      {
+        "name": "Piston rod",
+        "info": "The sliding rod transmits piston force to the load through the mounting eye.",
+        "meshes": [
+          1
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Internal piston seal bypass",
+        "complaint": "The extended actuator drifts back under a steady load. The outside stays dry.",
+        "part": "Cylinder barrel",
+        "cause": "A worn piston seal lets fluid bypass the piston inside the barrel. The resulting pressure change explains the drift without an external leak.",
+        "why_keywords": [
+          "seal",
+          "bypass",
+          "drift"
+        ],
+        "tests": [
+          [
+            "Locate fluid migration",
+            "Simulated flow map",
+            5,
+            "Fluid crosses the piston seal inside the barrel while the control ports stay closed.",
+            "No fluid crosses the piston.",
+            true
+          ],
+          [
+            "Check reservoir temperature",
+            "Thermal trend",
+            6,
+            "The reservoir remains in its usual temperature band.",
+            "The reservoir remains in its usual temperature band.",
+            false
+          ],
+          [
+            "Compare guide alignment",
+            "Position log",
+            4,
+            "The guide stays parallel to the cylinder.",
+            "The guide stays parallel to the cylinder.",
+            false
+          ],
+          [
+            "Review the hold interval",
+            "Pressure trace",
+            2,
+            "The chamber pressures move toward each other as the load drifts.",
+            "The chamber pressures hold steady.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Scored piston rod",
+        "complaint": "A thin film of oil forms on the exposed sliding surface after every stroke.",
+        "part": "Piston rod",
+        "cause": "The wet line follows a lengthwise score on the rod. The groove carries oil past the sealing edge during extension.",
+        "why_keywords": [
+          "rod",
+          "score",
+          "oil"
+        ],
+        "tests": [
+          [
+            "Review end-stop signals",
+            "Position log",
+            3,
+            "Both end positions register correctly.",
+            "Both end positions register correctly.",
+            false
+          ],
+          [
+            "Review surface profile",
+            "Profile scan",
+            5,
+            "A lengthwise score crosses the polished sliding surface at the wet line.",
+            "The sliding surface has no groove.",
+            true
+          ],
+          [
+            "Map the wet area",
+            "Inspection replay",
+            3,
+            "A narrow wet line appears at the same point around the rod after each extension.",
+            "The exposed rod stays dry.",
+            true
+          ],
+          [
+            "Check load history",
+            "Force record",
+            2,
+            "The load stays within its usual range.",
+            "The load stays within its usual range.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Restricted barrel inlet",
+        "complaint": "The actuator extends slowly but returns at the usual speed under the same load.",
+        "part": "Cylinder barrel",
+        "cause": "The supply can deliver flow, but pressure falls across the barrel inlet during extension. A partial restriction there limits flow into the chamber.",
+        "why_keywords": [
+          "inlet",
+          "pressure",
+          "restriction"
+        ],
+        "tests": [
+          [
+            "Compare extension and return",
+            "Stroke plot",
+            3,
+            "Extension is uniformly slow from start to finish. The return stroke follows the reference.",
+            "Both strokes track the reference.",
+            true
+          ],
+          [
+            "Inspect the attachment",
+            "Mounting image",
+            7,
+            "The mounting eye sits square in its support.",
+            "The mounting eye sits square in its support.",
+            false
+          ],
+          [
+            "Locate the pressure loss",
+            "Port flow map",
+            6,
+            "A restriction appears at the barrel inlet with a pressure drop across it during extension.",
+            "The inlet passes flow without an unusual pressure drop.",
+            true
+          ],
+          [
+            "Review end position",
+            "Switch log",
+            2,
+            "The limit signals change at the correct positions.",
+            "The limit signals change at the correct positions.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Bent actuator rod",
+        "complaint": "The actuator slows at the same point in every extension, even with a light load.",
+        "part": "Piston rod",
+        "cause": "A bend in the rod creates a tight spot at the guide. The pressure peaks each time that same section passes the guide.",
+        "why_keywords": [
+          "rod",
+          "bend",
+          "guide"
+        ],
+        "tests": [
+          [
+            "Review fluid temperature",
+            "Thermal history",
+            3,
+            "Temperature is stable.",
+            "Temperature is stable.",
+            false
+          ],
+          [
+            "Review pump speed",
+            "Supply log",
+            4,
+            "Pump speed remains constant through the stroke.",
+            "Pump speed remains constant through the stroke.",
+            false
+          ],
+          [
+            "Compare rod centreline",
+            "Profile overlay",
+            5,
+            "The centreline bows away from the straight reference in the affected section.",
+            "The rod follows a straight centreline.",
+            true
+          ],
+          [
+            "Compare travel and pressure",
+            "Stroke history",
+            3,
+            "The pressure peak follows the same point on the rod in both directions. Elsewhere motion is smooth.",
+            "Travel remains smooth throughout.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Worn rod eye",
+        "complaint": "The actuator reverses immediately, but the attached linkage waits briefly and then knocks.",
+        "part": "Piston rod",
+        "cause": "The rod moves before the load because clearance in the mounting eye must be taken up. The knock marks contact on the opposite side of the pin.",
+        "why_keywords": [
+          "rod",
+          "eye",
+          "clearance"
+        ],
+        "tests": [
+          [
+            "Compare rod and load travel",
+            "Position overlay",
+            2,
+            "The rod reverses before the connected link moves.",
+            "Rod and link reverse together.",
+            true
+          ],
+          [
+            "Check chamber response",
+            "Pressure log",
+            3,
+            "Pressure changes promptly with the direction request.",
+            "Pressure changes promptly with the direction request.",
+            false
+          ],
+          [
+            "Inspect the end connection",
+            "Joint replay",
+            4,
+            "The pin crosses visible clearance in the rod eye before it drives the link.",
+            "The pin remains centred during reversal.",
+            true
+          ],
+          [
+            "Inspect barrel condition",
+            "Surface record",
+            5,
+            "No oil appears outside the barrel.",
+            "No oil appears outside the barrel.",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compressor",
+    "name": "Piston compressor",
+    "domain": "Pneumatics",
+    "description": "Trace compressed air from the pump enclosure to storage and delivery.",
+    "view": [
+      0.8,
+      0.6,
+      2
+    ],
+    "path": "../../outputs/Sketchfab originals/piston_compressor_wo_6-180.glb",
+    "parts": [
+      {
+        "name": "Air receiver",
+        "info": "The receiver stores compressed air and smooths the pulses from the piston pump.",
+        "meshes": [
+          0,
+          5
+        ]
+      },
+      {
+        "name": "Compressor housing",
+        "info": "This casing covers the motor and compression mechanism. Air openings help carry heat away.",
+        "meshes": [
+          1,
+          8
+        ]
+      },
+      {
+        "name": "Delivery panel",
+        "info": "The front fittings provide pressure indication and control the delivery of compressed air.",
+        "meshes": [
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "name": "Power controls",
+        "info": "The cord and switch connect the supply to the drive and its controls.",
+        "meshes": [
+          7,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "Isolation feet",
+        "info": "The feet support the receiver and reduce the vibration transmitted to the floor.",
+        "meshes": [
+          9
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Leaking receiver drain",
+        "complaint": "The compressor cuts back in repeatedly between jobs with no air tool connected.",
+        "part": "Air receiver",
+        "cause": "Stored pressure falls even when the outlet is isolated. The sound trace locates the leak at the receiver drain.",
+        "why_keywords": [
+          "receiver",
+          "drain",
+          "leak"
+        ],
+        "tests": [
+          [
+            "Check supply history",
+            "Power log",
+            3,
+            "Supply stays stable between cycles.",
+            "Supply stays stable between cycles.",
+            false
+          ],
+          [
+            "Review stored pressure",
+            "Pressure history",
+            2,
+            "Pressure drops after cut-out even with delivery isolated.",
+            "Stored pressure remains steady.",
+            true
+          ],
+          [
+            "Review mount movement",
+            "Vibration replay",
+            6,
+            "The compressor sits evenly on its feet.",
+            "The compressor sits evenly on its feet.",
+            false
+          ],
+          [
+            "Locate escaping air",
+            "Acoustic map",
+            5,
+            "A continuous hiss centres on the bottom drain fitting.",
+            "The receiver and drain are quiet.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Delivery regulator sticking",
+        "complaint": "The tank reaches its usual cut-out point, yet the air tool receives only a weak supply.",
+        "part": "Delivery panel",
+        "cause": "Stored pressure is available upstream. The regulator fails to follow its command and restricts outlet flow.",
+        "why_keywords": [
+          "regulator",
+          "outlet",
+          "pressure"
+        ],
+        "tests": [
+          [
+            "Compare pressure locations",
+            "Pressure log",
+            3,
+            "The receiver holds pressure as the delivery pressure collapses under demand.",
+            "The outlet maintains its selected pressure.",
+            true
+          ],
+          [
+            "Observe regulator response",
+            "Control replay",
+            6,
+            "The regulator valve stays nearly closed through an increase request.",
+            "The valve opens in response to demand.",
+            true
+          ],
+          [
+            "Review housing vibration",
+            "Mount survey",
+            6,
+            "The casing stays firmly seated.",
+            "The casing stays firmly seated.",
+            false
+          ],
+          [
+            "Check motor supply",
+            "Voltage history",
+            2,
+            "The supply remains stable.",
+            "The supply remains stable.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Worn pump inlet valve",
+        "complaint": "Receiver pressure rises slowly even though the compressor motor runs continuously.",
+        "part": "Compressor housing",
+        "cause": "The inlet valve lets air escape during compression. This backflow reduces delivery to the receiver and extends the fill time.",
+        "why_keywords": [
+          "inlet",
+          "valve",
+          "backflow"
+        ],
+        "tests": [
+          [
+            "Compare fill and hold",
+            "Receiver chart",
+            3,
+            "The tank fills slowly but holds its stored pressure after shutdown.",
+            "The tank fills and holds according to its reference trace.",
+            true
+          ],
+          [
+            "Check supply stability",
+            "Power history",
+            2,
+            "The motor supply stays steady.",
+            "The motor supply stays steady.",
+            false
+          ],
+          [
+            "Review pump flow direction",
+            "Valve replay",
+            5,
+            "Backflow appears through the inlet valve during the compression stroke.",
+            "The inlet closes throughout the compression stroke.",
+            true
+          ],
+          [
+            "Inspect support contact",
+            "Footprint record",
+            4,
+            "Each foot remains seated.",
+            "Each foot remains seated.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Damaged isolation foot",
+        "complaint": "The compressor rocks on the bench, although air delivery remains steady.",
+        "part": "Isolation feet",
+        "cause": "Vibration tips the frame toward one corner. A collapsed isolation foot leaves a gap where that corner should rest on its support.",
+        "why_keywords": [
+          "foot",
+          "support",
+          "vibration"
+        ],
+        "tests": [
+          [
+            "Check outlet response",
+            "Delivery log",
+            3,
+            "The outlet holds its set pressure.",
+            "The outlet holds its set pressure.",
+            false
+          ],
+          [
+            "Review tank pressure",
+            "Pressure trace",
+            2,
+            "Pressure cycles normally.",
+            "Pressure cycles normally.",
+            false
+          ],
+          [
+            "Compare corner motion",
+            "Vibration replay",
+            4,
+            "The frame rocks about a diagonal through two support points.",
+            "The four corners move together.",
+            true
+          ],
+          [
+            "Inspect support contact",
+            "Footprint image",
+            6,
+            "A collapsed foot leaves a gap under one corner.",
+            "Every foot contacts the bench.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Intermittent switch contact",
+        "complaint": "The motor stops briefly even when tank pressure is below the normal cut-out point.",
+        "part": "Power controls",
+        "cause": "Air demand and incoming supply remain present. The switch contact opens intermittently, cutting power to the motor despite the run request.",
+        "why_keywords": [
+          "switch",
+          "contact",
+          "power"
+        ],
+        "tests": [
+          [
+            "Check outlet selection",
+            "Panel record",
+            1,
+            "The delivery setting is unchanged.",
+            "The delivery setting is unchanged.",
+            false
+          ],
+          [
+            "Compare demand and motor state",
+            "Event trace",
+            2,
+            "The motor stops while a run request is still active.",
+            "The motor follows the run request.",
+            true
+          ],
+          [
+            "Trace the supply interruption",
+            "Electrical log",
+            4,
+            "Input remains present while the closed switch intermittently loses output.",
+            "Power passes steadily through the selected switch.",
+            true
+          ],
+          [
+            "Review receiver condition",
+            "Leak survey",
+            7,
+            "The receiver holds stored air.",
+            "The receiver holds stored air.",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cnc",
+    "name": "CNC milling machine",
+    "domain": "Machining",
+    "description": "Compare commanded motion with measured table travel, spindle rotation and tool changes.",
+    "view": [
+      -0.68,
+      0.44,
+      2
+    ],
+    "path": "../../outputs/Sketchfab originals/haas_tm0_3_axis_mill.glb",
+    "parts": [
+      {
+        "name": "Work table",
+        "info": "The table and saddle position the work below the spindle during a programmed cut.",
+        "meshes": [
+          0,
+          8
+        ]
+      },
+      {
+        "name": "Spindle head",
+        "info": "The head carries the spindle and tool. Vertical travel changes the depth of the cut.",
+        "meshes": [
+          1,
+          2
+        ]
+      },
+      {
+        "name": "Enclosure",
+        "info": "The panels and access doors separate the moving assemblies from the operating position.",
+        "meshes": [
+          3,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "Operator console",
+        "info": "The display and controls issue motion requests and show the active machine state.",
+        "meshes": [
+          4,
+          12
+        ]
+      },
+      {
+        "name": "Control cabinet",
+        "info": "The rear cabinet and its cable route connect the control and drive electronics.",
+        "meshes": [
+          5,
+          9,
+          13
+        ]
+      },
+      {
+        "name": "Base and column",
+        "info": "The rigid frame provides the reference surfaces for the moving axes.",
+        "meshes": [
+          6,
+          7
+        ]
+      },
+      {
+        "name": "Tool changer",
+        "info": "The magazine stores tools and presents the selected pocket for a tool change.",
+        "meshes": [
+          14
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Table reversal backlash",
+        "complaint": "Pockets come out shifted whenever the programmed cut changes direction.",
+        "part": "Work table",
+        "cause": "The drive responds but the table hesitates after reversal. This delay is lost motion from backlash in the table drive.",
+        "why_keywords": [
+          "table",
+          "reversal",
+          "backlash"
+        ],
+        "tests": [
+          [
+            "Verify tool selection",
+            "Tool register",
+            5,
+            "The requested pocket and loaded tool agree.",
+            "The requested pocket and loaded tool agree.",
+            false
+          ],
+          [
+            "Compare screw and table motion",
+            "Travel replay",
+            6,
+            "The screw reverses before the table takes up the clearance and starts moving.",
+            "Table travel follows screw reversal immediately.",
+            true
+          ],
+          [
+            "Compare opposed approaches",
+            "Position history",
+            4,
+            "The same command ends at different positions depending on approach direction.",
+            "Both approaches reach the same position.",
+            true
+          ],
+          [
+            "Review spindle load",
+            "Drive log",
+            2,
+            "Spindle load follows the expected cutting pattern.",
+            "Spindle load follows the expected cutting pattern.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Spindle bearing wear",
+        "complaint": "A high-pitched whine appears before the cutter reaches the work.",
+        "part": "Spindle head",
+        "cause": "The whine follows spindle speed with the table stationary. The marked race shows bearing wear at the source of the vibration.",
+        "why_keywords": [
+          "spindle",
+          "bearing",
+          "wear"
+        ],
+        "tests": [
+          [
+            "Review spindle support",
+            "Inspection record",
+            7,
+            "The spindle bearing race has a band of surface damage.",
+            "The running surface is smooth.",
+            true
+          ],
+          [
+            "Check workholding",
+            "Fixture log",
+            3,
+            "The work remains clamped.",
+            "The work remains clamped.",
+            false
+          ],
+          [
+            "Review tool exchange",
+            "Pocket history",
+            5,
+            "The requested tool was delivered correctly.",
+            "The requested tool was delivered correctly.",
+            false
+          ],
+          [
+            "Match sound to motion",
+            "Run-up record",
+            3,
+            "The tone rises with spindle speed while all feed axes are still.",
+            "Spindle acceleration produces no added tone.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Tool magazine indexing error",
+        "complaint": "A program pauses at a tool change. The operator display shows the requested tool, but the exchange cannot complete.",
+        "part": "Tool changer",
+        "cause": "The magazine fails to index fully, leaving the selected pocket short of the transfer mark. The controller waits for confirmation that never arrives.",
+        "why_keywords": [
+          "magazine",
+          "pocket",
+          "index"
+        ],
+        "tests": [
+          [
+            "Trace the change sequence",
+            "Event log",
+            2,
+            "The spindle reaches exchange position but the magazine-ready signal never arrives.",
+            "The magazine signals ready after selection.",
+            true
+          ],
+          [
+            "Review table travel",
+            "Position record",
+            3,
+            "No axis travel is outstanding.",
+            "No axis travel is outstanding.",
+            false
+          ],
+          [
+            "Review cutting speed",
+            "Program history",
+            6,
+            "The preceding cut used the programmed speed.",
+            "The preceding cut used the programmed speed.",
+            false
+          ],
+          [
+            "Compare index marks",
+            "Pocket camera",
+            4,
+            "The selected magazine pocket stops short of the transfer mark.",
+            "The pocket aligns with the transfer mark.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Obstructed door guide",
+        "complaint": "The machine holds the cycle at the access check after the door appears to close.",
+        "part": "Enclosure",
+        "cause": "A chip has blocked the lower door guide. The controller waits because the door cannot reach the closed position.",
+        "why_keywords": [
+          "door",
+          "guide",
+          "blocked"
+        ],
+        "tests": [
+          [
+            "Check axis positions",
+            "Travel record",
+            6,
+            "The axes are at their assigned start points.",
+            "The axes are at their assigned start points.",
+            false
+          ],
+          [
+            "Review the start sequence",
+            "Event history",
+            2,
+            "The job loads correctly and waits for a confirmed door closure.",
+            "Closure is confirmed before motion is authorised.",
+            true
+          ],
+          [
+            "Check active tool",
+            "Magazine record",
+            3,
+            "The loaded tool matches the job.",
+            "The loaded tool matches the job.",
+            false
+          ],
+          [
+            "Inspect final door travel",
+            "Enclosure camera",
+            4,
+            "A chip trapped in the lower guide stops the door short of its closed mark.",
+            "The door reaches the closed mark.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Incorrect active work offset",
+        "complaint": "A new program produces the expected outline, but the entire cut is shifted on the workpiece.",
+        "part": "Operator console",
+        "cause": "All features share the same displacement. The controller has selected another fixture's work offset, shifting the origin while keeping relative motion correct.",
+        "why_keywords": [
+          "offset",
+          "origin",
+          "fixture"
+        ],
+        "tests": [
+          [
+            "Compare feature positions",
+            "Inspection map",
+            4,
+            "Every feature has the same displacement from its drawing position.",
+            "The features align with the drawing.",
+            true
+          ],
+          [
+            "Check tool sequence",
+            "Magazine log",
+            3,
+            "The programmed tools appear in order.",
+            "The programmed tools appear in order.",
+            false
+          ],
+          [
+            "Review coordinate selection",
+            "Console record",
+            5,
+            "The active origin belongs to the previous fixture rather than the current setup.",
+            "The active origin matches the fitted fixture.",
+            true
+          ],
+          [
+            "Review spindle speed",
+            "Drive chart",
+            6,
+            "Rotation follows the programmed speed.",
+            "Rotation follows the programmed speed.",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wind",
+    "name": "Wind turbine",
+    "domain": "Renewable energy",
+    "description": "Trace wind energy through the blades, hub and main shaft to the nacelle.",
+    "view": [
+      -1.8,
+      0.35,
+      0.55
+    ],
+    "path": "../../outputs/Inspected models/12 Wind - e327a832.glb",
+    "parts": [
+      {
+        "name": "Rotor blades",
+        "info": "Aerodynamic forces on the blades create turning torque at the hub.",
+        "meshes": [
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "name": "Rotor hub",
+        "info": "The hub carries the blade roots and transfers their combined torque to the shaft.",
+        "meshes": [
+          6
+        ]
+      },
+      {
+        "name": "Main shaft",
+        "info": "The shaft carries rotation from the blade hub into the nacelle.",
+        "meshes": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "Nacelle",
+        "info": "The upper housing protects the drive and generator at the top of the tower.",
+        "meshes": [
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Tower",
+        "info": "The tower supports the nacelle and resists bending loads from the rotor.",
+        "meshes": [
+          1
+        ]
+      },
+      {
+        "name": "Tower base",
+        "info": "The base transfers the tower load to its support.",
+        "meshes": [
+          9,
+          10
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Blade pitch mismatch",
+        "complaint": "The tower develops a regular sway in steady wind and power falls.",
+        "part": "Rotor blades",
+        "cause": "One blade holds a different pitch from the others. The resulting uneven load on the rotor explains the repeating sway.",
+        "why_keywords": [
+          "blade",
+          "pitch",
+          "load"
+        ],
+        "tests": [
+          [
+            "Compare loads over a turn",
+            "Hub load trace",
+            4,
+            "Uneven loading repeats at the same blade position.",
+            "The blade loads follow a balanced pattern.",
+            true
+          ],
+          [
+            "Review blade angles",
+            "Root camera",
+            6,
+            "One blade stays at a different pitch despite matching angle commands.",
+            "All blade angles track their commands together.",
+            true
+          ],
+          [
+            "Check tower support",
+            "Survey record",
+            7,
+            "The footing has not shifted.",
+            "The footing has not shifted.",
+            false
+          ],
+          [
+            "Compare wind records",
+            "Weather log",
+            1,
+            "The wind direction remains stable.",
+            "The wind direction remains stable.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Shaft support wear",
+        "complaint": "The turbine develops a low rumble in steady wind even at reduced electrical demand.",
+        "part": "Main shaft",
+        "cause": "The strongest vibration is at the main shaft. Excess movement at its support points to bearing wear rather than a change in generator load.",
+        "why_keywords": [
+          "shaft",
+          "bearing",
+          "movement"
+        ],
+        "tests": [
+          [
+            "Compare drive vibration",
+            "Vibration map",
+            3,
+            "Repeated impacts peak at the main shaft support.",
+            "The shaft support remains quiet.",
+            true
+          ],
+          [
+            "Review shaft movement",
+            "Displacement plot",
+            6,
+            "The shaft moves radially inside the bearing beyond its usual envelope.",
+            "The shaft remains centred within its reference band.",
+            true
+          ],
+          [
+            "Inspect the blades",
+            "Surface record",
+            8,
+            "All blade surfaces are clear.",
+            "All blade surfaces are clear.",
+            false
+          ],
+          [
+            "Check wind direction",
+            "Weather log",
+            2,
+            "Direction stays constant.",
+            "Direction stays constant.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Foundation joint movement",
+        "complaint": "A low knock comes from the bottom of the tower as the wind changes direction.",
+        "part": "Tower base",
+        "cause": "Tower bending can be normal. A gap opening between the base and its support identifies unwanted slip at the foundation joint.",
+        "why_keywords": [
+          "base",
+          "gap",
+          "support"
+        ],
+        "tests": [
+          [
+            "Inspect base contact",
+            "Joint displacement map",
+            7,
+            "One section of the base lifts away from the support and closes with the knock.",
+            "The base keeps continuous contact.",
+            true
+          ],
+          [
+            "Compare tower reference marks",
+            "Survey replay",
+            4,
+            "The lowest reference shifts relative to the foundation when the wind changes.",
+            "The lowest reference stays fixed to the foundation.",
+            true
+          ],
+          [
+            "Review generator temperature",
+            "Thermal trace",
+            6,
+            "Generator temperature stays in its usual band.",
+            "Generator temperature stays in its usual band.",
+            false
+          ],
+          [
+            "Review pitch signals",
+            "Rotor log",
+            2,
+            "All blade angles agree.",
+            "All blade angles agree.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Nacelle cooling restriction",
+        "complaint": "Generation drops on warm days even though the wind remains steady. Output returns after the upper housing cools.",
+        "part": "Nacelle",
+        "cause": "The blocked inlet reduces airflow through the nacelle despite fan rotation. Heat builds up until the controller limits power.",
+        "why_keywords": [
+          "nacelle",
+          "airflow",
+          "heat"
+        ],
+        "tests": [
+          [
+            "Check blade angles",
+            "Pitch history",
+            3,
+            "All blades follow the same request.",
+            "All blades follow the same request.",
+            false
+          ],
+          [
+            "Review footing loads",
+            "Support log",
+            5,
+            "Load changes follow the wind.",
+            "Load changes follow the wind.",
+            false
+          ],
+          [
+            "Review ventilation path",
+            "Flow map",
+            5,
+            "The inlet screen is obstructed and little air reaches the housing despite fan rotation.",
+            "Air moves freely through the inlet.",
+            true
+          ],
+          [
+            "Compare heat and power",
+            "Generator log",
+            2,
+            "The power limit begins as nacelle temperature rises.",
+            "The housing stays cool enough to maintain output.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Rotor hub looseness",
+        "complaint": "A dull clunk is recorded whenever the rotor begins to carry load after a lull.",
+        "part": "Rotor hub",
+        "cause": "The rotor turns slightly before the shaft follows. Movement at the hub joint explains why torque transfer begins with a clunk.",
+        "why_keywords": [
+          "hub",
+          "shaft",
+          "movement"
+        ],
+        "tests": [
+          [
+            "Check tower support",
+            "Base record",
+            7,
+            "No gap opens at the footing.",
+            "No gap opens at the footing.",
+            false
+          ],
+          [
+            "Map the joint displacement",
+            "Interface scan",
+            6,
+            "Relative movement is concentrated at the hub-to-shaft joint.",
+            "The hub and shaft marks stay aligned.",
+            true
+          ],
+          [
+            "Compare rotation references",
+            "Marker replay",
+            3,
+            "The blade roots move together while the main shaft briefly lags.",
+            "The blade roots and shaft take up load together.",
+            true
+          ],
+          [
+            "Review nacelle cooling",
+            "Ventilation log",
+            2,
+            "Airflow follows demand.",
+            "Airflow follows demand.",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solar",
+    "name": "Solar module",
+    "domain": "Renewable energy",
+    "description": "Trace light through the front cover and compare electrical response across the cell strings.",
+    "view": [
+      0.62,
+      2,
+      0.76
+    ],
+    "path": "../../outputs/Inspected models/13 Solar - 71f959c1.glb",
+    "parts": [
+      {
+        "name": "Cell array",
+        "info": "The interconnected cells convert light to electrical power. A weak section can limit a whole series path.",
+        "meshes": [
+          0
+        ]
+      },
+      {
+        "name": "Frame and backing",
+        "info": "The surrounding frame supports the cell laminate and maintains its mounting position.",
+        "meshes": [
+          1
+        ]
+      },
+      {
+        "name": "Front cover",
+        "info": "The transparent face protects the cells. Deposits and damage can reduce the light reaching them.",
+        "meshes": [
+          2
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Surface deposit",
+        "complaint": "The module produces less current than its neighbours under clear skies.",
+        "part": "Front cover",
+        "cause": "A deposit on the front cover blocks light over a strip of cells. Its shape matches the low-current region.",
+        "why_keywords": [
+          "cover",
+          "light",
+          "deposit"
+        ],
+        "tests": [
+          [
+            "Locate the optical loss",
+            "Surface image",
+            5,
+            "An opaque deposit on the front cover follows the weak strip.",
+            "The cover is clear across the array.",
+            true
+          ],
+          [
+            "Review mounting angle",
+            "Site survey",
+            6,
+            "All panels face the same direction.",
+            "All panels face the same direction.",
+            false
+          ],
+          [
+            "Review inverter status",
+            "Event log",
+            2,
+            "The inverter accepts power without limiting output.",
+            "The inverter accepts power without limiting output.",
+            false
+          ],
+          [
+            "Compare module response",
+            "Current map",
+            3,
+            "A strip of cells supplies less current despite uniform light above the panel.",
+            "Cell response is even.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Open cell interconnect",
+        "complaint": "One section contributes no current in full, even sunlight.",
+        "part": "Cell array",
+        "cause": "Light reaches every row, yet a cell strip has no current. The continuity record locates a break in its interconnect.",
+        "why_keywords": [
+          "cell",
+          "break",
+          "current"
+        ],
+        "tests": [
+          [
+            "Compare ambient conditions",
+            "Weather log",
+            2,
+            "Temperature follows the usual daytime pattern.",
+            "Temperature follows the usual daytime pattern.",
+            false
+          ],
+          [
+            "Review module angle",
+            "Mounting survey",
+            6,
+            "The module faces the same direction as its neighbours.",
+            "The module faces the same direction as its neighbours.",
+            false
+          ],
+          [
+            "Compare illuminated rows",
+            "Response map",
+            2,
+            "A narrow strip is inactive despite uniform light.",
+            "All rows contribute current.",
+            true
+          ],
+          [
+            "Trace the strip connection",
+            "Continuity record",
+            4,
+            "The electrical path stops at a broken cell ribbon.",
+            "The ribbon connects adjacent cells.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Twisted mounting frame",
+        "complaint": "The module has begun to collect water in one corner despite matching the tilt of neighbouring panels.",
+        "part": "Frame and backing",
+        "cause": "The support points no longer lie in a common plane. The resulting twist in the frame leaves a low corner where water collects.",
+        "why_keywords": [
+          "frame",
+          "corner",
+          "twist"
+        ],
+        "tests": [
+          [
+            "Inspect cell appearance",
+            "Cell image",
+            7,
+            "The cell pattern shows no discolouration.",
+            "The cell pattern shows no discolouration.",
+            false
+          ],
+          [
+            "Review string output",
+            "Power log",
+            2,
+            "The string tracks nearby modules during dry weather.",
+            "The string tracks nearby modules during dry weather.",
+            false
+          ],
+          [
+            "Compare surface heights",
+            "Contour map",
+            3,
+            "The face dips near one corner while adjacent modules remain flat.",
+            "The face falls evenly toward the lower edge.",
+            true
+          ],
+          [
+            "Compare mount levels",
+            "Support survey",
+            6,
+            "One mounting pad is recessed and the frame twists toward it.",
+            "The mounting pads lie on a common plane.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Cracked front glazing",
+        "complaint": "A narrow line of reduced response appeared after a hailstorm and remains after the rain.",
+        "part": "Front cover",
+        "cause": "The crack in the front glass scatters light and creates a weak strip. The cell ribbons underneath remain continuous.",
+        "why_keywords": [
+          "glass",
+          "crack",
+          "light"
+        ],
+        "tests": [
+          [
+            "Review inverter demand",
+            "Power history",
+            5,
+            "The inverter is accepting available output.",
+            "The inverter is accepting available output.",
+            false
+          ],
+          [
+            "Compare array orientation",
+            "Site record",
+            3,
+            "The tilt matches neighbouring modules.",
+            "The tilt matches neighbouring modules.",
+            false
+          ],
+          [
+            "Locate the surface defect",
+            "Layer scan",
+            7,
+            "A branching crack is confined to the front glass above intact cell ribbons.",
+            "The glass is continuous.",
+            true
+          ],
+          [
+            "Compare optical and electrical maps",
+            "Image overlay",
+            2,
+            "A thin line of scattered light follows the low-output strip.",
+            "The face transmits light evenly.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Local cell hot spot",
+        "complaint": "A small area of the module warms sharply whenever the string supplies power. The cover is clean.",
+        "part": "Cell array",
+        "cause": "A damaged cell region carries current unevenly. The local loss appears as heat under load at the same position as the cell defect.",
+        "why_keywords": [
+          "cell",
+          "heat",
+          "load"
+        ],
+        "tests": [
+          [
+            "Compare loaded and idle images",
+            "Thermal overlay",
+            3,
+            "A single cell region heats under load and cools when demand falls.",
+            "Cell temperatures track each other.",
+            true
+          ],
+          [
+            "Review sunlight distribution",
+            "Light map",
+            4,
+            "The cover receives even sunlight.",
+            "The cover receives even sunlight.",
+            false
+          ],
+          [
+            "Check frame shape",
+            "Support survey",
+            7,
+            "The module remains flat.",
+            "The module remains flat.",
+            false
+          ],
+          [
+            "Compare cell activity",
+            "Cell emission map",
+            5,
+            "An inactive patch inside the hot cell matches a fracture in the cell layer.",
+            "All cells have continuous active areas.",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robot",
+    "name": "Industrial robot",
+    "domain": "Automation",
+    "description": "Follow an articulated arm from base to wrist. The rig is selectable as one complete assembly.",
+    "view": [
+      1.7,
+      0.75,
+      -1.2
+    ],
+    "path": "../../outputs/Sketchfab originals/industrial_robot.glb",
+    "parts": [
+      {
+        "name": "Articulated arm",
+        "info": "Base, shoulder, elbow and wrist joints position the tool. Compare joint feedback with the commanded path to localise an error.",
+        "meshes": [
+          0
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Joint encoder offset",
+        "complaint": "The gripper now misses every pickup by a similar amount after a restart.",
+        "part": "Articulated arm",
+        "cause": "The robot repeats its path, but the encoder reports the wrong elbow angle at a known pose. A reference offset shifts every pickup.",
+        "why_keywords": [
+          "elbow",
+          "encoder",
+          "offset"
+        ],
+        "tests": [
+          [
+            "Review gripping force",
+            "Gripper log",
+            4,
+            "Gripping force is stable once the object is held.",
+            "Gripping force is stable once the object is held.",
+            false
+          ],
+          [
+            "Check payload identity",
+            "Job record",
+            2,
+            "The payload matches the programmed job.",
+            "The payload matches the programmed job.",
+            false
+          ],
+          [
+            "Check the reference pose",
+            "Encoder comparison",
+            6,
+            "The elbow encoder differs from the reference angle by a consistent offset.",
+            "Every joint reading agrees with the reference fixture.",
+            true
+          ],
+          [
+            "Compare commanded elbow presets",
+            "Pose replay",
+            3,
+            "The apparent elbow error stays constant across several commanded angles, even after reversing approach.",
+            "The elbow follows each requested angle.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Wrist drive backlash",
+        "complaint": "A tool places parts correctly from one direction but overshoots from the other.",
+        "part": "Articulated arm",
+        "cause": "At each reversal, the wrist drive takes up clearance before moving the tool. This backlash changes the final orientation with approach direction.",
+        "why_keywords": [
+          "wrist",
+          "reversal",
+          "backlash"
+        ],
+        "tests": [
+          [
+            "Inspect wrist response",
+            "Drive replay",
+            6,
+            "The wrist motor reverses while the output holds briefly before moving.",
+            "The wrist follows the input through reversal.",
+            true
+          ],
+          [
+            "Compare opposing approaches",
+            "Path overlay",
+            4,
+            "Tool orientation changes with approach direction at the same commanded pose.",
+            "Both paths end at the same orientation.",
+            true
+          ],
+          [
+            "Review payload history",
+            "Job register",
+            1,
+            "All jobs use the same load.",
+            "All jobs use the same load.",
+            false
+          ],
+          [
+            "Check base location",
+            "Datum survey",
+            7,
+            "Base reference marks align.",
+            "Base reference marks align.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Incorrect tool centre point",
+        "complaint": "A replacement end tool hits its target in one orientation but misses when the wrist turns.",
+        "part": "Articulated arm",
+        "cause": "The flange reaches the correct pose. The controller still uses the old tool length, so rotating the wrist shifts the actual tool tip away from its calculated position.",
+        "why_keywords": [
+          "tool",
+          "length",
+          "wrist"
+        ],
+        "tests": [
+          [
+            "Review conveyor speed",
+            "Line log",
+            3,
+            "The target fixture is stationary.",
+            "The target fixture is stationary.",
+            false
+          ],
+          [
+            "Compare poses at one target",
+            "Path overlay",
+            2,
+            "The position error rotates with the wrist even though the flange reaches each request.",
+            "The tip stays on the common target.",
+            true
+          ],
+          [
+            "Compare active tool geometry",
+            "Configuration history",
+            4,
+            "The active tool length belongs to the previous attachment.",
+            "The active dimensions match the fitted tool.",
+            true
+          ],
+          [
+            "Review joint loads",
+            "Torque history",
+            7,
+            "All joints remain within their ordinary load band.",
+            "All joints remain within their ordinary load band.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Payload profile mismatch",
+        "complaint": "During a lift, the arm slows and reports excess axis effort. Empty moves remain smooth.",
+        "part": "Articulated arm",
+        "cause": "The effort warning follows the new load. The active payload profile still describes the empty tool, so compensation understates the load.",
+        "why_keywords": [
+          "payload",
+          "profile",
+          "load"
+        ],
+        "tests": [
+          [
+            "Compare loaded and empty moves",
+            "Joint history",
+            3,
+            "The effort warning appears only with the new object. The joint positions still follow the requested path.",
+            "Both moves follow their planned paths without effort warnings.",
+            true
+          ],
+          [
+            "Compare job and controller records",
+            "Payload register",
+            5,
+            "The job includes a heavy part but the active profile accounts only for the empty tool.",
+            "The profile includes the tool and the carried part.",
+            true
+          ],
+          [
+            "Review gripper signal",
+            "Event log",
+            2,
+            "The grip is confirmed throughout the lift.",
+            "The grip is confirmed throughout the lift.",
+            false
+          ],
+          [
+            "Compare joint reference angles",
+            "Encoder check",
+            6,
+            "All joints agree with the reference pose.",
+            "All joints agree with the reference pose.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Intermittent wrist feedback",
+        "complaint": "The controller pauses during wrist rotation. The recorded tool position briefly jumps, but the camera shows smooth motion.",
+        "part": "Articulated arm",
+        "cause": "Actual movement stays smooth while one encoder signal drops out. The false position jump comes from interrupted wrist feedback.",
+        "why_keywords": [
+          "wrist",
+          "feedback",
+          "signal"
+        ],
+        "tests": [
+          [
+            "Check part presence",
+            "Fixture history",
+            1,
+            "Each pickup station reports the expected part.",
+            "Each pickup station reports the expected part.",
+            false
+          ],
+          [
+            "Compare motion sources",
+            "Synchronized replay",
+            4,
+            "Only the controller trace jumps. The camera follows a continuous path.",
+            "The camera and controller show matching motion.",
+            true
+          ],
+          [
+            "Compare base coordinates",
+            "Survey log",
+            7,
+            "The base remains at its reference position.",
+            "The base remains at its reference position.",
+            false
+          ],
+          [
+            "Compare joint channels",
+            "Feedback record",
+            6,
+            "The wrist position signal disappears briefly just before each pause.",
+            "Every joint returns a continuous signal.",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev",
+    "name": "EV battery pack",
+    "domain": "Electric mobility",
+    "description": "Explore the external pack assembly and use recorded traces to investigate internal symptoms.",
+    "view": [
+      -0.8,
+      1.45,
+      1.9
+    ],
+    "path": "../../outputs/Sketchfab originals/tesla_batterie_pack_v2.glb",
+    "parts": [
+      {
+        "name": "Battery enclosure",
+        "info": "The broad underfloor enclosure houses the cell modules and thermal management system. Internal cells are hidden in this model.",
+        "meshes": [
+          31
+        ]
+      },
+      {
+        "name": "Raised end cover",
+        "info": "The raised enclosure protects the end compartment. Compare its condition with the rest of the pack.",
+        "meshes": [
+          0,
+          1,
+          2,
+          32,
+          33,
+          34,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      {
+        "name": "Perimeter hardware",
+        "info": "The repeating fasteners hold the two enclosure surfaces together around the edge.",
+        "meshes": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ]
+      },
+      {
+        "name": "End fittings",
+        "info": "These fittings form part of the external interfaces at the end of the tray.",
+        "meshes": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Weak module under load",
+        "complaint": "The vehicle limits acceleration even though the charge display still shows energy available. The alert clears immediately at rest.",
+        "part": "Battery enclosure",
+        "cause": "The voltage of one module falls more than the others under load. The pack controller limits power to protect that module.",
+        "why_keywords": [
+          "module",
+          "voltage",
+          "load"
+        ],
+        "tests": [
+          [
+            "Compare acceleration events",
+            "Power history",
+            3,
+            "The power limit coincides with a fall in the lowest module voltage.",
+            "Module voltage stays within the usual load envelope.",
+            true
+          ],
+          [
+            "Review wheel speeds",
+            "Traction log",
+            3,
+            "Wheel speeds agree through acceleration.",
+            "Wheel speeds agree through acceleration.",
+            false
+          ],
+          [
+            "Review cooling requests",
+            "Thermal log",
+            4,
+            "The cooling system follows the requested state.",
+            "The cooling system follows the requested state.",
+            false
+          ],
+          [
+            "Locate the voltage change",
+            "Module trace",
+            6,
+            "The same module drops below its neighbours under load and recovers at rest.",
+            "All modules respond similarly to load.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Loose perimeter fasteners",
+        "complaint": "A rattle comes from beneath the vehicle on uneven roads. Propulsion remains normal.",
+        "part": "Perimeter hardware",
+        "cause": "The rattle follows road movement. Local motion at the pack seam and lifted fastener heads identify a loose perimeter joint.",
+        "why_keywords": [
+          "fastener",
+          "seam",
+          "motion"
+        ],
+        "tests": [
+          [
+            "Inspect the cover joint",
+            "Motion overlay",
+            6,
+            "Several fastener heads lift with the cover at the noisy section.",
+            "The fastener heads remain seated.",
+            true
+          ],
+          [
+            "Review charge acceptance",
+            "Charge history",
+            7,
+            "The pack accepts the scheduled charge.",
+            "The pack accepts the scheduled charge.",
+            false
+          ],
+          [
+            "Compare module temperatures",
+            "Thermal summary",
+            3,
+            "Temperatures stay evenly distributed.",
+            "Temperatures stay evenly distributed.",
+            false
+          ],
+          [
+            "Localise the noise",
+            "Road replay",
+            4,
+            "Noise peaks along one side seam of the pack as the body moves.",
+            "The pack seam stays quiet.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Raised cover seal gap",
+        "complaint": "A moisture alert follows wet weather. The central tray and underside look dry.",
+        "part": "Raised end cover",
+        "cause": "The moisture trace begins beneath the raised end cover. A gap in that cover seal explains the local entry path.",
+        "why_keywords": [
+          "cover",
+          "seal",
+          "moisture"
+        ],
+        "tests": [
+          [
+            "Review wheel movement",
+            "Traction history",
+            3,
+            "The wheel speeds agree.",
+            "The wheel speeds agree.",
+            false
+          ],
+          [
+            "Compare humidity locations",
+            "Compartment map",
+            2,
+            "The moisture increase starts inside the raised end compartment.",
+            "All compartment readings follow ambient conditions.",
+            true
+          ],
+          [
+            "Review enclosure seal survey",
+            "Inspection record",
+            5,
+            "The raised cover has a discontinuous seal exactly where the moisture trace begins.",
+            "The cover seal is continuous.",
+            true
+          ],
+          [
+            "Review cell balancing",
+            "Pack log",
+            6,
+            "No unusual balancing demand is recorded.",
+            "No unusual balancing demand is recorded.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Restricted pack cooling",
+        "complaint": "A thermal power limit appears during a sustained climb, then clears after the vehicle rests.",
+        "part": "Battery enclosure",
+        "cause": "The pump receives a normal request but a restriction limits flow through the pack cooling circuit. Heat builds up in several modules together.",
+        "why_keywords": [
+          "cooling",
+          "flow",
+          "heat"
+        ],
+        "tests": [
+          [
+            "Compare temperature and demand",
+            "Drive log",
+            3,
+            "Most modules warm together until the controller reduces power.",
+            "Temperatures stabilise under the sustained demand.",
+            true
+          ],
+          [
+            "Compare wheel speeds",
+            "Traction report",
+            3,
+            "All wheel signals agree.",
+            "All wheel signals agree.",
+            false
+          ],
+          [
+            "Review charge connector state",
+            "Event history",
+            2,
+            "The vehicle was disconnected before the drive.",
+            "The vehicle was disconnected before the drive.",
+            false
+          ],
+          [
+            "Compare cooling branches",
+            "Flow survey",
+            7,
+            "The pack branch shows low flow and a local pressure drop across an obstruction.",
+            "Coolant flows evenly through the pack.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Biased module temperature reading",
+        "complaint": "The vehicle reports one hot battery region after standing overnight in a cool garage.",
+        "part": "Battery enclosure",
+        "cause": "The channel reports heat even at rest. A comparison against an independent sensor at the same module confirms an offset in the temperature signal.",
+        "why_keywords": [
+          "sensor",
+          "temperature",
+          "offset"
+        ],
+        "tests": [
+          [
+            "Review enclosure condition",
+            "Seal record",
+            6,
+            "No moisture is detected.",
+            "No moisture is detected.",
+            false
+          ],
+          [
+            "Compare overnight traces",
+            "Temperature log",
+            3,
+            "One module reading stays high as all surrounding points cool together.",
+            "All readings converge toward ambient temperature.",
+            true
+          ],
+          [
+            "Review charge state",
+            "Energy history",
+            2,
+            "No overnight charging event occurred.",
+            "No overnight charging event occurred.",
+            false
+          ],
+          [
+            "Check independent reference",
+            "Sensor comparison",
+            5,
+            "A second reading at the same module is normal. The original channel has a persistent positive offset.",
+            "Both channels agree at the module.",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jet",
+    "name": "Turbofan engine",
+    "domain": "Aerospace",
+    "description": "Follow air from the inlet through the bypass duct and the core, then trace power back through the shaft.",
+    "view": [
+      -0.65,
+      0.55,
+      1.85
+    ],
+    "path": "../../outputs/Sketchfab originals/turbofan_engine_cutaway_aerospace_3d_model.glb",
+    "parts": [
+      {
+        "name": "Spinner",
+        "info": "The central cone guides incoming air around the fan hub.",
+        "meshes": [
+          0
+        ]
+      },
+      {
+        "name": "Fan blades",
+        "info": "The front fan accelerates air. Much of it travels around the engine core through the bypass duct.",
+        "meshes": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Inlet casing",
+        "info": "The intake lip and fan case surround the fan. Inlet disturbances can affect the entire fan disc.",
+        "meshes": [
+          23,
+          28
+        ]
+      },
+      {
+        "name": "Bypass duct",
+        "info": "The outer duct carries fan air past the hot core. Isolate it to see the separate outer flow path.",
+        "meshes": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "name": "Front compressor",
+        "info": "Successive rows of blades raise the pressure of the air entering the core.",
+        "meshes": [
+          25,
+          26,
+          34,
+          43
+        ]
+      },
+      {
+        "name": "Rear compressor",
+        "info": "Later stages compress the core flow further before it reaches the combustor.",
+        "meshes": [
+          19,
+          20,
+          21,
+          33,
+          41,
+          42
+        ]
+      },
+      {
+        "name": "Compressor casing",
+        "info": "These annular walls contain the compressed air and set the clearance around the blade rows.",
+        "meshes": [
+          17,
+          18,
+          24
+        ]
+      },
+      {
+        "name": "Combustor section",
+        "info": "Fuel and compressed air mix in this section. The hot gas that leaves it drives the turbines.",
+        "meshes": [
+          4,
+          29,
+          40
+        ]
+      },
+      {
+        "name": "High-pressure turbine",
+        "info": "The first hot turbine stages supply work to the high-pressure compressor.",
+        "meshes": [
+          9,
+          10
+        ]
+      },
+      {
+        "name": "Low-pressure turbine",
+        "info": "These downstream blade rows extract power for the fan and front compressor.",
+        "meshes": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          30
+        ]
+      },
+      {
+        "name": "Core casing",
+        "info": "The core walls define the gas path around the combustion and turbine sections.",
+        "meshes": [
+          22,
+          27,
+          36,
+          37,
+          38,
+          39
+        ]
+      },
+      {
+        "name": "Shaft and supports",
+        "info": "The shaft transmits torque from the turbine toward the compressor. Bearings support the rotating assembly.",
+        "meshes": [
+          16,
+          35
+        ]
+      },
+      {
+        "name": "Exhaust nozzle",
+        "info": "The converging exit and central cone guide the core exhaust aft.",
+        "meshes": [
+          31,
+          32
+        ]
+      },
+      {
+        "name": "Lower fittings",
+        "info": "These exterior fittings sit below the bypass casing. They provide a reference for the underside of the engine.",
+        "meshes": [
+          1,
+          8
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "title": "Fan blade impact damage",
+        "complaint": "A ground run ended early after a new vibration appeared at the front of the engine.",
+        "part": "Fan blades",
+        "cause": "The vibration follows fan speed. A dent in a blade edge explains the change in balance after the impact.",
+        "why_keywords": [
+          "fan",
+          "vibration",
+          "dent"
+        ],
+        "tests": [
+          [
+            "Review the blade sweep",
+            "Inlet camera",
+            6,
+            "One fan blade has a fresh dent on its leading edge.",
+            "The leading edges have matching profiles.",
+            true
+          ],
+          [
+            "Compare vibration orders",
+            "Run log",
+            3,
+            "The strongest pulse follows fan speed even as the core slows.",
+            "No pulse stands out at fan speed.",
+            true
+          ],
+          [
+            "Check the oil filter history",
+            "Service record",
+            2,
+            "No new metal appears in the filter record.",
+            "No new metal appears in the filter record.",
+            false
+          ],
+          [
+            "Compare turbine temperatures",
+            "Trend plot",
+            4,
+            "The turbine temperature pattern is even.",
+            "The turbine temperature pattern is even.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Front compressor fouling",
+        "complaint": "The engine uses more fuel for the same thrust after a season of dusty operation.",
+        "part": "Front compressor",
+        "cause": "Deposits distort the blade profiles in the front compressor. The pressure loss starts there and leaves the rear stages with less pressure at their inlet.",
+        "why_keywords": [
+          "compressor",
+          "deposits",
+          "pressure"
+        ],
+        "tests": [
+          [
+            "Review bearing condition",
+            "Oil monitor",
+            3,
+            "Bearing debris stays at its usual level.",
+            "Bearing debris stays at its usual level.",
+            false
+          ],
+          [
+            "Check nozzle profile",
+            "Exit scan",
+            7,
+            "The exit opening matches its reference shape.",
+            "The exit opening matches its reference shape.",
+            false
+          ],
+          [
+            "Inspect front blade surfaces",
+            "Borescope record",
+            7,
+            "A rough layer of dust coats the front compressor blades.",
+            "The blade surfaces are clean.",
+            true
+          ],
+          [
+            "Compare stage pressure rise",
+            "Station plot",
+            4,
+            "Pressure rise falls short first in the front compressor. The fan tracks its reference.",
+            "The front stages produce their expected pressure rise.",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Uneven fuel distribution",
+        "complaint": "An engine run shows a hot sector at the exhaust even though overall thrust stays close to the request.",
+        "part": "Combustor section",
+        "cause": "The hot sector starts just downstream of the combustor. The corresponding fuel nozzle delivers more than its neighbours, creating local heating.",
+        "why_keywords": [
+          "fuel",
+          "nozzle",
+          "hot"
+        ],
+        "tests": [
+          [
+            "Review shaft support trends",
+            "Bearing monitor",
+            4,
+            "Shaft movement follows the reference envelope.",
+            "Shaft movement follows the reference envelope.",
+            false
+          ],
+          [
+            "Compare nozzle delivery",
+            "Fuel distribution report",
+            5,
+            "The nozzle feeding that sector delivers more fuel than the others under the same command.",
+            "The nozzle delivery patterns match.",
+            true
+          ],
+          [
+            "Locate the temperature spread",
+            "Station map",
+            3,
+            "The incoming compressor air is even. The hot sector first appears at the combustor exit.",
+            "The temperature pattern is even across both stations.",
+            true
+          ],
+          [
+            "Compare fan and inlet noise",
+            "Acoustic history",
+            6,
+            "The fan produces its usual sound.",
+            "The fan produces its usual sound.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Exhaust nozzle distortion",
+        "complaint": "Thrust falls after maintenance. The fan reaches its requested speed but the exhaust pattern is uneven.",
+        "part": "Exhaust nozzle",
+        "cause": "The exhaust flow stays even through the turbine and becomes uneven at the outlet. Distortion of the nozzle wall narrows the passage on one side.",
+        "why_keywords": [
+          "nozzle",
+          "exhaust",
+          "distortion"
+        ],
+        "tests": [
+          [
+            "Review the outlet profile",
+            "Geometry scan",
+            5,
+            "A distorted nozzle wall narrows the passage on the weak side.",
+            "The nozzle matches its circular reference.",
+            true
+          ],
+          [
+            "Compare gas path stations",
+            "Flow survey",
+            4,
+            "Flow is even at the turbine exit but uneven at the nozzle outlet.",
+            "Flow remains evenly distributed at both stations.",
+            true
+          ],
+          [
+            "Compare fuel delivery",
+            "Nozzle balance report",
+            7,
+            "The fuel injectors deliver evenly.",
+            "The fuel injectors deliver evenly.",
+            false
+          ],
+          [
+            "Review hub vibration",
+            "Run history",
+            2,
+            "Fan vibration remains at baseline.",
+            "Fan vibration remains at baseline.",
+            false
+          ]
+        ]
+      },
+      {
+        "title": "Excess bearing clearance",
+        "complaint": "An oscillation grows during acceleration, peaks at a particular speed and then falls again.",
+        "part": "Shaft and supports",
+        "cause": "The motion is greatest at a shaft support. Excess clearance lets the shaft move inside the bearing as it passes through the affected speed range.",
+        "why_keywords": [
+          "shaft",
+          "clearance",
+          "bearing"
+        ],
+        "tests": [
+          [
+            "Compare shaft position to support",
+            "Orbit plot",
+            6,
+            "The shaft orbit widens across an enlarged bearing clearance at that support.",
+            "The shaft follows its usual small orbit.",
+            true
+          ],
+          [
+            "Review the fan edges",
+            "Intake image",
+            4,
+            "All fan edges match their profiles.",
+            "All fan edges match their profiles.",
+            false
+          ],
+          [
+            "Check exit temperature symmetry",
+            "Temperature map",
+            7,
+            "The exhaust pattern is even.",
+            "The exhaust pattern is even.",
+            false
+          ],
+          [
+            "Compare vibration locations",
+            "Run-up survey",
+            3,
+            "Motion peaks at the centre shaft support while the outer fan case moves little.",
+            "Shaft motion stays within the reference envelope.",
+            true
+          ]
+        ]
+      }
+    ]
+  }
+]

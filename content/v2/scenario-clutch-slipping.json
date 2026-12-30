@@ -1,0 +1,84 @@
+{
+  "_comment": "Breakpoint v2 fault scenario. One file = one fault = one row of the fault x test matrix. Teacher copies this file and edits it; no GUI editor needed. Ship 3 files for the same bike so tests can tell faults apart.",
+  "id": "bike.clutch.friction_plates_worn",
+  "schema": 1,
+  "model": "models/bike150.glb",
+  "title": "Clutch slipping (worn friction plates)",
+  "domain": "automobile",
+  "difficulty": 2,
+  "skills": ["clutch.function", "free_play.measure", "slip_test", "oil_spec"],
+
+  "complaint": "Rider says: engine revs go up but the bike does not pick up speed, worst in top gear going uphill. Smells hot after a long ride.",
+
+  "healthy_state": {
+    "_comment": "Chaos-Toolkit style: what the model is like before the fault. Also the pass condition after the repair.",
+    "clutch.friction_plate_mm": 3.0,
+    "clutch.lever_free_play_mm": 12,
+    "engine.oil_grade": "20W40_JASO_MA2",
+    "road_test.speed_follows_rpm": true
+  },
+
+  "inject": {
+    "_comment": "What the teacher switches on. node = glTF node to swap/mark, set = state values the engine reads.",
+    "node": "clutch_friction_plate_01..04",
+    "visual": "worn",
+    "set": {
+      "clutch.friction_plate_mm": 2.1,
+      "road_test.speed_follows_rpm": false
+    }
+  },
+
+  "symptoms": [
+    { "channel": "road_test", "text": "rpm climbs to 7000, speed stays at 45 km/h" },
+    { "channel": "sound", "clip": "audio/rev_no_pull.ogg" },
+    { "channel": "smell_note", "text": "burnt friction smell reported" },
+    { "channel": "dash", "text": "no warning lights" }
+  ],
+
+  "tests": [
+    { "id": "t_lever_play", "label": "Measure clutch lever free play", "tool": "ruler", "minutes": 2,
+      "faulty": "12 mm - within spec", "healthy": "12 mm - within spec", "informative": false },
+    { "id": "t_static_slip", "label": "Static slip test: 2nd gear, front brake held, release clutch", "tool": "hands", "minutes": 3,
+      "faulty": "Engine does NOT stall, revs on - clutch is slipping", "healthy": "Engine stalls immediately", "informative": true },
+    { "id": "t_oil_check", "label": "Check engine oil level and grade on filler cap", "tool": "dipstick", "minutes": 3,
+      "faulty": "Correct 20W40 JASO MA2, level OK", "healthy": "Correct 20W40 JASO MA2, level OK", "informative": false },
+    { "id": "t_open_clutch_cover", "label": "Remove clutch cover", "tool": "socket_set", "minutes": 10,
+      "requires": ["t_static_slip"], "faulty": "Cover off, plate pack visible", "healthy": "Cover off, plate pack visible", "informative": false },
+    { "id": "t_measure_plates", "label": "Measure friction plate thickness", "tool": "vernier", "minutes": 5,
+      "requires": ["t_open_clutch_cover"], "faulty": "2.1 mm - below 2.6 mm service limit", "healthy": "3.0 mm - OK", "informative": true },
+    { "id": "t_spring_length", "label": "Measure clutch spring free length", "tool": "vernier", "minutes": 5,
+      "requires": ["t_open_clutch_cover"], "faulty": "34.8 mm - within spec", "healthy": "34.8 mm - within spec", "informative": false },
+    { "id": "t_plug", "label": "Inspect spark plug", "tool": "plug_spanner", "minutes": 4,
+      "faulty": "Normal tan colour", "healthy": "Normal tan colour", "informative": false, "distractor": true },
+    { "id": "t_chain", "label": "Check chain slack", "tool": "ruler", "minutes": 3,
+      "faulty": "25 mm - within spec", "healthy": "25 mm - within spec", "informative": false, "distractor": true },
+    { "id": "t_brake_drag", "label": "Spin rear wheel, check for brake drag", "tool": "hands", "minutes": 2,
+      "faulty": "Wheel spins free", "healthy": "Wheel spins free", "informative": false, "distractor": true }
+  ],
+
+  "fix": {
+    "_comment": "Student must do these actions on the 3D model, in order. Pass = healthy_state restored.",
+    "steps": [
+      { "action": "remove", "node": "clutch_cover" },
+      { "action": "replace", "node": "clutch_friction_plate_01..04", "with": "part.friction_plate_new" },
+      { "action": "torque", "node": "clutch_spring_bolt_01..04", "value_nm": 10 },
+      { "action": "refit", "node": "clutch_cover" },
+      { "action": "verify", "test": "t_static_slip", "expect": "healthy" }
+    ],
+    "wrong_fixes": [
+      { "node": "clutch_cable_adjuster", "feedback": "Free play was already 12 mm. Tightening the cable here will make it worse, not better." },
+      { "node": "spark_plug", "feedback": "The plug was normal and the engine revs fine. The power is being lost after the engine, not in it." }
+    ]
+  },
+
+  "expert_path": ["t_static_slip", "t_lever_play", "t_oil_check", "t_open_clutch_cover", "t_measure_plates"],
+  "expert_minutes": 23,
+
+  "why_prompt": "In one line: where is the power being lost, and what told you that?",
+  "why_keywords": ["slip", "friction plate", "worn", "below service limit", "engine fine"],
+
+  "siblings": [
+    "bike.clutch.cable_overtight",
+    "bike.clutch.wrong_oil_friction_modified"
+  ]
+}

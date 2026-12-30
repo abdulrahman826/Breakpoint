@@ -1,0 +1,280 @@
+{
+  "schema": "breakpoint.skillmap/1",
+  "_comment": [
+    "The cross-machine skill map. This is the file that makes 'the same weak skill comes back",
+    "on a different machine' mean something.",
+    "",
+    "A scenario's own skill strings are machine-specific ('slip_test', 'oil_spec'). Those cannot",
+    "transfer: nothing about a slip test applies to a pump. What transfers is the DIAGNOSTIC MOVE",
+    "underneath it -- 'the source is running but the output is missing, so find where it stops'.",
+    "Those moves are listed here, each with the form it takes on every machine we build.",
+    "",
+    "The skill memory (skill_memory.py) tracks these generic ids, never the machine-specific ones.",
+    "When one falls due, the scheduler picks a fault that exercises it on a machine the student",
+    "did NOT last practise it on. That is the whole mechanism.",
+    "",
+    "INVARIANT, checked by skillmap.py: every skill here appears on at least two machines.",
+    "A skill on one machine cannot transfer, so it does not belong in this file -- it belongs in",
+    "the scenario's own skills list, and legacy_map maps it to [] to say so out loud."
+  ],
+  "machines": {
+    "bike_clutch": {
+      "name": "Motorcycle clutch",
+      "domain": "automobile",
+      "model": "models/bike150.glb",
+      "status": "model built, scenario built",
+      "nodes": [
+        "clutch_basket",
+        "clutch_cover",
+        "clutch_friction_plate_01..04",
+        "clutch_steel_plate_01..03",
+        "clutch_spring_bolt_01..04",
+        "clutch_hub",
+        "part.friction_plate_new",
+        "clutch_cable_adjuster",
+        "spark_plug",
+        "engine_oil_filler_cap",
+        "bike_chain_upper",
+        "bike_brake_disc_rear",
+        "clutch_lever"
+      ]
+    },
+    "centrifugal_pump": {
+      "name": "Single-stage centrifugal pump",
+      "domain": "machinery",
+      "model": "models/pump.glb",
+      "status": "model built, scenario built",
+      "note": "Standard diploma lab machine. Test ids below are the contract the pump scenarios must satisfy.",
+      "nodes": [
+        "pump_casing",
+        "pump_impeller",
+        "pump_wear_ring",
+        "pump_shaft",
+        "pump_suction_pipe",
+        "pump_suction_flange",
+        "pump_suction_gasket",
+        "pump_suction_bolt_01..04",
+        "pump_discharge_pipe",
+        "pump_discharge_flange",
+        "pump_strainer",
+        "pump_coupling",
+        "pump_motor",
+        "pump_baseplate",
+        "pump_casing_bolt_01..06",
+        "part.wear_ring_new",
+        "part.suction_gasket_new"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "trace.power.to.output",
+      "name": "Find where the power stops",
+      "means": "The source is running but the output is missing. Work along the chain until you find the break.",
+      "on": {
+        "bike_clutch": {
+          "symptom": "the engine revs but the bike does not pick up speed",
+          "tests": [
+            "t_static_slip"
+          ]
+        },
+        "centrifugal_pump": {
+          "symptom": "the motor runs but little or no water is delivered",
+          "tests": [
+            "t_discharge_pressure",
+            "t_flow_rate"
+          ]
+        }
+      }
+    },
+    {
+      "id": "measure.against.spec",
+      "name": "Measure it, then check the book",
+      "means": "A part is not worn because it looks worn. Take the reading and compare it with the service limit.",
+      "on": {
+        "bike_clutch": {
+          "symptom": "friction plate thickness against the 2.5 mm service limit",
+          "tests": [
+            "t_measure_plates",
+            "t_spring_length"
+          ]
+        },
+        "centrifugal_pump": {
+          "symptom": "wear ring clearance against the maker's limit",
+          "tests": [
+            "t_impeller_clearance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "test.that.discriminates",
+      "name": "Pick a test that can change your mind",
+      "means": "A test that gives the same answer whichever cause is true tells you nothing. Choose the one that splits the candidates.",
+      "on": {
+        "bike_clutch": {
+          "symptom": "the slip test splits the candidates; plug, chain and brake drag do not",
+          "tests": [
+            "t_static_slip"
+          ],
+          "dead_ends": [
+            "t_plug",
+            "t_chain",
+            "t_brake_drag"
+          ]
+        },
+        "centrifugal_pump": {
+          "symptom": "suction vacuum splits an air leak from a worn impeller; motor current does not",
+          "tests": [
+            "t_suction_vacuum"
+          ],
+          "dead_ends": [
+            "t_motor_current",
+            "t_coupling_align",
+            "t_bearing_temp"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cheap.checks.first",
+      "name": "Check the cheap things before opening anything",
+      "means": "Level, supply, setting and fastening cost minutes. Taking the machine apart costs hours.",
+      "on": {
+        "bike_clutch": {
+          "symptom": "lever free play and oil grade before the clutch cover comes off",
+          "tests": [
+            "t_lever_play",
+            "t_oil_check"
+          ],
+          "before": [
+            "t_open_clutch_cover"
+          ]
+        },
+        "centrifugal_pump": {
+          "symptom": "priming, suction level and strainer before the casing comes off",
+          "tests": [
+            "t_prime_level",
+            "t_strainer"
+          ],
+          "before": [
+            "t_open_casing"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wear.versus.adjustment",
+      "name": "Tell a worn part from a wrong setting",
+      "means": "The same symptom comes from something used up and from something set wrong. They need different repairs.",
+      "on": {
+        "bike_clutch": {
+          "symptom": "free play set too tight looks exactly like worn friction plates",
+          "tests": [
+            "t_lever_play",
+            "t_measure_plates"
+          ]
+        },
+        "centrifugal_pump": {
+          "symptom": "an air leak on the suction side looks exactly like a worn impeller",
+          "tests": [
+            "t_suction_vacuum",
+            "t_impeller_clearance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "confirm.the.repair",
+      "name": "Prove the repair with the test that found it",
+      "means": "Re-run the test that showed the fault. 'It looks fine now' is not a result.",
+      "on": {
+        "bike_clutch": {
+          "symptom": "re-run the slip test after fitting new plates",
+          "tests": [
+            "t_static_slip"
+          ]
+        },
+        "centrifugal_pump": {
+          "symptom": "re-run the flow measurement after sealing the suction joint",
+          "tests": [
+            "t_flow_rate"
+          ]
+        }
+      }
+    },
+    {
+      "id": "read.the.symptom",
+      "name": "Read exactly what the complaint says",
+      "means": "'Will not move' and 'moves then slips' are different faults. The words narrow it before any test.",
+      "on": {
+        "bike_clutch": {
+          "symptom": "revs rise with no drive, worst uphill in top gear -- not 'will not pull away at all'",
+          "tests": []
+        },
+        "centrifugal_pump": {
+          "symptom": "no flow from cold start -- not 'flow falls away once it warms up'",
+          "tests": []
+        }
+      }
+    }
+  ],
+  "legacy_map": {
+    "_comment": "Scenario skill string -> generic ids. [] means machine-local: real knowledge, but it does not transfer, so it never resurfaces elsewhere. Saying that explicitly is the point.",
+    "clutch.function": [],
+    "free_play.measure": [
+      "measure.against.spec",
+      "wear.versus.adjustment"
+    ],
+    "slip_test": [
+      "trace.power.to.output",
+      "test.that.discriminates"
+    ],
+    "oil_spec": [
+      "cheap.checks.first"
+    ]
+  },
+  "faults": [
+    {
+      "id": "bike.clutch.friction_plates_worn",
+      "machine": "bike_clutch",
+      "status": "built",
+      "skills": [
+        "trace.power.to.output",
+        "measure.against.spec",
+        "test.that.discriminates",
+        "cheap.checks.first",
+        "wear.versus.adjustment",
+        "confirm.the.repair",
+        "read.the.symptom"
+      ],
+      "scenario": "scenario-clutch-slipping.json"
+    },
+    {
+      "id": "pump.suction.air_leak",
+      "machine": "centrifugal_pump",
+      "status": "built",
+      "skills": [
+        "trace.power.to.output",
+        "test.that.discriminates",
+        "cheap.checks.first",
+        "wear.versus.adjustment",
+        "confirm.the.repair",
+        "read.the.symptom"
+      ],
+      "scenario": "scenario-pump-air-leak.json"
+    },
+    {
+      "id": "pump.impeller.wear_ring_clearance",
+      "machine": "centrifugal_pump",
+      "status": "planned",
+      "skills": [
+        "trace.power.to.output",
+        "measure.against.spec",
+        "wear.versus.adjustment",
+        "confirm.the.repair"
+      ]
+    }
+  ],
+  "transfer_rule": "When a generic skill falls due (skill_memory.next_skill), choose a fault that tags it on a machine other than the one the student last practised it on. If no other machine has it, fall back to the same machine and say so in the debrief -- never pretend a repeat is a transfer."
+}

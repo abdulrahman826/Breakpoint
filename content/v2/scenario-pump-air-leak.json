@@ -1,0 +1,102 @@
+{
+  "_comment": "Breakpoint v2 fault scenario. One file = one fault. Same schema as scenario-clutch-slipping.json; nothing in the engine knows this is a pump. Test ids are the contract fixed in skills.json.",
+  "id": "pump.suction.air_leak",
+  "schema": 1,
+  "model": "models/pump.glb",
+  "title": "Pump runs but delivers no water (air leak on the suction side)",
+  "domain": "machinery",
+  "difficulty": 3,
+  "skills": ["trace.power.to.output", "test.that.discriminates", "cheap.checks.first", "wear.versus.adjustment", "confirm.the.repair", "read.the.symptom"],
+
+  "machine_note": "3 HP end-suction centrifugal pump, 50 mm suction, 3 m static suction lift, 415 V 3-phase. Service limits are the maker's.",
+
+  "complaint": "Lab attendant says: the motor starts and sounds normal, but the delivery tank barely fills. The discharge gauge needle will not sit still. It has been like this since Monday, from the first start of the day - it does not get worse as it warms up.",
+
+  "healthy_state": {
+    "_comment": "What the model is like before the fault. Also the pass condition after the repair.",
+    "pump.suction_vacuum_mmhg": 255,
+    "pump.discharge_pressure_bar": 2.4,
+    "pump.discharge_steady": true,
+    "pump.flow_lpm": 330,
+    "pump.wear_ring_clearance_mm": 0.33,
+    "pump.suction_gasket_sealed": true
+  },
+
+  "inject": {
+    "_comment": "Teacher switches this on. The gasket is cracked, so air is drawn in through the suction flange joint.",
+    "node": "pump_suction_gasket",
+    "visual": "cracked",
+    "set": {
+      "pump.suction_vacuum_mmhg": 90,
+      "pump.discharge_pressure_bar": 0.8,
+      "pump.discharge_steady": false,
+      "pump.flow_lpm": 85,
+      "pump.suction_gasket_sealed": false
+    }
+  },
+
+  "symptoms": [
+    { "channel": "gauge", "text": "discharge gauge swinging between 0.4 and 1.1 bar" },
+    { "channel": "sound", "clip": "audio/pump_gurgle.ogg" },
+    { "channel": "sight", "text": "water in the delivery pipe looks milky, full of fine bubbles" },
+    { "channel": "panel", "text": "no trip, no overload, motor sounds normal" }
+  ],
+
+  "tests": [
+    { "id": "t_prime_level", "label": "Open the priming plug and check the water level", "tool": "hands", "minutes": 2,
+      "faulty": "Casing full at first, but the level drops while you watch", "healthy": "Casing stays full", "informative": true },
+    { "id": "t_discharge_pressure", "label": "Read the discharge pressure gauge with the valve part open", "tool": "gauge", "minutes": 3,
+      "faulty": "0.4 to 1.1 bar, needle swinging - should be 2.4 bar steady", "healthy": "2.4 bar, steady", "informative": true },
+    { "id": "t_flow_rate", "label": "Time how long the pump takes to fill the 100 litre measuring tank", "tool": "stopwatch", "minutes": 6,
+      "faulty": "85 litres per minute, surging", "healthy": "330 litres per minute, steady", "informative": true },
+    { "id": "t_strainer", "label": "Lift the foot strainer and inspect it", "tool": "hands", "minutes": 5,
+      "faulty": "Clear, no weed or silt", "healthy": "Clear, no weed or silt", "informative": false },
+    { "id": "t_suction_vacuum", "label": "Fit a vacuum gauge to the suction tapping and read it running", "tool": "vacuum_gauge", "minutes": 6,
+      "faulty": "90 mm Hg - far LESS vacuum than the 3 m lift needs", "healthy": "255 mm Hg - correct for a 3 m lift", "informative": true },
+    { "id": "t_suction_joint_soap", "label": "Brush soap solution over the suction flange joint while running", "tool": "soap_brush", "minutes": 5,
+      "requires": ["t_suction_vacuum"], "faulty": "Soap film is sucked INWARD at the flange joint and disappears", "healthy": "Soap film sits still on the joint", "informative": true },
+    { "id": "t_motor_current", "label": "Clamp-meter the motor line current", "tool": "clamp_meter", "minutes": 4,
+      "faulty": "3.1 A - below the 4.3 A full-load figure", "healthy": "4.3 A", "informative": false, "distractor": true,
+      "why_not": "Low current only says the pump is doing less work. A worn impeller gives the same reading. It cannot tell the two apart." },
+    { "id": "t_coupling_align", "label": "Dial-gauge the coupling alignment", "tool": "dial_gauge", "minutes": 12,
+      "faulty": "0.05 mm - within the 0.10 mm limit", "healthy": "0.05 mm - within the 0.10 mm limit", "informative": false, "distractor": true },
+    { "id": "t_bearing_temp", "label": "Infrared-read the bearing housing temperature", "tool": "ir_thermometer", "minutes": 3,
+      "faulty": "42 C - normal", "healthy": "42 C - normal", "informative": false, "distractor": true },
+    { "id": "t_open_casing", "label": "Drain and unbolt the volute casing", "tool": "socket_set", "minutes": 40,
+      "faulty": "Casing open, impeller and wear ring visible", "healthy": "Casing open, impeller and wear ring visible", "informative": false },
+    { "id": "t_impeller_clearance", "label": "Feeler-gauge the wear ring clearance", "tool": "feeler_gauge", "minutes": 10,
+      "requires": ["t_open_casing"], "faulty": "0.33 mm - well inside the 0.70 mm service limit", "healthy": "0.33 mm - well inside the 0.70 mm service limit", "informative": true,
+      "why_not": "It does rule the impeller out, but it costs 50 minutes and a drained casing. The vacuum gauge rules it out in six, from outside." }
+  ],
+
+  "fix": {
+    "_comment": "Student does these on the 3D model, in order. Pass = healthy_state restored.",
+    "steps": [
+      { "action": "remove", "node": "pump_suction_bolt_01..04" },
+      { "action": "remove", "node": "pump_suction_flange" },
+      { "action": "replace", "node": "pump_suction_gasket", "with": "part.suction_gasket_new" },
+      { "action": "refit", "node": "pump_suction_flange" },
+      { "action": "torque", "node": "pump_suction_bolt_01..04", "value_nm": 22 },
+      { "action": "prime", "note": "Refill the casing through the priming plug before restarting. A dry start wrecks the mechanical seal." },
+      { "action": "verify", "test": "t_flow_rate", "expect": "healthy" }
+    ],
+    "wrong_fixes": [
+      { "node": "pump_impeller", "feedback": "Clearance measured 0.33 mm against a 0.70 mm limit. The impeller is not worn. A new impeller costs a day and changes nothing." },
+      { "node": "pump_strainer", "feedback": "The strainer was clear - and a blocked strainer would have RAISED the suction vacuum, not lowered it. The sign is wrong for this fault." },
+      { "node": "pump_coupling", "feedback": "Alignment was 0.05 mm. Misalignment destroys bearings; it cannot let air into the suction pipe." },
+      { "node": "pump_motor", "feedback": "The motor is turning at full speed and drawing less current than rated. Nothing is wrong on the electrical side - the water side is." }
+    ]
+  },
+
+  "expert_path": ["t_prime_level", "t_discharge_pressure", "t_strainer", "t_suction_vacuum", "t_suction_joint_soap"],
+  "expert_minutes": 21,
+
+  "why_prompt": "In one line: the suction gauge read LESS vacuum than a 3 m lift needs. Why does that point to an air leak and not a worn impeller?",
+  "why_keywords": ["air", "leak", "suction", "vacuum too low", "gasket", "impeller not worn"],
+
+  "siblings": [
+    "pump.impeller.wear_ring_clearance",
+    "pump.suction.strainer_blocked",
+    "pump.suction.foot_valve_leak"
+  ]
+}

@@ -1,0 +1,11 @@
+const {chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('node:assert')
+;(async()=>{const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});try{let p=await b.newPage({viewport:{width:1380,height:850},offline:true})
+let errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
+let url=pathToFileURL(__dirname+'/../dist/index.html').href+'#ac'
+await p.goto(url);const btn='#transport [data-do=gearStudio]';await p.click(btn);await p.waitForSelector('#labelLayer button')
+assert.match(await p.innerText('#count'),/111/);await p.screenshot({path:__dirname+'/overview.png'})
+await p.click('#outdoor');await p.locator('#spread').evaluate(e=>{e.value=1000;e.dispatchEvent(new Event('input'))})
+await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.screenshot({path:__dirname+'/expanded.png'})
+await p.click('#lab');await p.waitForSelector(btn);assert.equal(p.url(),url);console.log((await p.innerText('body')).slice(0,420))
+await p.goto(pathToFileURL(__dirname+'/ac.html').href);await p.setViewportSize({width:320,height:568});await p.waitForSelector('#labelLayer button');await p.waitForTimeout(600);await p.screenshot({path:__dirname+'/compact.png'});assert.deepEqual(errors,[]);console.log('OK')
+}finally{await b.close()}})()

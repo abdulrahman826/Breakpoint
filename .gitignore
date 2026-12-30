@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build-engine.cjs
+/*.png
+ac/*.html
+!ac/frame.html
+planetary/*.html
+!planetary/frame.html
+*/frames/
+*.log

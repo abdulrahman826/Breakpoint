@@ -1,0 +1,32 @@
+{
+  "name": "breakpoint-lab",
+  "version": "1.0.0",
+  "description": "Breakpoint offline 3D diagnostic lab",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node review.cjs && node history-test.cjs",
+    "e2e": "node qa-offline.cjs && node qa-touch.cjs && node qa-graphics.cjs && node qa-practice.cjs",
+    "responsive": "node ux-review.cjs && node ux-controls.cjs",
+    "check": "npm run build && npm run typecheck && npm run lint && npm test && npm run e2e && npm run responsive"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.180.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "lucide": "^1.96.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "three": "^0.180.0",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.79.0"
+  },
+  "private": true
+}

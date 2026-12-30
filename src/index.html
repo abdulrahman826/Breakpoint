@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f7" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data:; connect-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Breakpoint · Engineering lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main id="bench">
+      <div id="left">
+        <div id="worktop">
+          <div id="heading"></div>
+          <div id="stage">
+            <div id="shadow"></div>
+            <canvas
+              tabindex="0"
+              aria-label="Interactive 3D machine. Drag or use arrow keys to rotate. Use plus and minus to zoom."
+            ></canvas
+            ><img id="fallbackImage" alt="" />
+            <div id="markers"></div>
+            <div id="renderMsg" role="status">
+              Loading local files… If this remains here, extract the entire
+              application folder before opening.
+            </div>
+          </div>
+          <div id="tools"></div>
+          <div id="transport"></div>
+        </div>
+        <section id="rail" aria-label="Machine library"></section>
+      </div>
+      <aside id="panel" aria-label="Lab controls"></aside>
+    </main>
+    <section id="page" hidden></section>
+    <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Enable JavaScript to run Breakpoint.</noscript>
+  </body>
+</html>
