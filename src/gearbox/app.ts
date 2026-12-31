@@ -1,4 +1,29 @@
 import {
+  chapter,
+  chapters,
+  starts,
+  pages,
+  diagram,
+  explain,
+  extras,
+  construction,
+  glossary,
+  words,
+  formula,
+  inspections,
+  faults,
+} from "./course";
+import {
+  type Paper,
+  grade,
+  paper,
+  readPaper,
+  report,
+  domains,
+  defaults,
+  item,
+} from "./exam";
+import {
   btn,
   el,
   ib,
@@ -38,10 +63,8 @@ import {
   keyParts,
 } from "./scene";
 import {
-  topics,
   names,
   cues,
-  steps,
   predict,
   answer,
   challenges,
@@ -54,7 +77,7 @@ const m = window.catalog[0],
   tau = 2 * Math.PI;
 const modes = ["Learn", "Explore", "Practice", "Diagnose", "Assess"],
   icons: Icon[] = ["BookOpen", "Box", "Target", "Stethoscope", "ClipboardList"];
-const levels = ["Beginner", "Intermediate", "Advanced"];
+const levels = ["Foundation", "Engineering", "Advanced"];
 const log = () => ((user().lessons ??= {}).gearbox ??= {});
 const input = (id: string) => el(id) as HTMLInputElement;
 const buttons = (labels: string[], command: string, selected = -1) =>
@@ -235,35 +258,39 @@ function landing() {
   bar();
   document.body.className = "landing";
   const l = log(),
-    resume = Number(l.step) || 0;
+    resume = Number(l.page) || 0;
   const assigned = l.assignment !== undefined;
-  const next = current()
-    ? primary("resume", "Resume case")
-    : assigned
-      ? primary(
-          l.difficulty === "2" ? "mode:4" : "mode:3",
-          "Open assigned case " + pad(Number(l.assignment) + 1),
-        )
-      : l.completed
-        ? primary("mode:2", "Practice recall")
-        : primary("mode:0", l.step ? "Continue lesson" : "Start learning");
+  const next = readPaper(l.draft)
+    ? primary("mode:4", "Resume assessment")
+    : current()
+      ? primary("resume", "Resume case")
+      : assigned
+        ? primary(
+            l.difficulty === "2" ? "mode:4" : "mode:3",
+            l.difficulty === "2"
+              ? "Open assessment"
+              : "Open assigned case " + pad(Number(l.assignment) + 1),
+          )
+        : l.completed
+          ? primary("mode:2", "Practice recall")
+          : primary("mode:0", l.page ? "Continue lesson" : "Start learning");
   const queue = schedule([m])[0];
   el("home").innerHTML =
     '<div class="intro"><div class="eyebrow"><i></i> POWER TRANSMISSION</div><h1>Planetary gearbox</h1><p>How does this gear train slow the output shaft and increase torque?</p><div class="meta">' +
     icon("Box") +
     "186 parts <em></em>" +
     icon("BookOpen") +
-    "7 steps <em></em>" +
+    "7 chapters <em></em>" +
     icon("Stethoscope") +
     '5 cases</div><div class="row">' +
     next +
     btn("mode:1", "Explore freely " + icon("ArrowUpRight"), "link") +
     "</div>" +
-    (!assigned && !current() && l.step && !l.completed
-      ? "<small>Resume at step " +
+    (!l.draft && !assigned && !current() && l.page && !l.completed
+      ? "<small>Resume at page " +
         (resume + 1) +
         " · " +
-        steps[resume] +
+        (pages[resume]?.[0] ?? "") +
         "</small>"
       : "") +
     "</div>" +
@@ -326,7 +353,7 @@ function choose(i: number) {
   bar();
   if (i === 0) {
     level = Number(log().level) || 0;
-    lesson(Math.min(6, Number(log().step) || 0));
+    lesson(Number(log().page) || 0);
     return;
   }
   if (i === 1) {
@@ -337,7 +364,12 @@ function choose(i: number) {
     group = 0;
   }
   if (i === 2) {
-    practice(0);
+    practice(-1);
+    return;
+  }
+  if (inExam()) {
+    level = Number(log().level) || 0;
+    enterExam();
     return;
   }
   if (i >= 3) {
@@ -365,6 +397,7 @@ function render(keep = false) {
   if (mode === 0) learnPanel();
   else if (mode === 1) explorePanel();
   else if (mode === 2) practicePanel();
+  else if (inExam()) examPanel();
   else casePanel();
   body.scrollTop = top;
   if (feedback && mode <= 2)
@@ -385,7 +418,7 @@ function panel(
   el("foot").hidden = !foot;
 }
 function tools() {
-  const locked = mode >= 3 && !!current() && !summary;
+  const locked = mode === 4 || (mode >= 3 && !!current() && !summary);
   const promptCard =
     prompt < 0
       ? ""
@@ -450,7 +483,7 @@ function tools() {
     btn("slow", s.slow ? "¼×" : "1×", s.slow ? "on" : "", "Playback speed") +
     '<span class="divider"></span>';
   el("controls").innerHTML =
-    live && s.build < 0
+    live && s.build < 0 && !inExam() && !(mode === 2 && tab < 0)
       ? viewsBar +
         '<div class="dock">' +
         (!s.solo ? playback : "") +
@@ -504,41 +537,142 @@ function spotlight(id: number, name: string, caption = "") {
   s.label = name;
   s.caption = caption;
 }
+let example = 1,
+  focus = 0,
+  routeIndex = 0;
+const routes: [number, string, string][] = [
+  [29, "Input shaft", "The motor turns the rod at the front."],
+  [107, "Sun gear", "The rod turns the central gear."],
+  [109, "Planet gears", "The sun pushes each planet so it spins."],
+  [
+    106,
+    "Fixed ring",
+    "The planets roll around the inside of the stationary ring.",
+  ],
+  [110, "Planet pins", "The travelling planet centres move the pins."],
+  [
+    108,
+    "Carrier",
+    "The pins move this plate in the same direction as the sun.",
+  ],
+  [
+    82,
+    "Output shaft",
+    "The carrier turns this shaft more slowly, with more torque.",
+  ],
+];
+const terms = () => btn("dictionary", icon("BookOpen") + " Word guide", "link");
 function lesson(n: number) {
   reset();
-  step = n;
-  log().step = String(n);
+  step = pages[n] ? n : 0;
+  log().page = String(step);
   persist();
+  example = n === 0 ? 0 : n === 1 ? 30 : 3;
+  focus = routeIndex = 0;
   reason = log().explanation || "";
   s.guide = true;
   s.view = 3;
-  if (n < 4) {
-    spotlight(keyParts[n], names[n], cues[n]);
-    s.angle = n === 1 ? 0.65 : 0;
-    if (n === 3) s.rear = true;
+  if (step < 2) s.view = 2;
+  if (step >= 3 && step <= 6) {
+    const i = step - 3;
+    spotlight(keyParts[i], names[i], cues[i]);
+    s.rear = i === 3;
   }
-  if (n === 5) s.flow = true;
+  if (step === 7) {
+    trace(0);
+    return;
+  }
+  if (step === 10) s.flow = true;
+  if (step === 12 || step === 13) {
+    focusPart(0);
+    return;
+  }
   update(true);
   render();
 }
-function learnPanel() {
-  const [title, ...copy] = topics[step];
-  let body =
-    select("level", "Explanation level", levels, level) +
-    '<p class="lead">' +
-    copy[level] +
-    "</p>";
-  let next = primary(
-    "lesson:" + (step + 1),
-    "Next · " + (steps[step + 1] || ""),
+function trace(i: number) {
+  pause();
+  routeIndex = i;
+  const [id, name] = routes[i];
+  s.view = i === 0 || i === 6 ? 2 : 3;
+  s.rear = i >= 5;
+  spotlight(id, name);
+  update(true);
+  render();
+}
+function focusPart(i: number) {
+  pause();
+  focus = i;
+  const id = step === 12 ? construction[i][0] : [106, 112, 109, 110, 2][i];
+  s.view = 4;
+  s.amount = 1;
+  spotlight(id, parts[id - 1].name);
+  update(true);
+  render();
+}
+function lessonMenu() {
+  modal(
+    "Your course",
+    "<p>Start at the beginning or open a topic directly. You can change depth at any time.</p>" +
+      select("pathway", "Choose your pathway", levels, level) +
+      btn("placement", "Help me choose", "link") +
+      chapters
+        .map(
+          (v, i) =>
+            '<div class="chapter">' +
+            option(
+              "lesson:" + starts[i],
+              i + 1 + ". " + v,
+              chapter(step) === i,
+            ) +
+            "<small>" +
+            pages
+              .slice(starts[i], starts[i + 1])
+              .map((p, j) => btn("lesson:" + (starts[i] + j), p[0], "link"))
+              .join("") +
+            "</small></div>",
+        )
+        .join(""),
   );
-  if (step < 4) {
+}
+function learnPanel() {
+  const ch = chapter(step),
+    p = pages[step];
+  let body = '<p class="lead">' + explain(p[1]) + "</p>";
+  if (level > 0 && step !== 11) body += "<p>" + explain(p[2]) + "</p>";
+  if (level === 2 && step !== 11)
+    body += '<p class="tech">' + explain(p[3]) + "</p>";
+  let next = primary("lesson:" + (step + 1), step === 14 ? "Finish" : "Next");
+  if (step === 4 && level === 2)
+    body += formula("Spin relative to the carrier", [
+      "Sun = 900 rpm · carrier = 300 rpm",
+      "Sun relative to carrier = 900 − 300 = 600 rpm",
+      "Planet relative to carrier = −(48 ÷ 24) × 600 = −1200 rpm",
+      "The minus sign means opposite rotation.",
+    ]);
+  if (step < 3) {
+    body += '<div id="demo">' + diagram(step, example) + "</div>";
     body +=
-      '<div class="route">' +
+      "<p>" +
+      explain(
+        [
+          "The motor provides the input. The drum is the load at the output. Extra torque costs speed. A gearbox cannot create energy.",
+          "Torque = sideways force × handle length. A 20 newton push on a 30 cm handle gives 20 × 0.30 = 6 newton-metres (N·m).",
+          "One revolution is a full turn. RPM counts full turns per minute. Try six input turns. The larger wheel turns twice.",
+        ][step],
+      ) +
+      "</p>";
+  }
+  if (step >= 3 && step <= 6) {
+    const j = step - 3;
+    body +=
+      "<h3>Where to look</h3><p>" +
+      explain(extras[j][level]) +
+      '</p><div class="route">' +
       names
         .map((n, i) =>
           btn(
-            "lesson:" + i,
+            "lesson:" + (3 + i),
             "<b>" +
               pad(i + 1) +
               "</b><span>" +
@@ -546,21 +680,57 @@ function learnPanel() {
               "<small>" +
               cues[i] +
               "</small></span>" +
-              icon(i === step ? "LocateFixed" : "ChevronRight", 17),
-            i === step ? "chosen" : "",
+              icon(i === j ? "LocateFixed" : "ChevronRight", 17),
+            i === j ? "chosen" : "",
           ),
         )
         .join("") +
       "</div>";
-    if (live)
-      body += btn("one", icon("Play") + " Watch one input turn", "link");
-  } else if (step === 4) {
+  }
+  if (step === 7)
     body +=
-      predict
-        .map((v, i) => option("predict:" + i, v, done && i === 1))
-        .join("") + note(feedback, done);
-    if (!done) next = "";
-  } else if (step === 5) {
+      '<div class="detail"><b>' +
+      routes[routeIndex][1] +
+      "</b><p>" +
+      routes[routeIndex][2] +
+      "</p>" +
+      btn(
+        "trace:" + ((routeIndex + 1) % routes.length),
+        routeIndex === 6 ? "Replay path" : "Follow the next part",
+        "option",
+      ) +
+      "</div>" +
+      routes
+        .map((r, i) =>
+          option("trace:" + i, i + 1 + " · " + r[1], i === routeIndex),
+        )
+        .join("");
+  if (step === 8)
+    body +=
+      formula("Fixed ring · sun in · carrier out", [
+        "Ring teeth ÷ sun teeth",
+        "96 ÷ 48 = 2",
+        "Reduction = 1 + 2 = 3",
+        "3 sun turns → 1 carrier turn",
+      ]) +
+      "<p>Three planets share the load. The tooth counts set the ratio. The extra one accounts for the carrier moving with the planets.</p>" +
+      btn("three", icon("Play") + " Show three turns", "option");
+  if (step === 9)
+    body +=
+      formula("Worked example · speed", [
+        "Input = 900 rpm",
+        "Output = input ÷ reduction",
+        "900 ÷ 3 = 300 rpm",
+      ]) +
+      formula("Worked example · torque", [
+        "Input = 10 N·m",
+        "Ideal output = input × reduction",
+        "10 × 3 = 30 N·m",
+      ]) +
+      (level === 2
+        ? formula("With losses", ["90% = 0.90", "30 × 0.90 = 27 N·m"])
+        : "");
+  if (step === 10) {
     body +=
       '<div class="meter"><div>Sun <b id="inrpm">' +
       s.rpm +
@@ -575,7 +745,44 @@ function learnPanel() {
       "<details><summary>Compare tooth counts</summary><p>Calculator only. The model keeps its original gears. The planet has 24 teeth, so the ring needs 48 more teeth than the sun.</p>" +
       select("teeth", "Sun teeth", ["36", "48", "60"], 1) +
       '<p id="ratio"></p></details>';
-  } else {
+  }
+  if (step === 11) {
+    body +=
+      predict
+        .map((v, i) => option("predict:" + i, v, done && i === 1))
+        .join("") +
+      note(feedback, done) +
+      btn("lesson:8", "Show how the ratio works", "link");
+    if (!done) next = "";
+  }
+  if (step === 12)
+    body +=
+      '<article class="detail"><b>' +
+      construction[focus][1] +
+      "</b><p>" +
+      explain(construction[focus][2]) +
+      "</p></article>" +
+      construction
+        .map((r, i) => option("component:" + i, r[1], focus === i))
+        .join("");
+  if (step === 13) {
+    const f = faults[focus];
+    body +=
+      '<div class="detail"><h3>' +
+      f[0] +
+      "</h3><p>" +
+      explain(f[1]) +
+      "</p><b>Check</b><p>" +
+      f[2] +
+      "</p><b>Simulated repair</b><p>" +
+      f[3] +
+      "</p></div>" +
+      faults
+        .map((f, i) => option("component:" + i, f[0], focus === i))
+        .join("") +
+      btn("compare", "Compare healthy and damaged teeth", "option");
+  }
+  if (step === 14) {
     body +=
       '<label>Your explanation<textarea id="reason" maxlength="700" rows="4">' +
       esc(reason) +
@@ -584,20 +791,27 @@ function learnPanel() {
       note(feedback, done);
     next = done ? primary("mode:2", "Start practice") : "";
   }
+  if (step >= 3 && step < 8 && live)
+    body += btn("one", icon("Play") + " Watch one input turn", "link");
+  body += select("level", "Learning depth", levels, level) + terms();
   panel(
-    "LESSON &nbsp; / &nbsp; " + pad(step + 1) + " OF 07",
-    title,
+    "CHAPTER " + (ch + 1) + " OF 7 · " + levels[level],
+    p[0],
     body,
-    (step ? ib("lesson:" + (step - 1), "ArrowLeft", "Previous step") : "") +
+    (step ? ib("lesson:" + (step - 1), "ArrowLeft", "Previous page") : "") +
+      btn("course", icon("Book") + " Course", "link") +
       next,
     '<div class="steps">' +
-      steps
-        .map((v, i) => btn("lesson:" + i, "", i <= step ? "filled" : "", v))
+      chapters
+        .map((v, i) =>
+          btn("lesson:" + starts[i], "", i <= ch ? "filled" : "", v),
+        )
         .join("") +
       "</div>",
   );
   calc();
 }
+
 function calc() {
   if (!el("ratio")) return;
   const n = [36, 48, 60][+input("teeth").value],
@@ -689,79 +903,257 @@ function inspect(id: number) {
   update(refit);
   render();
 }
-function practice(i: number) {
+let stage = 0,
+  round = 0;
+const activities = [
+  "Find a part",
+  "Follow movement",
+  "Fit the parts",
+  "Solve a problem",
+];
+const tabOrder = [0, 3, 1, 4];
+const guidedNames = ["Watch", "Try with help", "Try alone"];
+function practice(i: number, g = 0) {
   reset();
   tab = i;
-  quiz = build = 0;
+  stage = g;
+  quiz = build = round = 0;
   s.view = 3;
+  if (i === -1) {
+    s.view = 2;
+  }
+  if (i === 0 && g === 0) spotlight(107, "Sun gear", "The central driver");
   if (i === 1) {
     s.build = 0;
-    s.view = 3;
+    if (g === 1) spotlight(108, "Carrier", "Fit this first");
   }
   if (i === 2) {
     s.compare = true;
     s.rpm = 120;
   }
+  if (i === 3) s.flow = g === 0;
   update(true);
   render();
 }
-
 function practicePanel() {
-  let body = "",
-    foot = "";
-  if (tab === 0) {
-    body =
-      "<h3>" +
-      challenges[quiz].q +
-      "</h3><p>Pick the part on the unlabelled model or choose its name.</p>" +
-      [3, 1, 0, 2]
-        .map((i) =>
-          option(
-            "recall:" + keyParts[i],
-            names[i],
-            done && keyParts[i] === challenges[quiz].id,
-          ),
-        )
-        .join("") +
-      note(feedback, done);
-    foot = done
-      ? primary("retry", quiz === 3 ? "Build the train" : "Next question")
-      : btn("hint", icon("Lightbulb") + " Get a hint", "link");
-  } else if (tab === 1) {
-    body =
-      "<p>Fit each group into position. Select a group on the model or choose a name below.</p><small>" +
-      build +
-      " of 4 groups fitted</small>" +
-      [2, 3, 0, 1]
-        .filter((i) => i >= build)
-        .map((i) => option("place:" + i, buildOrder[i]))
-        .join("") +
-      note(feedback, done) +
-      '<p class="fine">Simplified fit exercise with preassembled pins. It omits retainers, tools and clearances.</p>';
-    foot = done
-      ? primary("practice:2", "Compare conditions")
-      : btn("hint", "Show a clue", "link");
-  } else {
-    body =
-      '<h3>Locate a repeating knock</h3><p>Watch the mark on the fixed ring as each planet passes. Press Play. The pulse represents a knock at this location.</p><div class="seg">' +
-      buttons(["Healthy", "Chipped tooth"], "fault", Number(s.fault)) +
-      '</div><div class="signal" id="impact"></div><p>' +
-      (s.fault
-        ? "A chip at a fixed point produces an impact there for each passing planet."
-        : "Each planet passes the same point smoothly. Switch to a chipped tooth to compare.") +
-      "</p><small>Illustrative impact overlay. Gear geometry is unchanged.</small>";
-    foot = primary("mode:3", "Try diagnosis");
+  if (tab < 0) {
+    panel(
+      "PRACTICE",
+      "Choose a skill",
+      "<p>Watch an example, try with a clue, then repeat without help. Mistakes here never lower an assessment score.</p>" +
+        activities
+          .map((name, i) =>
+            option("practice:" + tabOrder[i], i + 1 + " · " + name),
+          )
+          .join("") +
+        option("practice:2", "Compare healthy and faulty motion") +
+        terms(),
+      primary("practice:0", "Start with an example"),
+    );
+    return;
   }
+  if (tab === 2) {
+    panel(
+      "FAULT DEMO",
+      "Where is the knock?",
+      '<p>Each planet passes the marked spot. Play the motion and switch conditions. A pulse represents a knock at a fixed location.</p><div class="seg">' +
+        buttons(["Healthy", "Chipped tooth"], "fault", Number(s.fault)) +
+        '</div><div class="signal" id="impact"></div><p>' +
+        (s.fault
+          ? "The same ring tooth is hit by every passing planet. That points to damage on the stationary ring."
+          : "The planets pass quietly. Switch to the chipped tooth and watch the same spot.") +
+        "</p><small>Illustrative signal. The tooth geometry is unchanged.</small>",
+      btn("practice:-1", "All skills", "link") +
+        primary("mode:3", "Try diagnosis"),
+    );
+    return;
+  }
+  const pos = tabOrder.indexOf(tab);
+  let body = "",
+    foot = stage === 0 ? primary("stage:1", "Try with help") : "";
+  if (tab === 0) {
+    const q = challenges[quiz];
+    if (stage === 0)
+      body =
+        "<p>Look for the orange gear in the centre. It is the sun gear. All three small gears touch it.</p><div class='detail'>Example question · Which gear receives rotation at the centre?<p>I would select the sun gear because the input shaft turns it.</p></div>";
+    else {
+      body =
+        "<h3>" +
+        q.q +
+        "</h3><p>Tap the model or choose a name below.</p>" +
+        (stage === 1 ? note(q.h) : "") +
+        [3, 1, 0, 2]
+          .map((i) =>
+            option(
+              "recall:" + keyParts[i],
+              names[i],
+              done && keyParts[i] === q.id,
+            ),
+          )
+          .join("") +
+        note(feedback, done);
+      if (done)
+        foot = quiz === 3 ? nextPractice() : primary("retry", "Another part");
+    }
+  } else if (tab === 1) {
+    if (stage === 0)
+      body =
+        "<p>Follow this simplified sequence. Each tap moves one group inside the dashed circle.</p>" +
+        (build < 4
+          ? note(buildHints[build]) +
+            primary("place:" + build, "Fit " + buildOrder[build].toLowerCase())
+          : note(
+              "All groups fitted. Play the mechanism or try it yourself.",
+              true,
+            ));
+    else {
+      body =
+        "<p>Select a loose group on the model or choose a name. Use the sequence from the example.</p><small>" +
+        build +
+        " of 4 fitted</small>" +
+        (stage === 1 && build < 4 ? note(buildHints[build]) : "") +
+        [2, 3, 0, 1]
+          .filter((i) => i >= build)
+          .map((i) => option("place:" + i, buildOrder[i]))
+          .join("") +
+        note(feedback, done);
+      if (done) foot = nextPractice();
+    }
+    body +=
+      '<p class="fine">This exercise uses preassembled pins and omits workshop tools and clearances.</p>';
+  } else if (tab === 3) {
+    if (stage === 0)
+      body =
+        "<p>The ring stays still. Follow a planet pin. Its centre travels in the same direction as the sun. The carrier holding it moves more slowly.</p>" +
+        btn("three", "Show three turns in and one out", "option");
+    else {
+      body =
+        "<h3>" +
+        (stage === 1
+          ? "The sun turns clockwise. Viewed from the same side, which way does the carrier turn?"
+          : "The sun makes six turns. How far does the carrier turn?") +
+        "</h3>" +
+        (stage === 1
+          ? note("Follow a planet pin, not the teeth spinning around it.")
+          : "") +
+        (stage === 1
+          ? ["Clockwise", "Anticlockwise", "It stays still"]
+          : ["Six turns", "Two turns", "Eighteen turns"]
+        )
+          .map((v, i) => option("movement:" + i, v))
+          .join("") +
+        note(feedback, done);
+      if (done) foot = nextPractice();
+    }
+  } else {
+    if (stage === 0)
+      body =
+        "<p>We know the sun speed and want the carrier speed. The ring stays fixed.</p>" +
+        formula("Speed example", [
+          "Input = 900 rpm",
+          "Ratio = 1 + 96 ÷ 48 = 3",
+          "Output = 900 ÷ 3 = 300 rpm",
+        ]) +
+        formula("Torque example", [
+          "Input = 10 N·m",
+          "Ignore losses",
+          "Output = 10 × 3 = 30 N·m",
+        ]);
+    else {
+      const speed = stage === 1 ? 600 : 1200;
+      body =
+        "<p>" +
+        (round
+          ? "The input torque is 8 N·m. What is the output torque if there are no losses?"
+          : "The sun runs at " + speed + " rpm. What is the carrier speed?") +
+        "</p><small>Sun 48 teeth · ring 96 teeth · fixed ring</small>" +
+        (stage === 1
+          ? note(
+              round
+                ? "Multiply the torque by 3."
+                : "Divide the input speed by 3.",
+            )
+          : "") +
+        "<label>" +
+        (round ? "Output torque (N·m)" : "Output speed (rpm)") +
+        '<input id="exercise" inputmode="decimal" maxlength="12" placeholder="Enter a number"></label>' +
+        btn("calculate", "Check answer", "option") +
+        note(feedback, done);
+      if (done) foot = round ? nextPractice() : primary("round", "Try torque");
+    }
+  }
+  body += btn(
+    "revisit:" + [3, 7, 12, 9][pos],
+    "Review the explanation",
+    "link",
+  );
   panel(
-    tab === 0 ? "RECALL &nbsp; / &nbsp; " + (quiz + 1) + " OF 4" : "PRACTICE",
-    ["Find the part", "Fit the gear train", "Compare conditions"][tab],
+    "PRACTICE · " + (pos + 1) + " OF 4",
+    activities[pos],
     body,
-    foot,
-    '<div class="seg">' +
-      buttons(["Recall", "Assemble", "Compare"], "practice", tab) +
-      "</div>",
+    btn("practice:-1", "All skills", "link") + foot,
+    '<div class="seg">' + buttons(guidedNames, "stage", stage) + "</div>",
   );
 }
+function nextPractice() {
+  return stage === 1
+    ? primary("stage:2", "Try alone")
+    : tab === 4
+      ? primary("mode:3", "Diagnose")
+      : primary(
+          "practice:" + tabOrder[tabOrder.indexOf(tab) + 1],
+          "Next skill",
+        );
+}
+function exercise(cmd: string, i: number) {
+  if (cmd === "stage") practice(tab, i);
+  if (cmd === "round") {
+    round = 1;
+    feedback = "";
+    done = miss = false;
+    render();
+  }
+  if (cmd === "movement" && !done) {
+    done = i === stage - 1;
+    if (!done) miss = true;
+    feedback =
+      stage === 1
+        ? done
+          ? "Correct. The carrier follows the sun."
+          : "The pin travels with the sun. Try again."
+        : done
+          ? "Six divided by three gives two carrier turns."
+          : "One output turn takes three sun turns. Try dividing.";
+    if (done) {
+      if (stage === 2) result("Motion");
+      s.flow = true;
+      update();
+      action("three");
+    }
+    render();
+  }
+  if (cmd === "calculate" && !done) {
+    const v = input("exercise").value.trim();
+    if (!/^\d+(\.\d+)?$/.test(v)) {
+      toast("Enter a number without units.");
+      return;
+    }
+    const expected = round ? 24 : stage === 1 ? 200 : 400;
+    done = Number(v) === expected;
+    if (!done) miss = true;
+    feedback = done
+      ? round
+        ? "Correct. 8 × 3 = 24 N·m."
+        : "Correct. Divide by 3 to get " + expected + " rpm."
+      : round
+        ? "Ideal output torque increases. Multiply by the reduction."
+        : "Output speed falls. Divide by the reduction.";
+    if (done && stage === 2) result(round ? "Torque" : "Speed");
+    render();
+    input("exercise").value = v;
+  }
+}
+
 function result(key: string) {
   const l = log();
   l[key] ??= miss ? "With help" : "First try";
@@ -778,10 +1170,16 @@ function recallPart(id: number) {
     done = true;
     feedback = q.why;
     spotlight(id, names[keyParts.indexOf(id)]);
-    result("Recall" + quiz);
+    if (stage === 2) result("Recall" + quiz);
     update();
   } else {
-    feedback = "Try again. " + q.h;
+    feedback =
+      "You selected " +
+      parts[id - 1].name +
+      ". " +
+      parts[id - 1].info +
+      " Try again. " +
+      q.h;
     miss = true;
   }
   render();
@@ -791,13 +1189,14 @@ function place(i: number) {
     feedback = buildHints[build];
     miss = true;
   } else {
+    spotlight(0, "");
     s.build = ++build;
     done = build === 4;
     feedback = done
       ? "All four groups fit. Now watch how they move together."
       : buildOrder[i] + " fitted.";
     if (done) {
-      result("Assembly");
+      if (stage === 2) result("Assembly");
       s.build = -1;
     }
     update(true);
@@ -849,6 +1248,13 @@ function evidence(a: Attempt, review = false) {
         "</b><p>" +
         esc(t.faulty) +
         "</p>" +
+        (a.practice && log().caseLevel !== "1" && !review
+          ? "<p>" +
+            (t.informative
+              ? faults[cases.indexOf(c)][1]
+              : "This result matches normal operation. Look for another clue.") +
+            "</p>"
+          : "") +
         (review || (a.practice && log().caseLevel !== "1")
           ? "<small>Reference · " + esc(t.healthy) + "</small>"
           : "") +
@@ -902,7 +1308,7 @@ function casePanel() {
   if (!a) {
     const assignment = log().assignment !== undefined;
     const intro = practice
-      ? "Choose a case, collect evidence and test your diagnosis. You can ask for a hint."
+      ? "An operator reports a problem. Investigate it, choose a cause, then check whether your repair worked."
       : "Solve the case without hints or fault highlights. The test strategy score and repair attempts are shown separately.";
     panel(
       practice ? "DIAGNOSE" : "ASSESS",
@@ -910,6 +1316,8 @@ function casePanel() {
       '<p class="lead">' +
         intro +
         "</p>" +
+        btn("how", "Show a worked case", "option") +
+        btn("revisit:13", "Learn the warning signs", "link") +
         (assignment
           ? note("Instructor selection · Case " + pad(+log().assignment + 1))
           : "") +
@@ -963,12 +1371,16 @@ function casePanel() {
     "</div>";
   if (phase === 0) {
     body =
-      "<h3>Choose a check</h3>" +
+      "<h3>Choose a check</h3><p>Pick two or more checks. Compare the results before deciding what failed.</p>" +
       c.tests
         .map((t) =>
           btn(
             "test:" + t.id,
-            esc(t.label) +
+            "<span>" +
+              esc(t.label) +
+              "<small>" +
+              inspections[cases.indexOf(c)][c.tests.indexOf(t)] +
+              "</small></span>" +
               "<small>" +
               (lock(c, r, t) || t.minutes + " min") +
               "</small>",
@@ -1017,7 +1429,9 @@ function casePanel() {
     foot = primary("repair", "Apply simulated service");
   } else if (phase === 2) {
     body =
-      "<p>Service applied. Repeat the reference check to confirm the result.</p>" +
+      "<p>" +
+      faults[cases.indexOf(c)][3] +
+      "</p><p>The simulated service is complete. Repeat the inspection to verify the result.</p>" +
       evidence(a);
     foot = primary("verify", "Verify repair");
   } else {
@@ -1073,17 +1487,30 @@ function caseAction(cmd: string, arg: string) {
   if (cmd === "tests") phase = 0;
   if (cmd === "diagnose" && a.run.log.length >= 2) phase = 1;
   if (cmd === "repair") {
+    if (
+      !a.run.log.some((x) => c.tests.find((t) => t.id === x.id)?.informative)
+    ) {
+      feedback =
+        "These checks do not yet show the fault. Choose More tests and look for an unusual reading.";
+      render();
+      el("body").querySelector(".notice")?.scrollIntoView({ block: "nearest" });
+      return;
+    }
     if (!a.confidence || service < 0 || !a.diagnosis) {
       toast("Choose a cause, group and confidence.");
       return;
     }
     if (a.diagnosis !== c.title) {
       a.mistakes.push(a.diagnosis);
-      feedback = "The proposed repair failed. Revisit your evidence.";
+      feedback =
+        "That cause would usually give a different clue. " +
+        faults[cases.findIndex((x) => x.title === a.diagnosis)][1];
     } else {
       a.run = repair(c, a.run, "service", m.parts[service].key);
       if (a.run.step) phase = 2;
-      else feedback = "The proposed repair failed. Revisit your evidence.";
+      else
+        feedback =
+          "The chosen group does not contain the damaged part. Check its location on the model.";
     }
   }
   if (cmd === "verify") {
@@ -1106,6 +1533,310 @@ function caseAction(cmd: string, arg: string) {
       .item(a.run.log.length - 1)
       ?.scrollIntoView({ block: "nearest" });
 }
+const inExam = () => mode === 4 && current()?.practice !== false;
+let sheet: Paper | undefined,
+  screen = "intro",
+  sample = false;
+function storeExam() {
+  if (!sheet) return;
+  log().draft = JSON.stringify(sheet);
+  persist();
+}
+function configure() {
+  const weights = defaults.map((_, i) => Number(input("weight" + i).value)),
+    min = +input("minutes").value;
+  if (
+    weights.some((w) => !Number.isInteger(w) || w <= 0) ||
+    weights.reduce((n, x) => n + x, 0) !== 100 ||
+    !Number.isInteger(min) ||
+    min < 0 ||
+    min > 180
+  ) {
+    toast(
+      "Use positive whole weights totalling 100 and a time of 0 to 180 minutes.",
+    );
+    return;
+  }
+  return JSON.stringify({ weights, min });
+}
+function examConfig() {
+  const l = log();
+  if (l.difficulty === "2" && l.settings)
+    try {
+      const cfg = JSON.parse(l.settings);
+      if (
+        Number.isInteger(cfg.min) &&
+        cfg.min >= 0 &&
+        cfg.min <= 180 &&
+        Array.isArray(cfg.weights) &&
+        cfg.weights.length === 5 &&
+        cfg.weights.every((w: number) => Number.isInteger(w) && w > 0) &&
+        cfg.weights.reduce((a: number, b: number) => a + b, 0) === 100
+      )
+        return cfg as { weights: number[]; min: number };
+    } catch {}
+  return { weights: defaults, min: 0 };
+}
+function enterExam() {
+  sheet = readPaper(log().draft);
+  sample = false;
+  screen = sheet ? "question" : "intro";
+  prepareQuestion();
+  render();
+  clock();
+}
+function prepareQuestion() {
+  pause();
+  spotlight(0, "");
+  s.view = 3;
+  s.rear = false;
+  s.guide = false;
+  s.flow = false;
+  s.solo = false;
+  s.amount = 0;
+  s.angle = 0;
+  if (sheet && screen === "question") {
+    s.rear = sheet.index === 1;
+    if (sheet.index < 2 && sheet.answers[sheet.index] !== "")
+      spotlight(keyParts[+sheet.answers[sheet.index]], "Your selection");
+    if (sheet.index >= 8) s.view = 2;
+  }
+  update(true);
+}
+function examPanel() {
+  const p = sheet;
+  if (screen === "intro" || !p) {
+    const cfg = examConfig();
+    panel(
+      "ASSESS · 10 QUESTIONS",
+      "Ready to try on your own?",
+      '<p>First try the sample below. Then answer ten questions in any order. Choose a part, predict motion, enter numbers and investigate one fault.</p><div class="reading">' +
+        domains
+          .map(
+            (d, i) =>
+              '<div class="row">' +
+              d +
+              "<b>" +
+              cfg.weights[i] +
+              " marks</b></div>",
+          )
+          .join("") +
+        "</div><p>Two questions share each section equally. One correct check earns half of the inspection marks. There is no guessing penalty.</p>" +
+        select("examLevel", "Question depth", levels, level) +
+        "<p class='fine'>Foundation uses the seven chapters. Engineering adds torque calculations. Advanced includes moving reference frames and efficiency. Review the matching depth in Learn first.</p>" +
+        '<p class="fine">' +
+        (cfg.min
+          ? cfg.min +
+            " minutes from Start. Time continues if you leave. Your recorded answers submit when time runs out."
+          : "No time limit.") +
+        ' Answers save on this device. Feedback comes after submission.</p><div class="detail"><b>Sample · no marks</b><p>Select the word that means turns per minute.</p>' +
+        btn("sample:0", "Torque", "option") +
+        btn("sample:1", "RPM", "option") +
+        note(
+          sample ? "Yes. This is how you select an answer." : feedback,
+          sample,
+        ) +
+        "</div>" +
+        btn("course", "Review course first", "link"),
+      primary("examStart", "Start assessment"),
+    );
+    return;
+  }
+  const c = cases[p.caseNo];
+  if (screen === "report") {
+    panel(
+      "SUBMITTED",
+      "Assessment report",
+      report(p, c, log().examText || ""),
+      btn("progress", "All progress", "link") + primary("again", "New attempt"),
+    );
+    return;
+  }
+  const clockLine = p.end
+    ? '<output id="clock"></output>'
+    : "<small>" + (ephemeral ? "Session only" : "Saved locally") + "</small>";
+  if (screen === "review") {
+    const pending = p.answers.filter(
+      (a, i) => !a || (i === 8 && a.split(",").length < 2),
+    ).length;
+    panel(
+      "ASSESS · REVIEW",
+      "Check your answers",
+      "<p>" +
+        pending +
+        " incomplete · " +
+        p.flags.filter(Boolean).length +
+        " flagged. Incomplete answers may earn fewer marks.</p>" +
+        p.answers
+          .map((a, i) =>
+            option(
+              "jump:" + i,
+              i +
+                1 +
+                ". " +
+                domains[Math.floor(i / 2)] +
+                " · " +
+                (!a
+                  ? "Blank"
+                  : i === 8 && !a.includes(",")
+                    ? "Partial"
+                    : "Answered") +
+                (p.flags[i] ? " · Flag" : ""),
+            ),
+          )
+          .join(""),
+      btn("jump:" + p.index, "Back", "link") + primary("submit", "Submit"),
+      clockLine,
+    );
+    return;
+  }
+  const i = p.index;
+  panel(
+    "QUESTION " +
+      pad(i + 1) +
+      " / 10 · " +
+      p.weights[Math.floor(i / 2)] / 2 +
+      " MARKS",
+    domains[Math.floor(i / 2)],
+    item(p, c, log().draftText || ""),
+    (i ? ib("jump:" + (i - 1), "ArrowLeft", "Previous question") : "") +
+      btn("checkPaper", "Review", "link") +
+      (i === 9 ? "" : primary("jump:" + (i + 1), "Next")),
+    clockLine,
+  );
+}
+function submit(expired = false) {
+  if (!sheet || sheet.time) return;
+  sheet.time = Date.now();
+  const l = log();
+  for (let n = 8; n >= 0; n--) {
+    if (l["paper" + n]) {
+      l["paper" + (n + 1)] = l["paper" + n];
+      l["text" + (n + 1)] = l["text" + n] || "";
+      l["comment" + (n + 1)] = l["comment" + n] || "";
+    }
+  }
+  l.paper0 = JSON.stringify(sheet);
+  l.text0 = l.examText = l.draftText || "";
+  delete l.comment0;
+  delete l.draft;
+  delete l.draftText;
+  screen = "report";
+  persist();
+  dialog().close();
+  prepareQuestion();
+  render();
+  if (expired) toast("Time ended. Saved answers submitted.");
+}
+function clock() {
+  if (!inExam() || !sheet?.end || sheet.time) return;
+  const secs = Math.ceil((sheet.end - Date.now()) / 1000);
+  if (secs <= 0) {
+    submit(true);
+    return;
+  }
+  if (el("clock"))
+    el("clock").textContent =
+      Math.floor(secs / 60) + ":" + pad(secs % 60) + " left";
+}
+setInterval(clock, 500);
+function answerQuestion(v: number) {
+  if (!sheet || screen !== "question") return;
+  const i = sheet.index;
+  if (i === 8) {
+    const list = sheet.answers[i] ? sheet.answers[i].split(",") : [];
+    const k = list.indexOf(String(v));
+    if (k >= 0) list.splice(k, 1);
+    else if (list.length === 2) {
+      toast("Remove a check to change the selection.");
+      return;
+    } else list.push(String(v));
+    sheet.answers[i] = list.sort().join(",");
+  } else sheet.answers[i] = String(v);
+  storeExam();
+  if (i < 2) {
+    spotlight(keyParts[v], "Your selection");
+    update();
+  }
+  render(true);
+}
+function examAction(cmd: string, i: number) {
+  if (cmd === "sample") {
+    sample = i === 1;
+    feedback = "Torque means turning effect. Select RPM.";
+    render(true);
+    return;
+  }
+  if (cmd === "examStart") {
+    const l = log(),
+      cfg = examConfig();
+    const which =
+      l.difficulty === "2"
+        ? Number(l.assignment)
+        : Number(l.examCount || 0) % cases.length;
+    if (l.difficulty === "2") {
+      delete l.assignment;
+      delete l.difficulty;
+      delete l.settings;
+    }
+    l.examCount = String(Number(l.examCount || 0) + 1);
+    sheet = paper(which, level, cfg.weights, cfg.min);
+    screen = "question";
+    delete l.draftText;
+  } else if (!sheet || sheet.time) return;
+  else if (cmd === "pickAnswer") {
+    answerQuestion(i);
+    return;
+  } else if (cmd === "jump") {
+    sheet.index = i;
+    screen = "question";
+  } else if (cmd === "flag") {
+    sheet.flags[sheet.index] = !sheet.flags[sheet.index];
+    storeExam();
+    render(true);
+    return;
+  } else if (cmd === "checkPaper") screen = "review";
+  else if (cmd === "submit") {
+    modal(
+      "Submit this attempt?",
+      "<p>You won’t be able to edit these answers after submission.</p>" +
+        primary("confirmPaper", "Submit answers"),
+    );
+    return;
+  } else if (cmd === "confirmPaper") {
+    submit();
+    return;
+  }
+  storeExam();
+  prepareQuestion();
+  render();
+  clock();
+}
+function historyCards(l: Record<string, string>, teacherId = -1) {
+  return Array.from({ length: 10 }, (_, i) => {
+    const p = readPaper(l["paper" + i]);
+    if (!p) return "";
+    const c = cases[p.caseNo];
+    return (
+      '<details class="reading"><summary>Assessment · ' +
+      date(p.time) +
+      " · " +
+      grade(p, c).reduce((a, x) => a + x.earned, 0) +
+      "/100</summary>" +
+      report(p, c, l["text" + i] || "", teacherId < 0) +
+      (teacherId >= 0
+        ? '<label>Instructor feedback<textarea maxlength="600" id="comment' +
+          i +
+          '">' +
+          esc(l["comment" + i]) +
+          "</textarea></label>" +
+          btn("comment:" + (10 * teacherId + i), "Save feedback", "option")
+        : note(l["comment" + i] || "", true)) +
+      "</details>"
+    );
+  }).join("");
+}
+
 function progress() {
   const l = log(),
     a = user(),
@@ -1117,6 +1848,9 @@ function progress() {
     "Recall2",
     "Recall3",
     "Assembly",
+    "Motion",
+    "Speed",
+    "Torque",
   ];
   modal(
     "Learning map",
@@ -1125,8 +1859,8 @@ function progress() {
       " · " +
       (l.completed
         ? "Lesson completed"
-        : l.step
-          ? "Last lesson step " + (1 + Number(l.step))
+        : l.page
+          ? "Last page " + (1 + Number(l.page))
           : "Lesson not started") +
       "</p><h3>Understanding</h3>" +
       map
@@ -1140,6 +1874,9 @@ function progress() {
               "Planet gears",
               "Sun gear",
               "Assembly",
+              "Movement",
+              "Output speed",
+              "Output torque",
             ][i] +
             "</b><small>" +
             esc(l[k] || "Not checked") +
@@ -1151,6 +1888,8 @@ function progress() {
       esc(l.explanation) +
       "</p>" +
       btn("mode:2", "Practice recall", "option") +
+      "<h3>Assessment reports</h3>" +
+      historyCards(l) +
       "<h3>Review plan</h3>" +
       queue
         .map((q) =>
@@ -1221,7 +1960,21 @@ function teacher() {
         profiles().map((p) => p.name),
         profiles().indexOf(user()),
       ) +
-      btn("assign", "Assign case", "option") +
+      '<details><summary>Assessment timing and marks</summary><label>Time limit in minutes (0 = untimed)<input type="number" id="minutes" value="0" min="0" max="180"></label>' +
+      domains
+        .map(
+          (n, i) =>
+            "<label>" +
+            n +
+            '<input id="weight' +
+            i +
+            '" type="number" value="' +
+            defaults[i] +
+            '"></label>',
+        )
+        .join("") +
+      "<small>Weights must total 100. The chosen fault supplies the investigation questions.</small></details>" +
+      btn("assign", "Assign activity", "option") +
       "<p>Assignments set a starting case on this device. They do not lock navigation. Students elsewhere can select the same case number.</p><h3>Local learner reports</h3>" +
       profiles()
         .map((p, i) =>
@@ -1267,6 +2020,151 @@ function action(cmd: string, arg = "") {
     dialog().close();
     return;
   }
+  if (
+    [
+      "examStart",
+      "sample",
+      "flag",
+      "jump",
+      "checkPaper",
+      "submit",
+      "confirmPaper",
+      "pickAnswer",
+    ].includes(cmd)
+  ) {
+    clock();
+    if (inExam()) examAction(cmd, i);
+    return;
+  }
+  if (cmd === "comment") {
+    const l = profiles()[Math.floor(i / 10)].lessons!.gearbox;
+    l["comment" + (i % 10)] = input("comment" + (i % 10)).value;
+    persist();
+    el("comment" + (i % 10))
+      .parentElement!.querySelector("small")
+      ?.remove();
+    el("comment" + (i % 10)).insertAdjacentHTML(
+      "afterend",
+      "<small>Saved</small>",
+    );
+    return;
+  }
+  if (cmd === "course") {
+    lessonMenu();
+    return;
+  }
+  if (cmd === "demoWord") {
+    dialog().close();
+    if (mode !== 0) choose(0);
+    lesson(i);
+    return;
+  }
+  if (cmd === "placement") {
+    modal(
+      "Choose a starting point",
+      "<p>Which best describes what you can do today?</p>" +
+        [
+          "I am new to gears",
+          "I can name the four parts",
+          "I can calculate the ratio and explain why it works",
+        ]
+          .map((t, j) => option("recommend:" + j, t))
+          .join(""),
+    );
+    return;
+  }
+  if (cmd === "recommend") {
+    level = i;
+    log().level = String(i);
+    persist();
+    modal(
+      "Suggested path",
+      "<p>" +
+        levels[i] +
+        " starts with " +
+        pages[[0, 7, 8][i]][0].toLowerCase() +
+        ". Switch depth or jump to any chapter.</p>" +
+        primary("revisit:" + [0, 7, 8][i], "Begin here") +
+        btn("course", "All chapters", "link"),
+    );
+    return;
+  }
+  if (cmd === "dictionary") {
+    modal(
+      "Word guide",
+      glossary.map((v, j) => option("word:" + j, v)).join(""),
+    );
+    return;
+  }
+  if (cmd === "word") {
+    const w = glossary[i];
+    modal(
+      w[0].toUpperCase() + w.slice(1),
+      "<p>" +
+        words[w][0] +
+        "</p>" +
+        note(words[w][1]) +
+        btn(
+          "demoWord:" +
+            ([0, 11].includes(i)
+              ? 1
+              : [3, 10].includes(i)
+                ? 12
+                : [4, 5].includes(i)
+                  ? 9
+                  : i === 6
+                    ? 2
+                    : 7),
+          "Show in the course",
+          "option",
+        ) +
+        btn("dictionary", "All terms", "link") +
+        btn("close", "Back", "option"),
+    );
+    return;
+  }
+  if (cmd === "drive") {
+    example = 1 - example;
+    el("demo").innerHTML = diagram(0, example);
+    return;
+  }
+  if (cmd === "trace") {
+    trace(i);
+    return;
+  }
+  if (cmd === "component") {
+    focusPart(i);
+    return;
+  }
+  if (cmd === "compare") {
+    choose(2);
+    practice(2);
+    return;
+  }
+  if (cmd === "lesson" || cmd === "revisit") {
+    dialog().close();
+    if (mode !== 0) choose(0);
+    lesson(i);
+    return;
+  }
+  if (["stage", "round", "movement", "calculate"].includes(cmd)) {
+    exercise(cmd, i);
+    return;
+  }
+  if (cmd === "how") {
+    modal(
+      "How to diagnose",
+      "<p>Read the complaint. Pick a check to see a simulated observation. Run at least two different checks.</p>" +
+        formula("Example", [
+          "A light rumble leads you to compare shaft supports.",
+          "One support vibrates more. You inspect its rolling track.",
+          "The track has pits. Choose the bearing fault and the rolling bearings group.",
+          "Simulate service, verify and explain the evidence.",
+        ]) +
+        btn("close", "Understood", "option"),
+    );
+    return;
+  }
   if (cmd === "home") {
     landing();
     return;
@@ -1291,7 +2189,7 @@ function action(cmd: string, arg = "") {
   if (cmd === "overview")
     return modal(
       "What you’ll learn",
-      "<p>Start with four key parts. Trace torque from the sun to the carrier, predict the speed reduction and recognise faults using evidence.</p>" +
+      "<p>Start with a motor lifting a load. See how speed and torque change. Trace torque from the sun to the carrier, predict the speed reduction and recognise faults using evidence.</p>" +
         primary("mode:0", "Open lesson"),
     );
   if (cmd === "progress") return progress();
@@ -1347,6 +2245,7 @@ function action(cmd: string, arg = "") {
       "<p>" +
         esc(p.lessons?.gearbox?.explanation || "No reflection yet.") +
         "</p>" +
+        historyCards(p.lessons?.gearbox ?? {}, i) +
         p.records
           .map(
             (r) =>
@@ -1368,6 +2267,23 @@ function action(cmd: string, arg = "") {
       v = +input("support").value;
     config = +input("assign").value;
     const rec = ((recipient.lessons ??= {}).gearbox ??= {});
+    if (v === 2) {
+      const cfg = configure();
+      if (!cfg) {
+        const prompt = el("minutes").closest("details")!;
+        prompt.open = true;
+        prompt.querySelector(".notice")?.remove();
+        prompt.insertAdjacentHTML(
+          "afterbegin",
+          note(
+            "Choose 0–180 minutes and five positive whole numbers adding to 100.",
+          ),
+        );
+        prompt.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      rec.settings = cfg;
+    }
     rec.assignment = String(config);
     rec.difficulty = String(v);
     persist();
@@ -1418,10 +2334,7 @@ function action(cmd: string, arg = "") {
     ink.hidden = !annotating;
   }
   if (cmd === "erase") clearInk();
-  if (cmd === "lesson") {
-    lesson(i);
-    return;
-  }
+
   if (cmd === "predict" && !done) {
     done = i === 1;
     feedback = done
@@ -1455,19 +2368,22 @@ function action(cmd: string, arg = "") {
         s.view = 3;
         update(true);
       }
-      if (cmd === "three" || (mode === 0 && step === 5 && s.angle >= 3 * tau)) {
+      if (
+        cmd === "three" ||
+        (mode === 0 && step === 10 && s.angle >= 3 * tau)
+      ) {
         s.angle = 0;
         update();
       }
       if (motion) {
         s.angle += cmd === "three" ? 3 * tau : cmd === "one" ? tau : tau / 12;
-        if (mode === 0 && step === 5) s.angle = Math.min(s.angle, 3 * tau);
+        if (mode === 0 && step === 10) s.angle = Math.min(s.angle, 3 * tau);
         pause();
         update();
         tick();
       } else
         play(
-          mode === 0 && step === 5
+          mode === 0 && step === 10
             ? Math.min(
                 3 * tau,
                 cmd === "play"
@@ -1613,6 +2529,16 @@ function action(cmd: string, arg = "") {
 s.pick = (id) => {
   cancelSpread();
   if (mode < 0) return;
+  if (inExam()) {
+    clock();
+    if (sheet && sheet.index < 2 && screen === "question") {
+      const k = keyParts.indexOf([135, 161].includes(id) ? 109 : id);
+      if (k >= 0) answerQuestion(k);
+      else toast("Select a gear or the carrier plate.");
+    }
+    return;
+  }
+  if (mode === 2 && stage === 0) return;
   if (mode === 2 && tab === 1 && !done) {
     const g = [108, 110, 136, 162].includes(id)
       ? 0
@@ -1632,7 +2558,7 @@ s.pick = (id) => {
     inspect(id);
     return;
   }
-  if ((mode === 0 && step >= 4) || mode === 2) return;
+  if (mode === 0 || mode === 2) return;
   const p = parts[id - 1];
   spotlight(id, p.name);
   if (mode >= 3 && current() && phase === 1 && el("service")) {
@@ -1652,6 +2578,31 @@ document.addEventListener("input", (e) => {
   const t = e.target as HTMLInputElement,
     n = +t.value,
     a = current();
+  if (t.id === "demoValue") {
+    example = n;
+    const temp = document.createElement("div");
+    temp.innerHTML = diagram(step, n);
+    for (const tag of ["svg", "output"])
+      el("demo").querySelector(tag)!.replaceWith(temp.querySelector(tag)!);
+  }
+  if (
+    inExam() &&
+    sheet &&
+    !sheet.time &&
+    sheet.end &&
+    Date.now() >= sheet.end
+  ) {
+    clock();
+    return;
+  }
+  if (t.id === "numeric" && sheet && !sheet.time) {
+    sheet.answers[sheet.index] = t.value.trim();
+    storeExam();
+  }
+  if (t.id === "examReason" && sheet && !sheet.time) {
+    log().draftText = t.value;
+    persist();
+  }
   if (t.id === "search") {
     query = t.value;
     el("list").innerHTML = list();
@@ -1700,6 +2651,12 @@ document.addEventListener("change", (e) => {
   const t = e.target as HTMLSelectElement,
     n = +t.value,
     a = current();
+  if (t.id === "pathway" || t.id === "examLevel") {
+    level = n;
+    log().level = String(n);
+    persist();
+    if (mode === 0) render();
+  }
   if (t.id === "level") {
     level = n;
     log().level = String(n);

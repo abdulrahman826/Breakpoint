@@ -1403,3 +1403,132 @@ h1 {
     max-width: 395px;
   }
 }
+
+.term {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border-radius: 2px;
+  line-height: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: #165d9c;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.diagram,
+.math,
+.tech,
+.score {
+  background: #f2f6fb;
+  border: 1px solid #dae4ef;
+  border-radius: 14px;
+  padding: 14px;
+}
+.diagram > svg {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.diagram output {
+  margin: 10px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #104f90;
+}
+.diagram button {
+  background: white;
+}
+.math div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 9px;
+  font-size: 15px;
+}
+.math b {
+  font: 12px Plex;
+  color: #91400c;
+  background: #ffe9d9;
+  border-radius: 50%;
+  width: 26px;
+  line-height: 26px;
+  text-align: center;
+  flex: none;
+}
+.math div:last-child {
+  font-weight: 670;
+}
+.option span small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.option > small {
+  min-width: 46px;
+  text-align: right;
+}
+.chapter {
+  padding: 5px 0;
+}
+.chapter .link {
+  font-size: 13px;
+  min-height: 32px;
+  padding-block: 4px;
+}
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.score strong {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.band {
+  font-size: 13px;
+}
+.band progress {
+  flex: 1;
+  min-width: 24px;
+  height: 10px;
+  accent-color: #087865;
+}
+#clock {
+  margin-top: 7px;
+}
+details.reading summary {
+  font-size: 14px;
+  line-height: 1.5;
+}
+#body .notice {
+  overflow-wrap: anywhere;
+}
+#foot .link {
+  font-size: 13px;
+  padding-inline: 5px;
+}
+#head .steps {
+  gap: 3px;
+}
+@media (max-width: 450px) {
+  #foot {
+    gap: 5px;
+  }
+  #foot .primary {
+    font-size: 13px;
+    gap: 5px;
+    padding: 9px;
+  }
+  #foot .link {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .diagram > svg {
+    max-height: 145px;
+  }
+}

@@ -1,5 +1,7 @@
 # Breakpoint | Start here
 
+Start with the [gearbox learning edition](09-gearbox-course.md) and [current checkpoint](STATUS.md). Build with npm run gearbox after npm ci and verify with npm run test:gearbox. The wider rollout is paused for owner review.
+
 Read the live repository before editing. These notes preserve decisions, not a replacement for current owner instructions. A new maintainer should first reproduce the app and understand what already works.
 
 1. Inspect git status, remotes, branches, recent commits and repository guidance. Preserve local edits. Compare [current checkpoint](STATUS.md), [README](../README.md), [package scripts](../package.json) and the running build. The public historical baseline is [ce99637](https://github.com/abdulrahman826/Breakpoint/tree/ce99637).
@@ -12,7 +14,7 @@ For an offline copy, put the folder back at memory/ inside the matching source t
 
 ## Reading order
 
-- [New gearbox UI preview and screenshots](08-gearbox-ui.md) - run npm run gearbox followed by npm run test:gearbox. Open dist/gearbox-preview/index.html before considering further UI work.
+- [Earlier gearbox UI preview and screenshots](08-gearbox-ui.md)
 
 - [Current classroom implementation and tests](07-classroom.md)
 

@@ -1,3 +1,11 @@
+# Gearbox learning edition ready for owner review
+
+See the [course guide](09-gearbox-course.md) and [v0.4.0 learning edition](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.4.0-gearbox). Review with beginners and experienced learners before extending changes to other machines. The checkpoints below describe earlier releases.
+
+Build, type checking, lint, core tests, planetary mechanics and the gearbox browser suite passed. The extracted download also passed the offline smoke test. Phone layouts were emulated. Physical device tests and independent subject review remain open.
+
+Breakpoint-Gearbox-Learning.zip SHA-256 is 99a0db4e9e01c7be215bee62289b49198a4afd4622c10cb576f19630f2f389de.
+
 # Gearbox preview ready for owner review
 
 Start with [the gearbox interface handover](08-gearbox-ui.md). The separate [preview release](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.3.0-gearbox) is for review. Keep the wider rollout paused. The last four-machine baseline is 5092388.

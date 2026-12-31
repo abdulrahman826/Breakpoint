@@ -100,18 +100,29 @@ async function run(staticMode = false) {
       await click("home");
     }
     await click("mode:0");
-    for (let i = 1; i <= 3; i++) {
+    await click("drive");
+    await click("dictionary");
+    await p.locator('dialog [data-do="word:0"]').click();
+    await click("close");
+    for (let i = 1; i <= 6; i++) {
       await click("lesson:" + i);
+      if (i === 1) await slider("demoValue", 45);
+      if (i === 2) {
+        await slider("demoValue", 6);
+        assert.match(await read("demo"), /2 turns out/);
+        if (!staticMode) await shot("gears");
+      }
       await sel("level", i % 3);
     }
     if (!staticMode) await shot("carrier");
     await p.reload();
     await click("mode:0");
     assert.match(await read("head"), /carrier/i);
-    await click("lesson:4");
-    await click("predict:2");
-    await click("predict:1");
-    await click("lesson:5");
+    for (let i = 7; i <= 10; i++) {
+      await click("lesson:" + i);
+      if (i === 7) await click("trace:3");
+      if (i === 9 && !staticMode) await shot("worked");
+    }
     await slider("rpm", 450);
     assert.match(await read("outrpm"), /150 rpm/);
     await slider("crank", 540);
@@ -130,18 +141,45 @@ async function run(staticMode = false) {
       );
       await shot("experiment");
     }
-    await click("lesson:6");
+    await click("lesson:11");
+    await click("predict:2");
+    await click("predict:1");
+    await click("lesson:12");
+    await click("component:4");
+    await click("lesson:13");
+    await click("component:2");
+    await click("lesson:14");
     await p.fill("#reason", "The number of teeth sets the ratio.");
     await click("reflect");
     await click("mode:2");
+    await click("practice:0");
+    await click("stage:1");
     await click("recall:109");
+    await click("stage:2");
     for (const n of [106, 108, 109, 107]) {
       await click("recall:" + n);
-      await click("retry");
+      if (n !== 107) await click("retry");
     }
-    if (!staticMode) await shot("assemble");
-    await click("place:1");
-    for (const n of [0, 1, 2, 3]) await click("place:" + n);
+    await click("practice:3");
+    await click("stage:1");
+    await click("movement:0");
+    await click("stage:2");
+    await click("movement:1");
+    await click("practice:1");
+    for (const k of [0, 1, 2]) {
+      await click("stage:" + k);
+      if (k === 1 && !staticMode) await shot("assemble");
+      if (k === 2) await click("place:1");
+      for (let n = 0; n < 4; n++) await click("place:" + n);
+    }
+    await click("practice:4");
+    await click("stage:1");
+    await p.fill("#exercise", "200");
+    await click("calculate");
+    await click("round");
+    await p.fill("#exercise", "24");
+    await click("calculate");
+    await click("practice:-1");
     await click("practice:2");
     await click("fault:1");
     assert.match(await read("impact"), /Impact/);
@@ -200,12 +238,12 @@ async function run(staticMode = false) {
     }
     await click("teacher");
     await sel("assign", 2);
-    await sel("support", 2);
+    await sel("support", 0);
     await click("assign");
     await p.getByText("Open assigned case 03").click();
     assert.equal(await p.inputValue("#case"), "2");
     const cases = await p.evaluate(() => window.catalog[0].cases);
-    for (const mode of staticMode ? [3] : [3, 4]) {
+    for (const mode of [3]) {
       for (let i = 0; i < (staticMode ? 1 : 5); i++) {
         const c = cases[i];
         await click("mode:" + mode);
@@ -241,7 +279,7 @@ async function run(staticMode = false) {
     await click("progress");
     assert.match(
       await read("dialog"),
-      staticMode ? /Cases · 1\b/ : /Cases · 10/,
+      staticMode ? /Cases · 1\b/ : /Cases · 5/,
     );
     assert.match(await read("dialog"), /The number of teeth/);
     const [download] = await Promise.all([
@@ -273,7 +311,8 @@ async function run(staticMode = false) {
           await click("sheet");
           assert(await p.locator("body.expanded").count());
           await click("sheet");
-          await click("lesson:5");
+          await click("course");
+          await click("lesson:10");
           await slider("crank", 360);
           await shot("experiment390");
           await click("lesson:0");
@@ -292,7 +331,7 @@ async function run(staticMode = false) {
     console.log(
       staticMode
         ? "Static fallback passed"
-        : "Lessons, recall, assembly, instructor, 10 cases, storage, export and responsive checks passed",
+        : "Lessons, recall, assembly, instructor, 5 diagnostic cases, storage, export and responsive checks passed",
     );
   } catch (e) {
     console.error(
