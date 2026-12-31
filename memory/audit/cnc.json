@@ -1,0 +1,195 @@
+{
+ "report": {
+  "id": "cnc",
+  "total": 15,
+  "unique": 15,
+  "active": 15,
+  "groups": 7,
+  "bones": 0,
+  "islands": 80,
+  "origins": 2,
+  "tri": 173760
+ },
+ "rows": [
+  {
+   "name": "Object_8",
+   "data": "Object_0",
+   "tri": 20240,
+   "islands": 40,
+   "dims": [
+    1.165979,
+    0.363146,
+    0.165489
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_11",
+   "data": "Object_1",
+   "tri": 6312,
+   "islands": 2,
+   "dims": [
+    0.484684,
+    0.505131,
+    0.853821
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_14",
+   "data": "Object_2",
+   "tri": 45198,
+   "islands": 14,
+   "dims": [
+    0.460333,
+    0.527957,
+    0.953047
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_17",
+   "data": "Object_3",
+   "tri": 14046,
+   "islands": 2,
+   "dims": [
+    1.794242,
+    1.290109,
+    1.41223
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_20",
+   "data": "Object_4",
+   "tri": 21954,
+   "islands": 8,
+   "dims": [
+    0.478374,
+    0.209965,
+    0.578653
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_23",
+   "data": "Object_5",
+   "tri": 12512,
+   "islands": 5,
+   "dims": [
+    0.921309,
+    0.278765,
+    1.513764
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_26",
+   "data": "Object_6",
+   "tri": 6318,
+   "islands": 1,
+   "dims": [
+    0.75565,
+    1.061264,
+    0.722376
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_29",
+   "data": "Object_7",
+   "tri": 18426,
+   "islands": 1,
+   "dims": [
+    0.872108,
+    0.35474,
+    1.471642
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_32",
+   "data": "Object_8",
+   "tri": 3000,
+   "islands": 1,
+   "dims": [
+    0.367345,
+    0.32278,
+    0.274568
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_35",
+   "data": "Object_9",
+   "tri": 116,
+   "islands": 1,
+   "dims": [
+    0.193234,
+    0.220256,
+    0.15927
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_38",
+   "data": "Object_10",
+   "tri": 16208,
+   "islands": 1,
+   "dims": [
+    1.819883,
+    0.964308,
+    1.655082
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_41",
+   "data": "Object_11",
+   "tri": 784,
+   "islands": 1,
+   "dims": [
+    0.204039,
+    0.566213,
+    1.346837
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_44",
+   "data": "Object_12",
+   "tri": 4590,
+   "islands": 1,
+   "dims": [
+    0.050816,
+    0.050804,
+    0.031839
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_47",
+   "data": "Object_13",
+   "tri": 1168,
+   "islands": 1,
+   "dims": [
+    0.180658,
+    0.700735,
+    0.610977
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_50",
+   "data": "Object_14",
+   "tri": 2888,
+   "islands": 1,
+   "dims": [
+    0.469816,
+    0.641191,
+    0.423041
+   ],
+   "vg": 0
+  }
+ ]
+}

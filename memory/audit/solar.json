@@ -1,0 +1,51 @@
+{
+ "report": {
+  "id": "solar",
+  "total": 3,
+  "unique": 3,
+  "active": 3,
+  "groups": 3,
+  "bones": 0,
+  "islands": 4,
+  "origins": 1,
+  "tri": 14948
+ },
+ "rows": [
+  {
+   "name": "Object_2",
+   "data": "Object_0",
+   "tri": 6732,
+   "islands": 1,
+   "dims": [
+    94.487991,
+    157.47998,
+    2.54
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_3",
+   "data": "Object_1",
+   "tri": 8204,
+   "islands": 2,
+   "dims": [
+    99.059998,
+    165.100006,
+    3.81
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_4",
+   "data": "Object_2",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    94.487991,
+    157.47998,
+    0.635
+   ],
+   "vg": 0
+  }
+ ]
+}

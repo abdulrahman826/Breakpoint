@@ -1,0 +1,1395 @@
+{
+ "report": {
+  "id": "ev",
+  "total": 115,
+  "unique": 115,
+  "active": 115,
+  "groups": 4,
+  "bones": 0,
+  "islands": 115,
+  "origins": 1,
+  "tri": 131334
+ },
+ "rows": [
+  {
+   "name": "Tesla Model S battery pack.031_Material.001_0",
+   "data": "Tesla Model S battery pack.031_Material.001_0",
+   "tri": 10008,
+   "islands": 1,
+   "dims": [
+    0.66425,
+    1.405787,
+    0.211086
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.001_Material.002_0",
+   "data": "Tesla Model S battery pack.001_Material.002_0",
+   "tri": 1040,
+   "islands": 1,
+   "dims": [
+    0.043826,
+    0.043866,
+    0.062665
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.002_Material.002_0",
+   "data": "Tesla Model S battery pack.002_Material.002_0",
+   "tri": 1040,
+   "islands": 1,
+   "dims": [
+    0.043826,
+    0.043866,
+    0.062665
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.003_Material.003_0",
+   "data": "Tesla Model S battery pack.003_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.004_Material.003_0",
+   "data": "Tesla Model S battery pack.004_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.005_Material.003_0",
+   "data": "Tesla Model S battery pack.005_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.006_Material.003_0",
+   "data": "Tesla Model S battery pack.006_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.007_Material.003_0",
+   "data": "Tesla Model S battery pack.007_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.008_Material.003_0",
+   "data": "Tesla Model S battery pack.008_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.009_Material.003_0",
+   "data": "Tesla Model S battery pack.009_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.010_Material.003_0",
+   "data": "Tesla Model S battery pack.010_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.011_Material.003_0",
+   "data": "Tesla Model S battery pack.011_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.012_Material.003_0",
+   "data": "Tesla Model S battery pack.012_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.013_Material.003_0",
+   "data": "Tesla Model S battery pack.013_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.014_Material.003_0",
+   "data": "Tesla Model S battery pack.014_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.015_Material.003_0",
+   "data": "Tesla Model S battery pack.015_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.016_Material.003_0",
+   "data": "Tesla Model S battery pack.016_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.017_Material.003_0",
+   "data": "Tesla Model S battery pack.017_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.018_Material.003_0",
+   "data": "Tesla Model S battery pack.018_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.019_Material.003_0",
+   "data": "Tesla Model S battery pack.019_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.020_Material.003_0",
+   "data": "Tesla Model S battery pack.020_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020865,
+    0.020896,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.021_Material.003_0",
+   "data": "Tesla Model S battery pack.021_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.022_Material.003_0",
+   "data": "Tesla Model S battery pack.022_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.023_Material.003_0",
+   "data": "Tesla Model S battery pack.023_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.024_Material.003_0",
+   "data": "Tesla Model S battery pack.024_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.025_Material.003_0",
+   "data": "Tesla Model S battery pack.025_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.026_Material.003_0",
+   "data": "Tesla Model S battery pack.026_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.027_Material.003_0",
+   "data": "Tesla Model S battery pack.027_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.028_Material.003_0",
+   "data": "Tesla Model S battery pack.028_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.029_Material.003_0",
+   "data": "Tesla Model S battery pack.029_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.030_Material.003_0",
+   "data": "Tesla Model S battery pack.030_Material.003_0",
+   "tri": 232,
+   "islands": 1,
+   "dims": [
+    0.020858,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.032_Material.001_0",
+   "data": "Tesla Model S battery pack.032_Material.001_0",
+   "tri": 39834,
+   "islands": 1,
+   "dims": [
+    5.497703,
+    3.099786,
+    0.219328
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.033_Material.001_0",
+   "data": "Tesla Model S battery pack.033_Material.001_0",
+   "tri": 2934,
+   "islands": 1,
+   "dims": [
+    0.938006,
+    1.893476,
+    0.039701
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.034_Material.001_0",
+   "data": "Tesla Model S battery pack.034_Material.001_0",
+   "tri": 38,
+   "islands": 1,
+   "dims": [
+    0.031314,
+    0.031342,
+    0.0
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.035_Material.001_0",
+   "data": "Tesla Model S battery pack.035_Material.001_0",
+   "tri": 38,
+   "islands": 1,
+   "dims": [
+    0.031304,
+    0.031333,
+    0.0
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.036_Material.003_0",
+   "data": "Tesla Model S battery pack.036_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.037_Material.003_0",
+   "data": "Tesla Model S battery pack.037_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.038_Material.003_0",
+   "data": "Tesla Model S battery pack.038_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.039_Material.003_0",
+   "data": "Tesla Model S battery pack.039_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.040_Material.003_0",
+   "data": "Tesla Model S battery pack.040_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.041_Material.003_0",
+   "data": "Tesla Model S battery pack.041_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.042_Material.003_0",
+   "data": "Tesla Model S battery pack.042_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.043_Material.003_0",
+   "data": "Tesla Model S battery pack.043_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.044_Material.003_0",
+   "data": "Tesla Model S battery pack.044_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.045_Material.003_0",
+   "data": "Tesla Model S battery pack.045_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.046_Material.003_0",
+   "data": "Tesla Model S battery pack.046_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.047_Material.003_0",
+   "data": "Tesla Model S battery pack.047_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.048_Material.003_0",
+   "data": "Tesla Model S battery pack.048_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.049_Material.003_0",
+   "data": "Tesla Model S battery pack.049_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.050_Material.003_0",
+   "data": "Tesla Model S battery pack.050_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.051_Material.003_0",
+   "data": "Tesla Model S battery pack.051_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.052_Material.003_0",
+   "data": "Tesla Model S battery pack.052_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.053_Material.003_0",
+   "data": "Tesla Model S battery pack.053_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.054_Material.003_0",
+   "data": "Tesla Model S battery pack.054_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.055_Material.003_0",
+   "data": "Tesla Model S battery pack.055_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.056_Material.003_0",
+   "data": "Tesla Model S battery pack.056_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.057_Material.003_0",
+   "data": "Tesla Model S battery pack.057_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.058_Material.003_0",
+   "data": "Tesla Model S battery pack.058_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.059_Material.003_0",
+   "data": "Tesla Model S battery pack.059_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.060_Material.003_0",
+   "data": "Tesla Model S battery pack.060_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.061_Material.003_0",
+   "data": "Tesla Model S battery pack.061_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.062_Material.003_0",
+   "data": "Tesla Model S battery pack.062_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.063_Material.003_0",
+   "data": "Tesla Model S battery pack.063_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.064_Material.003_0",
+   "data": "Tesla Model S battery pack.064_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.065_Material.003_0",
+   "data": "Tesla Model S battery pack.065_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.066_Material.003_0",
+   "data": "Tesla Model S battery pack.066_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.067_Material.003_0",
+   "data": "Tesla Model S battery pack.067_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.068_Material.003_0",
+   "data": "Tesla Model S battery pack.068_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.069_Material.003_0",
+   "data": "Tesla Model S battery pack.069_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.070_Material.003_0",
+   "data": "Tesla Model S battery pack.070_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.071_Material.003_0",
+   "data": "Tesla Model S battery pack.071_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.072_Material.003_0",
+   "data": "Tesla Model S battery pack.072_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.073_Material.003_0",
+   "data": "Tesla Model S battery pack.073_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.074_Material.003_0",
+   "data": "Tesla Model S battery pack.074_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.075_Material.003_0",
+   "data": "Tesla Model S battery pack.075_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.076_Material.003_0",
+   "data": "Tesla Model S battery pack.076_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.077_Material.003_0",
+   "data": "Tesla Model S battery pack.077_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.078_Material.003_0",
+   "data": "Tesla Model S battery pack.078_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.079_Material.003_0",
+   "data": "Tesla Model S battery pack.079_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.080_Material.003_0",
+   "data": "Tesla Model S battery pack.080_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.081_Material.003_0",
+   "data": "Tesla Model S battery pack.081_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.082_Material.003_0",
+   "data": "Tesla Model S battery pack.082_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.083_Material.003_0",
+   "data": "Tesla Model S battery pack.083_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.084_Material.003_0",
+   "data": "Tesla Model S battery pack.084_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.085_Material.003_0",
+   "data": "Tesla Model S battery pack.085_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.086_Material.003_0",
+   "data": "Tesla Model S battery pack.086_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.087_Material.003_0",
+   "data": "Tesla Model S battery pack.087_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.088_Material.003_0",
+   "data": "Tesla Model S battery pack.088_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.089_Material.003_0",
+   "data": "Tesla Model S battery pack.089_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.090_Material.003_0",
+   "data": "Tesla Model S battery pack.090_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.091_Material.003_0",
+   "data": "Tesla Model S battery pack.091_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.092_Material.003_0",
+   "data": "Tesla Model S battery pack.092_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.093_Material.003_0",
+   "data": "Tesla Model S battery pack.093_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.094_Material.003_0",
+   "data": "Tesla Model S battery pack.094_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.095_Material.003_0",
+   "data": "Tesla Model S battery pack.095_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.096_Material.003_0",
+   "data": "Tesla Model S battery pack.096_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.097_Material.003_0",
+   "data": "Tesla Model S battery pack.097_Material.003_0",
+   "tri": 851,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020851,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.098_Material.003_0",
+   "data": "Tesla Model S battery pack.098_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.099_Material.003_0",
+   "data": "Tesla Model S battery pack.099_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.100_Material.003_0",
+   "data": "Tesla Model S battery pack.100_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.020869,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.101_Material.003_0",
+   "data": "Tesla Model S battery pack.101_Material.003_0",
+   "tri": 925,
+   "islands": 1,
+   "dims": [
+    0.02087,
+    0.020888,
+    0.012533
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.102_Material.003_0",
+   "data": "Tesla Model S battery pack.102_Material.003_0",
+   "tri": 1276,
+   "islands": 1,
+   "dims": [
+    0.054954,
+    0.063717,
+    0.002038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.103_Material.003_0",
+   "data": "Tesla Model S battery pack.103_Material.003_0",
+   "tri": 888,
+   "islands": 1,
+   "dims": [
+    0.011874,
+    0.063847,
+    0.002038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.104_Material.003_0",
+   "data": "Tesla Model S battery pack.104_Material.003_0",
+   "tri": 884,
+   "islands": 1,
+   "dims": [
+    0.011874,
+    0.063847,
+    0.002038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.105_Material.003_0",
+   "data": "Tesla Model S battery pack.105_Material.003_0",
+   "tri": 400,
+   "islands": 1,
+   "dims": [
+    0.033413,
+    0.060155,
+    0.002089
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.106_Material.003_0",
+   "data": "Tesla Model S battery pack.106_Material.003_0",
+   "tri": 1094,
+   "islands": 1,
+   "dims": [
+    0.054955,
+    0.070057,
+    0.002038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.107_Material.003_0",
+   "data": "Tesla Model S battery pack.107_Material.003_0",
+   "tri": 888,
+   "islands": 1,
+   "dims": [
+    0.011874,
+    0.063847,
+    0.002038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.108_Material.003_0",
+   "data": "Tesla Model S battery pack.108_Material.003_0",
+   "tri": 888,
+   "islands": 1,
+   "dims": [
+    0.011873,
+    0.063847,
+    0.002038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.109_Material.003_0",
+   "data": "Tesla Model S battery pack.109_Material.003_0",
+   "tri": 648,
+   "islands": 1,
+   "dims": [
+    0.054954,
+    0.059461,
+    0.002038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.110_Material.004_0",
+   "data": "Tesla Model S battery pack.110_Material.004_0",
+   "tri": 950,
+   "islands": 1,
+   "dims": [
+    0.068869,
+    0.068932,
+    0.010444
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.111_Material.004_0",
+   "data": "Tesla Model S battery pack.111_Material.004_0",
+   "tri": 950,
+   "islands": 1,
+   "dims": [
+    0.068869,
+    0.068932,
+    0.010444
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.112_Material.004_0",
+   "data": "Tesla Model S battery pack.112_Material.004_0",
+   "tri": 950,
+   "islands": 1,
+   "dims": [
+    0.068869,
+    0.068932,
+    0.010444
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.113_Material.004_0",
+   "data": "Tesla Model S battery pack.113_Material.004_0",
+   "tri": 950,
+   "islands": 1,
+   "dims": [
+    0.068869,
+    0.068932,
+    0.010444
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.114_Material.004_0",
+   "data": "Tesla Model S battery pack.114_Material.004_0",
+   "tri": 118,
+   "islands": 1,
+   "dims": [
+    0.102649,
+    0.284502,
+    0.010444
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Tesla Model S battery pack.115_Material.004_0",
+   "data": "Tesla Model S battery pack.115_Material.004_0",
+   "tri": 118,
+   "islands": 1,
+   "dims": [
+    0.102649,
+    0.284501,
+    0.010444
+   ],
+   "vg": 0
+  }
+ ]
+}

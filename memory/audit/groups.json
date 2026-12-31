@@ -1,0 +1,2286 @@
+[
+ {
+  "id": "pump",
+  "parts": [
+   {
+    "key": "part.suction_gasket_new",
+    "name": "Part.suction gasket new",
+    "meshes": [
+     0
+    ],
+    "info": "",
+    "hidden": true
+   },
+   {
+    "key": "part.wear_ring_new",
+    "name": "Part.wear ring new",
+    "meshes": [
+     1
+    ],
+    "info": "",
+    "hidden": true
+   },
+   {
+    "key": "pump_baseplate",
+    "name": "Baseplate",
+    "meshes": [
+     2
+    ],
+    "info": "Holds the motor and pump in alignment on a common support.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing",
+    "name": "Casing",
+    "meshes": [
+     3
+    ],
+    "info": "The volute collects fluid leaving the impeller and helps convert velocity into pressure.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing_bolt_01",
+    "name": "Casing bolt 01",
+    "meshes": [
+     4
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing_bolt_02",
+    "name": "Casing bolt 02",
+    "meshes": [
+     5
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing_bolt_03",
+    "name": "Casing bolt 03",
+    "meshes": [
+     6
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing_bolt_04",
+    "name": "Casing bolt 04",
+    "meshes": [
+     7
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing_bolt_05",
+    "name": "Casing bolt 05",
+    "meshes": [
+     8
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing_bolt_06",
+    "name": "Casing bolt 06",
+    "meshes": [
+     9
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_casing_foot",
+    "name": "Casing foot",
+    "meshes": [
+     10
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "pump_coupling",
+    "name": "Coupling",
+    "meshes": [
+     11
+    ],
+    "info": "Connects the drive and pump shafts. Alignment affects vibration and wear.",
+    "hidden": false,
+    "spin": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "pump_discharge_flange",
+    "name": "Discharge flange",
+    "meshes": [
+     12
+    ],
+    "info": "Joins the outlet pipe to the discharge port.",
+    "hidden": false
+   },
+   {
+    "key": "pump_discharge_pipe",
+    "name": "Discharge pipe",
+    "meshes": [
+     13
+    ],
+    "info": "Carries pressurized flow away from the pump.",
+    "hidden": false
+   },
+   {
+    "key": "pump_impeller",
+    "name": "Impeller",
+    "meshes": [
+     14
+    ],
+    "info": "The rotating vanes transfer energy to the liquid.",
+    "hidden": false,
+    "spin": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "pump_motor",
+    "name": "Motor",
+    "meshes": [
+     15
+    ],
+    "info": "Converts electrical input into shaft rotation.",
+    "hidden": false
+   },
+   {
+    "key": "pump_motor_fan_cover",
+    "name": "Motor fan cover",
+    "meshes": [
+     16
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "pump_motor_foot",
+    "name": "Motor foot",
+    "meshes": [
+     17
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "pump_shaft",
+    "name": "Shaft",
+    "meshes": [
+     18
+    ],
+    "info": "Transfers torque from the coupling to the impeller.",
+    "hidden": false,
+    "spin": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "pump_strainer",
+    "name": "Strainer",
+    "meshes": [
+     19
+    ],
+    "info": "Screens large debris from the intake. A restriction limits the available flow.",
+    "hidden": false
+   },
+   {
+    "key": "pump_suction_bolt_01",
+    "name": "Suction bolt 01",
+    "meshes": [
+     20
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_suction_bolt_02",
+    "name": "Suction bolt 02",
+    "meshes": [
+     21
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_suction_bolt_03",
+    "name": "Suction bolt 03",
+    "meshes": [
+     22
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_suction_bolt_04",
+    "name": "Suction bolt 04",
+    "meshes": [
+     23
+    ],
+    "info": "Clamps the adjoining surfaces together. The assembly depends on even preload.",
+    "hidden": false
+   },
+   {
+    "key": "pump_suction_flange",
+    "name": "Suction flange",
+    "meshes": [
+     24
+    ],
+    "info": "Joins the inlet pipe to the casing and compresses the seal.",
+    "hidden": false
+   },
+   {
+    "key": "pump_suction_gasket",
+    "name": "Suction gasket",
+    "meshes": [
+     25
+    ],
+    "info": "Seals the mating faces of the inlet joint.",
+    "hidden": false
+   },
+   {
+    "key": "pump_suction_pipe",
+    "name": "Suction pipe",
+    "meshes": [
+     26
+    ],
+    "info": "Carries liquid from the source to the impeller eye.",
+    "hidden": false
+   },
+   {
+    "key": "pump_wear_ring",
+    "name": "Wear ring",
+    "meshes": [
+     27
+    ],
+    "info": "Limits internal recirculation between the impeller and casing.",
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "id": "bike",
+  "parts": [
+   {
+    "key": "bike_brake_caliper_rear",
+    "name": "Brake caliper rear",
+    "meshes": [
+     0
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_brake_disc_rear",
+    "name": "Brake disc rear",
+    "meshes": [
+     1
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_chain_lower",
+    "name": "Chain lower",
+    "meshes": [
+     2
+    ],
+    "info": "Returns the chain between sprockets.",
+    "hidden": false
+   },
+   {
+    "key": "bike_chain_upper",
+    "name": "Chain upper",
+    "meshes": [
+     3
+    ],
+    "info": "Transfers drive between the sprockets.",
+    "hidden": false
+   },
+   {
+    "key": "bike_cylinder_barrel",
+    "name": "Cylinder barrel",
+    "meshes": [
+     4
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_cylinder_fin_01",
+    "name": "Cylinder fin 01",
+    "meshes": [
+     5
+    ],
+    "info": "Increases surface area for cooling.",
+    "hidden": false
+   },
+   {
+    "key": "bike_cylinder_fin_02",
+    "name": "Cylinder fin 02",
+    "meshes": [
+     6
+    ],
+    "info": "Increases surface area for cooling.",
+    "hidden": false
+   },
+   {
+    "key": "bike_cylinder_fin_03",
+    "name": "Cylinder fin 03",
+    "meshes": [
+     7
+    ],
+    "info": "Increases surface area for cooling.",
+    "hidden": false
+   },
+   {
+    "key": "bike_cylinder_fin_04",
+    "name": "Cylinder fin 04",
+    "meshes": [
+     8
+    ],
+    "info": "Increases surface area for cooling.",
+    "hidden": false
+   },
+   {
+    "key": "bike_cylinder_fin_05",
+    "name": "Cylinder fin 05",
+    "meshes": [
+     9
+    ],
+    "info": "Increases surface area for cooling.",
+    "hidden": false
+   },
+   {
+    "key": "bike_cylinder_head",
+    "name": "Cylinder head",
+    "meshes": [
+     10
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_engine_case",
+    "name": "Engine case",
+    "meshes": [
+     11
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_engine_cover_left",
+    "name": "Engine cover left",
+    "meshes": [
+     12
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_exhaust_header",
+    "name": "Exhaust header",
+    "meshes": [
+     13
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_exhaust_mid",
+    "name": "Exhaust mid",
+    "meshes": [
+     14
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_fork_left",
+    "name": "Fork left",
+    "meshes": [
+     15
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_fork_right",
+    "name": "Fork right",
+    "meshes": [
+     16
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_frame_cradle",
+    "name": "Frame cradle",
+    "meshes": [
+     17
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_frame_downtube",
+    "name": "Frame downtube",
+    "meshes": [
+     18
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_frame_seattube",
+    "name": "Frame seattube",
+    "meshes": [
+     19
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_frame_subframe",
+    "name": "Frame subframe",
+    "meshes": [
+     20
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_frame_toptube",
+    "name": "Frame toptube",
+    "meshes": [
+     21
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_handlebar",
+    "name": "Handlebar",
+    "meshes": [
+     22
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_headlight",
+    "name": "Headlight",
+    "meshes": [
+     23
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_headstock",
+    "name": "Headstock",
+    "meshes": [
+     24
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_hub_front",
+    "name": "Hub front",
+    "meshes": [
+     25
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_hub_rear",
+    "name": "Hub rear",
+    "meshes": [
+     26
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_mudguard_front",
+    "name": "Mudguard front",
+    "meshes": [
+     27
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_mudguard_rear",
+    "name": "Mudguard rear",
+    "meshes": [
+     28
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_muffler",
+    "name": "Muffler",
+    "meshes": [
+     29
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_rim_front",
+    "name": "Rim front",
+    "meshes": [
+     30
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_rim_rear",
+    "name": "Rim rear",
+    "meshes": [
+     31
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_seat",
+    "name": "Seat",
+    "meshes": [
+     32
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_shock_left",
+    "name": "Shock left",
+    "meshes": [
+     33
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_shock_right",
+    "name": "Shock right",
+    "meshes": [
+     34
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_sprocket_front",
+    "name": "Sprocket front",
+    "meshes": [
+     35
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_sprocket_rear",
+    "name": "Sprocket rear",
+    "meshes": [
+     36
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_swingarm_left",
+    "name": "Swingarm left",
+    "meshes": [
+     37
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_swingarm_right",
+    "name": "Swingarm right",
+    "meshes": [
+     38
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_tank",
+    "name": "Tank",
+    "meshes": [
+     39
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_tyre_front",
+    "name": "Tyre front",
+    "meshes": [
+     40
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "bike_tyre_rear",
+    "name": "Tyre rear",
+    "meshes": [
+     41
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "clutch_basket",
+    "name": "Clutch basket",
+    "meshes": [
+     42
+    ],
+    "info": "Carries the outer plate tabs and receives engine torque.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_basket_floor",
+    "name": "Clutch basket floor",
+    "meshes": [
+     43
+    ],
+    "info": "",
+    "hidden": false
+   },
+   {
+    "key": "clutch_cable",
+    "name": "Clutch cable",
+    "meshes": [
+     44
+    ],
+    "info": "Transfers lever movement to the release mechanism.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_cable_adjuster",
+    "name": "Clutch cable adjuster",
+    "meshes": [
+     45
+    ],
+    "info": "Sets the slack in the clutch cable.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_cover",
+    "name": "Clutch cover",
+    "meshes": [
+     46
+    ],
+    "info": "Protects the clutch assembly and retains oil.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_friction_plate_01",
+    "name": "Clutch friction plate 01",
+    "meshes": [
+     47
+    ],
+    "info": "Friction lining transmits torque when the pack is compressed.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_friction_plate_02",
+    "name": "Clutch friction plate 02",
+    "meshes": [
+     48
+    ],
+    "info": "Friction lining transmits torque when the pack is compressed.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_friction_plate_03",
+    "name": "Clutch friction plate 03",
+    "meshes": [
+     49
+    ],
+    "info": "Friction lining transmits torque when the pack is compressed.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_friction_plate_04",
+    "name": "Clutch friction plate 04",
+    "meshes": [
+     50
+    ],
+    "info": "Friction lining transmits torque when the pack is compressed.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_hub",
+    "name": "Clutch hub",
+    "meshes": [
+     51
+    ],
+    "info": "Couples the inner plates to the transmission input.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_lever",
+    "name": "Clutch lever",
+    "meshes": [
+     52
+    ],
+    "info": "Moves the release cable. Initial free play allows the clutch to fully engage.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_01",
+    "name": "Clutch spring bolt 01",
+    "meshes": [
+     53
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_01_head",
+    "name": "Clutch spring bolt 01 head",
+    "meshes": [
+     54
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_02",
+    "name": "Clutch spring bolt 02",
+    "meshes": [
+     55
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_02_head",
+    "name": "Clutch spring bolt 02 head",
+    "meshes": [
+     56
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_03",
+    "name": "Clutch spring bolt 03",
+    "meshes": [
+     57
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_03_head",
+    "name": "Clutch spring bolt 03 head",
+    "meshes": [
+     58
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_04",
+    "name": "Clutch spring bolt 04",
+    "meshes": [
+     59
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_spring_bolt_04_head",
+    "name": "Clutch spring bolt 04 head",
+    "meshes": [
+     60
+    ],
+    "info": "Retains the spring assembly that clamps the clutch pack.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_steel_plate_01",
+    "name": "Clutch steel plate 01",
+    "meshes": [
+     61
+    ],
+    "info": "Alternates with lined plates to form the driving surfaces.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_steel_plate_02",
+    "name": "Clutch steel plate 02",
+    "meshes": [
+     62
+    ],
+    "info": "Alternates with lined plates to form the driving surfaces.",
+    "hidden": false
+   },
+   {
+    "key": "clutch_steel_plate_03",
+    "name": "Clutch steel plate 03",
+    "meshes": [
+     63
+    ],
+    "info": "Alternates with lined plates to form the driving surfaces.",
+    "hidden": false
+   },
+   {
+    "key": "engine_oil_filler_cap",
+    "name": "Engine oil filler cap",
+    "meshes": [
+     64
+    ],
+    "info": "Seals the oil filling port.",
+    "hidden": false
+   },
+   {
+    "key": "part.friction_plate_new",
+    "name": "Part.friction plate new",
+    "meshes": [
+     65
+    ],
+    "info": "",
+    "hidden": true
+   },
+   {
+    "key": "spark_plug",
+    "name": "Spark plug",
+    "meshes": [
+     66
+    ],
+    "info": "Ignites the mixture in the cylinder.",
+    "hidden": false
+   },
+   {
+    "key": "spark_plug_cap",
+    "name": "Spark plug cap",
+    "meshes": [
+     67
+    ],
+    "info": "",
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "id": "motor",
+  "parts": [
+   {
+    "name": "Motor frame",
+    "info": "The ribbed shell carries the internal electromagnetic assembly and sheds heat to the air.",
+    "meshes": [
+     5
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Cooling fan",
+    "info": "This rear fan moves air across the cooling fins. Isolate it to inspect its blade pattern.",
+    "meshes": [
+     1
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Drive end plate",
+    "info": "This annular plate supports the shaft at the drive end and helps maintain alignment.",
+    "meshes": [
+     2
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Frame fasteners",
+    "info": "The fasteners clamp the end housings to the motor frame.",
+    "meshes": [
+     3
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Cable entry",
+    "info": "This gland supports the supply cable at the terminal box.",
+    "meshes": [
+     4
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Identification plate",
+    "info": "The rating plate identifies the motor and normally lists its operating limits.",
+    "meshes": [
+     0
+    ],
+    "key": "group_5"
+   }
+  ]
+ },
+ {
+  "id": "ac",
+  "parts": [
+   {
+    "name": "Outdoor unit",
+    "info": "The outdoor case houses the condenser and compressor. Its side intake admits outdoor air.",
+    "meshes": [
+     0,
+     1,
+     30,
+     31,
+     32
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Outdoor fan",
+    "info": "The fan draws air through the outdoor heat exchanger and expels it through the guard.",
+    "meshes": [
+     2,
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Fan guard",
+    "info": "This grille protects the fan opening while allowing air to leave the unit.",
+    "meshes": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Mounting brackets",
+    "info": "These brackets support the outdoor unit and transmit its vibration to the mounting surface.",
+    "meshes": [
+     29
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Indoor unit",
+    "info": "The indoor case houses a return filter, evaporator, blower and condensate collection path.",
+    "meshes": [
+     33,
+     36
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Discharge louvres",
+    "info": "The outlet vanes direct cooled air into the room. Their position changes the distribution of the air.",
+    "meshes": [
+     34,
+     35,
+     37,
+     38,
+     39
+    ],
+    "key": "group_5"
+   }
+  ]
+ },
+ {
+  "id": "transformer",
+  "parts": [
+   {
+    "name": "Coil assembly",
+    "info": "The phase windings surround the core. Air carries heat away from the winding surfaces.",
+    "meshes": [
+     18,
+     25,
+     26,
+     27
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Terminal insulators",
+    "info": "Ribbed insulating supports separate conductive fittings from the frame.",
+    "meshes": [
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     33,
+     34,
+     35
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Phase connections",
+    "info": "The phase links and terminal fittings connect the windings to the external circuit.",
+    "meshes": [
+     15,
+     16,
+     17,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Instrument housing",
+    "info": "This side box contains the monitoring interface. A displayed warning needs independent confirmation.",
+    "meshes": [
+     12,
+     13,
+     14
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Cooling assemblies",
+    "info": "The lower ventilation assemblies distribute cooling air below the coils.",
+    "meshes": [
+     0,
+     1,
+     2,
+     6,
+     10,
+     11
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Support frame",
+    "info": "The upper clamps and foot rails hold the transformer assembly in position.",
+    "meshes": [
+     28,
+     29,
+     30,
+     31,
+     32,
+     36,
+     37
+    ],
+    "key": "group_5"
+   }
+  ]
+ },
+ {
+  "id": "lathe",
+  "parts": [
+   {
+    "name": "Bed and base",
+    "info": "The bed provides a common reference for the carriage and tailstock. Its supports keep the ways aligned.",
+    "meshes": [
+     0,
+     1,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Tailstock",
+    "info": "The adjustable centre supports the free end of long work and must align with the spindle.",
+    "meshes": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Chuck and spindle",
+    "info": "The spindle turns the chuck, whose jaws hold the work on the rotational axis.",
+    "meshes": [
+     43,
+     44,
+     45,
+     49
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Headstock drive",
+    "info": "The motor and speed controls supply rotation to the main spindle.",
+    "meshes": [
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Tool slide",
+    "info": "The tool post and slide locate the cutting edge relative to the rotating work.",
+    "meshes": [
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     32
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Carriage and feed",
+    "info": "The carriage travels along the bed. The apron controls how feed motion reaches the saddle.",
+    "meshes": [
+     2,
+     3,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "key": "group_5"
+   },
+   {
+    "name": "Steady rest",
+    "info": "This additional support restrains deflection away from the chuck.",
+    "meshes": [
+     48
+    ],
+    "key": "group_6"
+   },
+   {
+    "name": "Workstation fittings",
+    "info": "The work light, panel and accessory surfaces surround the cutting area.",
+    "meshes": [
+     16,
+     17,
+     18,
+     46,
+     47,
+     50
+    ],
+    "key": "group_7"
+   }
+  ]
+ },
+ {
+  "id": "diesel",
+  "parts": [
+   {
+    "name": "Radiator assembly",
+    "info": "The front heat exchanger releases coolant heat to the passing air.",
+    "meshes": [
+     0,
+     1,
+     2,
+     92,
+     93,
+     94
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Engine block",
+    "info": "The central assembly contains the cylinders and crank mechanism. The lower sump collects returning oil.",
+    "meshes": [
+     3,
+     4,
+     5
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Transmission housing",
+    "info": "The output housing joins the engine to the driven equipment.",
+    "meshes": [
+     6,
+     8
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Front drive",
+    "info": "This rotating group sits between the block and radiator. Its linked components drive auxiliary equipment.",
+    "meshes": [
+     7,
+     9,
+     10,
+     11,
+     12,
+     87
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Cylinder head lines",
+    "info": "The paired sets of lines run along the head above the cylinders. Compare patterns across the cylinders.",
+    "meshes": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Side manifolds",
+    "info": "These branches and pipes distribute flow between the cylinder groups and the front of the engine.",
+    "meshes": [
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     88,
+     89,
+     90,
+     91
+    ],
+    "key": "group_5"
+   },
+   {
+    "name": "Mounts and hardware",
+    "info": "Crossmembers and fasteners carry the power unit on its supports.",
+    "meshes": [
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241,
+     242,
+     243,
+     244
+    ],
+    "key": "group_6"
+   }
+  ]
+ },
+ {
+  "id": "gearbox",
+  "parts": [
+   {
+    "name": "Central shafts",
+    "info": "The coaxial shafts carry power into and out of the reduction assembly.",
+    "meshes": [
+     127,
+     129
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Planet gears",
+    "info": "The three planet assemblies turn on their own pins and run inside the ring.",
+    "meshes": [
+     130,
+     131,
+     132,
+     138,
+     139,
+     140
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Ring gear",
+    "info": "Internal teeth surround the planets. In this exercise the housing restrains the ring.",
+    "meshes": [
+     128
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Planet carrier",
+    "info": "The carrier locates the planet pins and transmits their combined motion.",
+    "meshes": [
+     124,
+     125,
+     126,
+     133
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Central gear",
+    "info": "This toothed wheel runs on the centreline. Each damaged tooth produces a repeating disturbance.",
+    "meshes": [
+     134
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Rolling bearings",
+    "info": "Balls and races support the rotating members while limiting play.",
+    "meshes": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     118,
+     119
+    ],
+    "key": "group_5"
+   },
+   {
+    "name": "Gear housing",
+    "info": "The casing supports the shafts, locates the ring gear and retains lubricant.",
+    "meshes": [
+     1,
+     2,
+     136,
+     137,
+     141
+    ],
+    "key": "group_6"
+   },
+   {
+    "name": "Mounts and retainers",
+    "info": "These fasteners and retaining rings locate the assembly and hold the components in place.",
+    "meshes": [
+     0,
+     3,
+     4,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     120,
+     121,
+     122,
+     123,
+     135
+    ],
+    "key": "group_7"
+   }
+  ]
+ },
+ {
+  "id": "hydraulics",
+  "parts": [
+   {
+    "name": "Cylinder barrel",
+    "info": "Pressure acts on an internal piston inside this barrel. The end gland seals around the moving rod.",
+    "meshes": [
+     0
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Piston rod",
+    "info": "The sliding rod transmits piston force to the load through the mounting eye.",
+    "meshes": [
+     1
+    ],
+    "key": "group_1"
+   }
+  ]
+ },
+ {
+  "id": "compressor",
+  "parts": [
+   {
+    "name": "Air receiver",
+    "info": "The receiver stores compressed air and smooths the pulses from the piston pump.",
+    "meshes": [
+     0,
+     5
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Compressor housing",
+    "info": "This casing covers the motor and compression mechanism. Air openings help carry heat away.",
+    "meshes": [
+     1,
+     8
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Delivery panel",
+    "info": "The front fittings provide pressure indication and control the delivery of compressed air.",
+    "meshes": [
+     2,
+     3,
+     4,
+     6
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Power controls",
+    "info": "The cord and switch connect the supply to the drive and its controls.",
+    "meshes": [
+     7,
+     10,
+     11
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Isolation feet",
+    "info": "The feet support the receiver and reduce the vibration transmitted to the floor.",
+    "meshes": [
+     9
+    ],
+    "key": "group_4"
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "parts": [
+   {
+    "name": "Work table",
+    "info": "The table and saddle position the work below the spindle during a programmed cut.",
+    "meshes": [
+     0,
+     8
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Spindle head",
+    "info": "The head carries the spindle and tool. Vertical travel changes the depth of the cut.",
+    "meshes": [
+     1,
+     2
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Enclosure",
+    "info": "The panels and access doors separate the moving assemblies from the operating position.",
+    "meshes": [
+     3,
+     10,
+     11
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Operator console",
+    "info": "The display and controls issue motion requests and show the active machine state.",
+    "meshes": [
+     4,
+     12
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Control cabinet",
+    "info": "The rear cabinet and its cable route connect the control and drive electronics.",
+    "meshes": [
+     5,
+     9,
+     13
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Base and column",
+    "info": "The rigid frame provides the reference surfaces for the moving axes.",
+    "meshes": [
+     6,
+     7
+    ],
+    "key": "group_5"
+   },
+   {
+    "name": "Tool changer",
+    "info": "The magazine stores tools and presents the selected pocket for a tool change.",
+    "meshes": [
+     14
+    ],
+    "key": "group_6"
+   }
+  ]
+ },
+ {
+  "id": "wind",
+  "parts": [
+   {
+    "name": "Rotor blades",
+    "info": "Aerodynamic forces on the blades create turning torque at the hub.",
+    "meshes": [
+     5,
+     7,
+     8
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Rotor hub",
+    "info": "The hub carries the blade roots and transfers their combined torque to the shaft.",
+    "meshes": [
+     6
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Main shaft",
+    "info": "The shaft carries rotation from the blade hub into the nacelle.",
+    "meshes": [
+     0,
+     2
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Nacelle",
+    "info": "The upper housing protects the drive and generator at the top of the tower.",
+    "meshes": [
+     3,
+     4
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Tower",
+    "info": "The tower supports the nacelle and resists bending loads from the rotor.",
+    "meshes": [
+     1
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Tower base",
+    "info": "The base transfers the tower load to its support.",
+    "meshes": [
+     9,
+     10
+    ],
+    "key": "group_5"
+   }
+  ]
+ },
+ {
+  "id": "solar",
+  "parts": [
+   {
+    "name": "Cell array",
+    "info": "The interconnected cells convert light to electrical power. A weak section can limit a whole series path.",
+    "meshes": [
+     0
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Frame and backing",
+    "info": "The surrounding frame supports the cell laminate and maintains its mounting position.",
+    "meshes": [
+     1
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Front cover",
+    "info": "The transparent face protects the cells. Deposits and damage can reduce the light reaching them.",
+    "meshes": [
+     2
+    ],
+    "key": "group_2"
+   }
+  ]
+ },
+ {
+  "id": "robot",
+  "parts": [
+   {
+    "name": "Articulated arm",
+    "info": "Base, shoulder, elbow and wrist joints position the tool. Compare joint feedback with the commanded path to localise an error.",
+    "meshes": [
+     0
+    ],
+    "key": "group_0"
+   }
+  ]
+ },
+ {
+  "id": "ev",
+  "parts": [
+   {
+    "name": "Battery enclosure",
+    "info": "The broad underfloor enclosure houses the cell modules and thermal management system. Internal cells are hidden in this model.",
+    "meshes": [
+     31
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Raised end cover",
+    "info": "The raised enclosure protects the end compartment. Compare its condition with the rest of the pack.",
+    "meshes": [
+     0,
+     1,
+     2,
+     32,
+     33,
+     34,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108
+    ],
+    "key": "group_1"
+   },
+   {
+    "name": "Perimeter hardware",
+    "info": "The repeating fasteners hold the two enclosure surfaces together around the edge.",
+    "meshes": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "End fittings",
+    "info": "These fittings form part of the external interfaces at the end of the tray.",
+    "meshes": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114
+    ],
+    "key": "group_3"
+   }
+  ]
+ },
+ {
+  "id": "jet",
+  "parts": [
+   {
+    "name": "Spinner",
+    "info": "The central cone guides incoming air around the fan hub.",
+    "meshes": [
+     0
+    ],
+    "key": "group_0"
+   },
+   {
+    "name": "Fan blades",
+    "info": "The front fan accelerates air. Much of it travels around the engine core through the bypass duct.",
+    "meshes": [
+     2,
+     3
+    ],
+    "key": "group_1",
+    "spin": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Inlet casing",
+    "info": "The intake lip and fan case surround the fan. Inlet disturbances can affect the entire fan disc.",
+    "meshes": [
+     23,
+     28
+    ],
+    "key": "group_2"
+   },
+   {
+    "name": "Bypass duct",
+    "info": "The outer duct carries fan air past the hot core. Isolate it to see the separate outer flow path.",
+    "meshes": [
+     5,
+     6,
+     7
+    ],
+    "key": "group_3"
+   },
+   {
+    "name": "Front compressor",
+    "info": "Successive rows of blades raise the pressure of the air entering the core.",
+    "meshes": [
+     25,
+     26,
+     34,
+     43
+    ],
+    "key": "group_4"
+   },
+   {
+    "name": "Rear compressor",
+    "info": "Later stages compress the core flow further before it reaches the combustor.",
+    "meshes": [
+     19,
+     20,
+     21,
+     33,
+     41,
+     42
+    ],
+    "key": "group_5"
+   },
+   {
+    "name": "Compressor casing",
+    "info": "These annular walls contain the compressed air and set the clearance around the blade rows.",
+    "meshes": [
+     17,
+     18,
+     24
+    ],
+    "key": "group_6"
+   },
+   {
+    "name": "Combustor section",
+    "info": "Fuel and compressed air mix in this section. The hot gas that leaves it drives the turbines.",
+    "meshes": [
+     4,
+     29,
+     40
+    ],
+    "key": "group_7"
+   },
+   {
+    "name": "High-pressure turbine",
+    "info": "The first hot turbine stages supply work to the high-pressure compressor.",
+    "meshes": [
+     9,
+     10
+    ],
+    "key": "group_8"
+   },
+   {
+    "name": "Low-pressure turbine",
+    "info": "These downstream blade rows extract power for the fan and front compressor.",
+    "meshes": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     30
+    ],
+    "key": "group_9"
+   },
+   {
+    "name": "Core casing",
+    "info": "The core walls define the gas path around the combustion and turbine sections.",
+    "meshes": [
+     22,
+     27,
+     36,
+     37,
+     38,
+     39
+    ],
+    "key": "group_10"
+   },
+   {
+    "name": "Shaft and supports",
+    "info": "The shaft transmits torque from the turbine toward the compressor. Bearings support the rotating assembly.",
+    "meshes": [
+     16,
+     35
+    ],
+    "key": "group_11"
+   },
+   {
+    "name": "Exhaust nozzle",
+    "info": "The converging exit and central cone guide the core exhaust aft.",
+    "meshes": [
+     31,
+     32
+    ],
+    "key": "group_12"
+   },
+   {
+    "name": "Lower fittings",
+    "info": "These exterior fittings sit below the bypass casing. They provide a reference for the underside of the engine.",
+    "meshes": [
+     1,
+     8
+    ],
+    "key": "group_13"
+   }
+  ]
+ }
+]

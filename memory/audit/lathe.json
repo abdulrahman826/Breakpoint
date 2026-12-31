@@ -1,0 +1,795 @@
+{
+ "report": {
+  "id": "lathe",
+  "total": 65,
+  "unique": 65,
+  "active": 65,
+  "groups": 8,
+  "bones": 0,
+  "islands": 69,
+  "origins": 35,
+  "tri": 115437
+ },
+ "rows": [
+  {
+   "name": ".1_White_0",
+   "data": ".1_White_0",
+   "tri": 9532,
+   "islands": 1,
+   "dims": [
+    4.083125,
+    1.481001,
+    0.823542
+   ],
+   "vg": 0
+  },
+  {
+   "name": ".2_Dark Blue_0",
+   "data": ".2_Dark Blue_0",
+   "tri": 304,
+   "islands": 1,
+   "dims": [
+    0.022,
+    0.558533,
+    0.597485
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_Clear Grey_0",
+   "data": "Body1_Clear Grey_0",
+   "tri": 76,
+   "islands": 1,
+   "dims": [
+    0.113,
+    0.039,
+    3.082725
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_Clear Grey_0.001",
+   "data": "Body1_Clear Grey_0.001",
+   "tri": 76,
+   "islands": 1,
+   "dims": [
+    0.113,
+    0.039,
+    3.7622
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0",
+   "data": "Body1__0",
+   "tri": 44,
+   "islands": 1,
+   "dims": [
+    0.463192,
+    0.068,
+    0.497009
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2__0",
+   "data": "Body2__0",
+   "tri": 124,
+   "islands": 1,
+   "dims": [
+    0.14,
+    0.16,
+    0.015
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body4_Dark Blue_0",
+   "data": "Body4_Dark Blue_0",
+   "tri": 2786,
+   "islands": 1,
+   "dims": [
+    0.414099,
+    0.398129,
+    0.6
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0.001",
+   "data": "Body1__0.001",
+   "tri": 304,
+   "islands": 1,
+   "dims": [
+    0.09999,
+    0.099633,
+    0.3
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Clear Grey_0",
+   "data": "Body2_Clear Grey_0",
+   "tri": 586,
+   "islands": 1,
+   "dims": [
+    0.13,
+    0.13,
+    0.148817
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0.002",
+   "data": "Body1__0.002",
+   "tri": 4258,
+   "islands": 1,
+   "dims": [
+    0.210526,
+    0.31,
+    0.31
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Brep With Voids_Dark Blue_0",
+   "data": "Brep With Voids_Dark Blue_0",
+   "tri": 3118,
+   "islands": 2,
+   "dims": [
+    0.822,
+    0.543112,
+    0.683
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2__0.001",
+   "data": "Body2__0.001",
+   "tri": 72,
+   "islands": 1,
+   "dims": [
+    0.133404,
+    0.064092,
+    0.009
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body4__0",
+   "data": "Body4__0",
+   "tri": 168,
+   "islands": 1,
+   "dims": [
+    0.133404,
+    0.064092,
+    0.03395
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body5__0",
+   "data": "Body5__0",
+   "tri": 72,
+   "islands": 1,
+   "dims": [
+    0.133404,
+    0.064092,
+    0.009
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body6__0",
+   "data": "Body6__0",
+   "tri": 164,
+   "islands": 1,
+   "dims": [
+    0.1334,
+    0.064092,
+    0.034
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body8_Black_0",
+   "data": "Body8_Black_0",
+   "tri": 1326,
+   "islands": 1,
+   "dims": [
+    0.036,
+    0.322373,
+    0.14108
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0.003",
+   "data": "Body1__0.003",
+   "tri": 352,
+   "islands": 1,
+   "dims": [
+    0.068,
+    0.525,
+    0.068
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2__0.002",
+   "data": "Body2__0.002",
+   "tri": 252,
+   "islands": 1,
+   "dims": [
+    0.27,
+    0.018,
+    0.12
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body3__0",
+   "data": "Body3__0",
+   "tri": 7906,
+   "islands": 1,
+   "dims": [
+    0.25,
+    0.165,
+    0.104107
+   ],
+   "vg": 0
+  },
+  {
+   "name": "CLOSED_SHELL #136028_Clear Grey_0",
+   "data": "CLOSED_SHELL #136028_Clear Grey_0",
+   "tri": 3692,
+   "islands": 1,
+   "dims": [
+    0.24367,
+    0.169829,
+    0.181785
+   ],
+   "vg": 0
+  },
+  {
+   "name": "CLOSED_SHELL #136033_Clear Grey_0",
+   "data": "CLOSED_SHELL #136033_Clear Grey_0",
+   "tri": 8076,
+   "islands": 1,
+   "dims": [
+    0.054094,
+    0.105868,
+    0.263586
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Clear Grey_0.001",
+   "data": "Body2_Clear Grey_0.001",
+   "tri": 324,
+   "islands": 1,
+   "dims": [
+    0.27,
+    0.0778,
+    0.82
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body4_Clear Grey_0",
+   "data": "Body4_Clear Grey_0",
+   "tri": 644,
+   "islands": 1,
+   "dims": [
+    0.192658,
+    0.066454,
+    0.208
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body5__0.001",
+   "data": "Body5__0.001",
+   "tri": 684,
+   "islands": 1,
+   "dims": [
+    0.179523,
+    0.071466,
+    0.149668
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body7_Clear Grey_0",
+   "data": "Body7_Clear Grey_0",
+   "tri": 9164,
+   "islands": 1,
+   "dims": [
+    0.413207,
+    0.264292,
+    0.21
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2__0.003",
+   "data": "Body2__0.003",
+   "tri": 820,
+   "islands": 1,
+   "dims": [
+    0.015744,
+    0.25,
+    0.25
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body3_Black_0",
+   "data": "Body3_Black_0",
+   "tri": 4989,
+   "islands": 1,
+   "dims": [
+    0.1391,
+    0.3,
+    0.3
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_Black_0",
+   "data": "Body1_Black_0",
+   "tri": 1828,
+   "islands": 1,
+   "dims": [
+    0.175147,
+    0.12,
+    0.123362
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Black_0",
+   "data": "Body2_Black_0",
+   "tri": 1164,
+   "islands": 1,
+   "dims": [
+    0.079699,
+    0.085,
+    0.347658
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Black_0.001",
+   "data": "Body2_Black_0.001",
+   "tri": 1020,
+   "islands": 1,
+   "dims": [
+    0.102338,
+    0.1991,
+    0.07
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_Black_0.001",
+   "data": "Body1_Black_0.001",
+   "tri": 1242,
+   "islands": 1,
+   "dims": [
+    0.3925,
+    0.074654,
+    0.0675
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0.004",
+   "data": "Body1__0.004",
+   "tri": 1242,
+   "islands": 1,
+   "dims": [
+    0.3925,
+    0.074654,
+    0.0675
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0.005",
+   "data": "Body1__0.005",
+   "tri": 1050,
+   "islands": 1,
+   "dims": [
+    0.284523,
+    0.09832,
+    0.048
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_Dark Blue_0",
+   "data": "Body1_Dark Blue_0",
+   "tri": 4042,
+   "islands": 1,
+   "dims": [
+    0.826542,
+    1.058,
+    0.315843
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2__0.004",
+   "data": "Body2__0.004",
+   "tri": 360,
+   "islands": 1,
+   "dims": [
+    0.158,
+    0.158,
+    0.095
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body5_Dark Green_0",
+   "data": "Body5_Dark Green_0",
+   "tri": 9854,
+   "islands": 1,
+   "dims": [
+    0.692,
+    0.5215,
+    0.436849
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0.006",
+   "data": "Body1__0.006",
+   "tri": 284,
+   "islands": 1,
+   "dims": [
+    0.174,
+    0.044861,
+    0.013
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_Black_0.002",
+   "data": "Body1_Black_0.002",
+   "tri": 3488,
+   "islands": 4,
+   "dims": [
+    0.207157,
+    0.365961,
+    0.331095
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Black_0.002",
+   "data": "Body2_Black_0.002",
+   "tri": 1020,
+   "islands": 1,
+   "dims": [
+    0.102338,
+    0.1991,
+    0.07
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Black_0.003",
+   "data": "Body2_Black_0.003",
+   "tri": 632,
+   "islands": 1,
+   "dims": [
+    0.041,
+    0.133,
+    0.066
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Black_0.004",
+   "data": "Body2_Black_0.004",
+   "tri": 632,
+   "islands": 1,
+   "dims": [
+    0.041,
+    0.133,
+    0.066
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Black_0.005",
+   "data": "Body2_Black_0.005",
+   "tri": 632,
+   "islands": 1,
+   "dims": [
+    0.041,
+    0.133,
+    0.066
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Black_0.006",
+   "data": "Body2_Black_0.006",
+   "tri": 632,
+   "islands": 1,
+   "dims": [
+    0.041,
+    0.133,
+    0.066
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1__0.007",
+   "data": "Body1__0.007",
+   "tri": 4128,
+   "islands": 1,
+   "dims": [
+    0.038,
+    0.316,
+    0.316
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body.2__0",
+   "data": "Body.2__0",
+   "tri": 2046,
+   "islands": 1,
+   "dims": [
+    0.396,
+    0.158,
+    0.396
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body.2_Clear Grey_0",
+   "data": "Body.2_Clear Grey_0",
+   "tri": 4866,
+   "islands": 1,
+   "dims": [
+    0.174922,
+    0.68,
+    0.174852
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body.2__0.001",
+   "data": "Body.2__0.001",
+   "tri": 2986,
+   "islands": 1,
+   "dims": [
+    0.16,
+    0.664418,
+    0.461196
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body.2__0.002",
+   "data": "Body.2__0.002",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.14062,
+    0.02,
+    0.09993
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body.2_Clear Grey_0.001",
+   "data": "Body.2_Clear Grey_0.001",
+   "tri": 1752,
+   "islands": 1,
+   "dims": [
+    0.07,
+    0.533587,
+    0.480148
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body.2_Clear Grey_0.002",
+   "data": "Body.2_Clear Grey_0.002",
+   "tri": 672,
+   "islands": 1,
+   "dims": [
+    0.48993,
+    0.25,
+    0.499949
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body.2__0.003",
+   "data": "Body.2__0.003",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.14062,
+    0.02,
+    0.09993
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_White_0",
+   "data": "Body1_White_0",
+   "tri": 1164,
+   "islands": 1,
+   "dims": [
+    0.982919,
+    0.16286,
+    1.138
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Dark Green_0",
+   "data": "Body2_Dark Green_0",
+   "tri": 804,
+   "islands": 1,
+   "dims": [
+    0.964919,
+    0.366609,
+    1.162
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body3__0.001",
+   "data": "Body3__0.001",
+   "tri": 852,
+   "islands": 1,
+   "dims": [
+    0.193693,
+    0.029777,
+    0.193693
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body4__0.001",
+   "data": "Body4__0.001",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body5__0.002",
+   "data": "Body5__0.002",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body6__0.001",
+   "data": "Body6__0.001",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body7__0",
+   "data": "Body7__0",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body1_White_0.001",
+   "data": "Body1_White_0.001",
+   "tri": 1164,
+   "islands": 1,
+   "dims": [
+    0.982919,
+    0.16286,
+    1.138
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body2_Dark Green_0.001",
+   "data": "Body2_Dark Green_0.001",
+   "tri": 804,
+   "islands": 1,
+   "dims": [
+    0.964919,
+    0.366609,
+    1.162
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body3__0.002",
+   "data": "Body3__0.002",
+   "tri": 852,
+   "islands": 1,
+   "dims": [
+    0.193693,
+    0.029777,
+    0.193693
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body4__0.002",
+   "data": "Body4__0.002",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body5__0.003",
+   "data": "Body5__0.003",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body6__0.002",
+   "data": "Body6__0.002",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Body7__0.001",
+   "data": "Body7__0.001",
+   "tri": 524,
+   "islands": 1,
+   "dims": [
+    0.055,
+    0.055,
+    0.04
+   ],
+   "vg": 0
+  }
+ ]
+}

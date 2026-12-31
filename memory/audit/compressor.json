@@ -1,0 +1,159 @@
+{
+ "report": {
+  "id": "compressor",
+  "total": 12,
+  "unique": 12,
+  "active": 12,
+  "groups": 5,
+  "bones": 0,
+  "islands": 42,
+  "origins": 1,
+  "tri": 19050
+ },
+ "rows": [
+  {
+   "name": "Baloon_Low_M_Compressor_0",
+   "data": "Baloon_Low_M_Compressor_0",
+   "tri": 1104,
+   "islands": 1,
+   "dims": [
+    0.329805,
+    0.184066,
+    0.18383
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Base_Form_Low_M_Compressor_0",
+   "data": "Base_Form_Low_M_Compressor_0",
+   "tri": 4020,
+   "islands": 3,
+   "dims": [
+    0.266774,
+    0.250053,
+    0.355134
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Decor_1_Low_M_Compressor_0",
+   "data": "Decor_1_Low_M_Compressor_0",
+   "tri": 622,
+   "islands": 4,
+   "dims": [
+    0.024429,
+    0.034904,
+    0.028749
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Decor_2_Low_M_Compressor_0",
+   "data": "Decor_2_Low_M_Compressor_0",
+   "tri": 688,
+   "islands": 1,
+   "dims": [
+    0.042574,
+    0.037771,
+    0.042678
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Decor_3_Low_M_Compressor_0",
+   "data": "Decor_3_Low_M_Compressor_0",
+   "tri": 616,
+   "islands": 3,
+   "dims": [
+    0.053693,
+    0.021455,
+    0.05495
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Decor_4_Low_M_Compressor_0",
+   "data": "Decor_4_Low_M_Compressor_0",
+   "tri": 1400,
+   "islands": 2,
+   "dims": [
+    0.038894,
+    0.040749,
+    0.03681
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Face_Panel_Low_M_Compressor_0",
+   "data": "Face_Panel_Low_M_Compressor_0",
+   "tri": 4198,
+   "islands": 6,
+   "dims": [
+    0.266333,
+    0.107545,
+    0.194534
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Plug_Socket_Low_M_Compressor_0",
+   "data": "Plug_Socket_Low_M_Compressor_0",
+   "tri": 1142,
+   "islands": 4,
+   "dims": [
+    0.025164,
+    0.053662,
+    0.026961
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Screws_Low_M_Compressor_0",
+   "data": "Screws_Low_M_Compressor_0",
+   "tri": 1972,
+   "islands": 11,
+   "dims": [
+    0.263523,
+    0.304393,
+    0.344794
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Sucker_Low_M_Compressor_0",
+   "data": "Sucker_Low_M_Compressor_0",
+   "tri": 1632,
+   "islands": 4,
+   "dims": [
+    0.259757,
+    0.253921,
+    0.026138
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Switch_Low_M_Compressor_0",
+   "data": "Switch_Low_M_Compressor_0",
+   "tri": 84,
+   "islands": 2,
+   "dims": [
+    0.008817,
+    0.017136,
+    0.038765
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Wire_Low_M_Compressor_0",
+   "data": "Wire_Low_M_Compressor_0",
+   "tri": 1572,
+   "islands": 1,
+   "dims": [
+    0.023752,
+    0.091207,
+    0.036344
+   ],
+   "vg": 0
+  }
+ ]
+}

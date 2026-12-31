@@ -32,3 +32,5 @@ Use Node.js 24 and npm. Run npm ci in the source folder to restore pinned packag
 - build.mjs validates and compiles cases and wraps GLB bytes as local scripts for file-based launch. Rebuild after changing content. Use only trusted assets and source files. The model and dependency notices are in Credits.txt.
 
 For expansion, add a licensed self-contained GLB under assets, describe the groups and cases in content/content.json, render a matching preview under views, and update the presentation order in src/main.ts. Check group coverage, credit metadata and cases before running the full suite. The current acceptance scripts check a fixed 16-machine, 80-case release. Update them when expanding the catalog.
+
+See the [maintainer handover](memory/README.md) for architecture, learning research, model sources, reference screens and current priorities.

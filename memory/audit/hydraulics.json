@@ -1,0 +1,39 @@
+{
+ "report": {
+  "id": "hydraulics",
+  "total": 2,
+  "unique": 2,
+  "active": 2,
+  "groups": 2,
+  "bones": 0,
+  "islands": 18,
+  "origins": 2,
+  "tri": 3528
+ },
+ "rows": [
+  {
+   "name": "Cylinder_Cylinder_mat_0",
+   "data": "Cylinder_Cylinder_mat_0",
+   "tri": 3258,
+   "islands": 16,
+   "dims": [
+    0.322575,
+    0.376141,
+    1.600001
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Rod_Cylinder_mat_0",
+   "data": "Rod_Cylinder_mat_0",
+   "tri": 270,
+   "islands": 2,
+   "dims": [
+    0.122102,
+    0.122102,
+    1.615011
+   ],
+   "vg": 0
+  }
+ ]
+}

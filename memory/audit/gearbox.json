@@ -1,0 +1,1719 @@
+{
+ "report": {
+  "id": "gearbox",
+  "total": 142,
+  "unique": 142,
+  "active": 142,
+  "groups": 8,
+  "bones": 0,
+  "islands": 269,
+  "origins": 1,
+  "tri": 382906
+ },
+ "rows": [
+  {
+   "name": "Object_2",
+   "data": "Object_0",
+   "tri": 2235,
+   "islands": 4,
+   "dims": [
+    0.148999,
+    0.100002,
+    0.196028
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_3",
+   "data": "Object_1",
+   "tri": 3701,
+   "islands": 1,
+   "dims": [
+    0.037999,
+    0.185,
+    0.185
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_4",
+   "data": "Object_2",
+   "tri": 3944,
+   "islands": 1,
+   "dims": [
+    0.014999,
+    0.185,
+    0.185
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_5",
+   "data": "Object_3",
+   "tri": 3322,
+   "islands": 5,
+   "dims": [
+    0.032899,
+    0.138758,
+    0.146401
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_6",
+   "data": "Object_4",
+   "tri": 2904,
+   "islands": 2,
+   "dims": [
+    0.0718,
+    0.07316,
+    0.052312
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_7",
+   "data": "Object_5",
+   "tri": 2904,
+   "islands": 2,
+   "dims": [
+    0.0482,
+    0.076127,
+    0.055281
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_8",
+   "data": "Object_6",
+   "tri": 2904,
+   "islands": 2,
+   "dims": [
+    0.006,
+    0.065103,
+    0.101249
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_9",
+   "data": "Object_7",
+   "tri": 2904,
+   "islands": 2,
+   "dims": [
+    0.102999,
+    0.037788,
+    0.037812
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_10",
+   "data": "Object_8",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_11",
+   "data": "Object_9",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_12",
+   "data": "Object_10",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_13",
+   "data": "Object_11",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_14",
+   "data": "Object_12",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_15",
+   "data": "Object_13",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006228,
+    0.00623
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_16",
+   "data": "Object_14",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_17",
+   "data": "Object_15",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_18",
+   "data": "Object_16",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.00623,
+    0.006228
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_19",
+   "data": "Object_17",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_20",
+   "data": "Object_18",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_21",
+   "data": "Object_19",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_22",
+   "data": "Object_20",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005482,
+    0.00548
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_23",
+   "data": "Object_21",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_24",
+   "data": "Object_22",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_25",
+   "data": "Object_23",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_26",
+   "data": "Object_24",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_27",
+   "data": "Object_25",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_28",
+   "data": "Object_26",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_29",
+   "data": "Object_27",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_30",
+   "data": "Object_28",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.00623,
+    0.006228
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_31",
+   "data": "Object_29",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_32",
+   "data": "Object_30",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_33",
+   "data": "Object_31",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_34",
+   "data": "Object_32",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_35",
+   "data": "Object_33",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_36",
+   "data": "Object_34",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_37",
+   "data": "Object_35",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_38",
+   "data": "Object_36",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_39",
+   "data": "Object_37",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_40",
+   "data": "Object_38",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_41",
+   "data": "Object_39",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_42",
+   "data": "Object_40",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006228,
+    0.00623
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_43",
+   "data": "Object_41",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_44",
+   "data": "Object_42",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.00548,
+    0.005482
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_45",
+   "data": "Object_43",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_46",
+   "data": "Object_44",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_47",
+   "data": "Object_45",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_48",
+   "data": "Object_46",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_49",
+   "data": "Object_47",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_50",
+   "data": "Object_48",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.00548,
+    0.005482
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_51",
+   "data": "Object_49",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_52",
+   "data": "Object_50",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_53",
+   "data": "Object_51",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_54",
+   "data": "Object_52",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005482,
+    0.00548
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_55",
+   "data": "Object_53",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_56",
+   "data": "Object_54",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_57",
+   "data": "Object_55",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.00623,
+    0.006228
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_58",
+   "data": "Object_56",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_59",
+   "data": "Object_57",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_60",
+   "data": "Object_58",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_61",
+   "data": "Object_59",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_62",
+   "data": "Object_60",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_63",
+   "data": "Object_61",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_64",
+   "data": "Object_62",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_65",
+   "data": "Object_63",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006228,
+    0.00623
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_66",
+   "data": "Object_64",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_67",
+   "data": "Object_65",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_68",
+   "data": "Object_66",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_69",
+   "data": "Object_67",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_70",
+   "data": "Object_68",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_71",
+   "data": "Object_69",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_72",
+   "data": "Object_70",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005482,
+    0.00548
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_73",
+   "data": "Object_71",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_74",
+   "data": "Object_72",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.00548,
+    0.005482
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_75",
+   "data": "Object_73",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.00299,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_76",
+   "data": "Object_74",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_77",
+   "data": "Object_75",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002989,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_78",
+   "data": "Object_76",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_79",
+   "data": "Object_77",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_80",
+   "data": "Object_78",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.00623,
+    0.006228
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_81",
+   "data": "Object_79",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_82",
+   "data": "Object_80",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005483,
+    0.005483
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_83",
+   "data": "Object_81",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.002991,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_84",
+   "data": "Object_82",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.005482,
+    0.00548
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_85",
+   "data": "Object_83",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.006249,
+    0.006231,
+    0.006231
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_86",
+   "data": "Object_84",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.003,
+    0.002992,
+    0.002989
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_87",
+   "data": "Object_85",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.0055,
+    0.00548,
+    0.005482
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_88",
+   "data": "Object_86",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.002999,
+    0.00299,
+    0.002991
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_89",
+   "data": "Object_87",
+   "tri": 1980,
+   "islands": 1,
+   "dims": [
+    0.00625,
+    0.006228,
+    0.00623
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_90",
+   "data": "Object_88",
+   "tri": 3616,
+   "islands": 1,
+   "dims": [
+    0.006,
+    0.023986,
+    0.024001
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_91",
+   "data": "Object_89",
+   "tri": 3616,
+   "islands": 1,
+   "dims": [
+    0.006,
+    0.023986,
+    0.024001
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_92",
+   "data": "Object_90",
+   "tri": 3616,
+   "islands": 1,
+   "dims": [
+    0.006,
+    0.023984,
+    0.023999
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_93",
+   "data": "Object_91",
+   "tri": 3616,
+   "islands": 1,
+   "dims": [
+    0.006,
+    0.023984,
+    0.023999
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_94",
+   "data": "Object_92",
+   "tri": 3616,
+   "islands": 1,
+   "dims": [
+    0.006,
+    0.023986,
+    0.024
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_95",
+   "data": "Object_93",
+   "tri": 3616,
+   "islands": 1,
+   "dims": [
+    0.006,
+    0.023986,
+    0.024
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_96",
+   "data": "Object_94",
+   "tri": 4196,
+   "islands": 1,
+   "dims": [
+    0.011999,
+    0.046974,
+    0.046998
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_97",
+   "data": "Object_95",
+   "tri": 4196,
+   "islands": 1,
+   "dims": [
+    0.012001,
+    0.046974,
+    0.046998
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_98",
+   "data": "Object_96",
+   "tri": 4484,
+   "islands": 1,
+   "dims": [
+    0.012999,
+    0.054974,
+    0.054998
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_99",
+   "data": "Object_97",
+   "tri": 4484,
+   "islands": 1,
+   "dims": [
+    0.013001,
+    0.054974,
+    0.054998
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_100",
+   "data": "Object_98",
+   "tri": 3286,
+   "islands": 26,
+   "dims": [
+    0.081959,
+    0.163056,
+    0.177798
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_101",
+   "data": "Object_99",
+   "tri": 3312,
+   "islands": 9,
+   "dims": [
+    0.077198,
+    0.168055,
+    0.168038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_102",
+   "data": "Object_100",
+   "tri": 3312,
+   "islands": 9,
+   "dims": [
+    0.082199,
+    0.168044,
+    0.168058
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_103",
+   "data": "Object_101",
+   "tri": 3244,
+   "islands": 8,
+   "dims": [
+    0.07609,
+    0.168055,
+    0.076056
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_104",
+   "data": "Object_102",
+   "tri": 3303,
+   "islands": 4,
+   "dims": [
+    0.062598,
+    0.071862,
+    0.148034
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_105",
+   "data": "Object_103",
+   "tri": 2828,
+   "islands": 3,
+   "dims": [
+    0.058999,
+    0.167635,
+    0.011547
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_106",
+   "data": "Object_104",
+   "tri": 3010,
+   "islands": 4,
+   "dims": [
+    0.064,
+    0.011153,
+    0.168409
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_107",
+   "data": "Object_105",
+   "tri": 3010,
+   "islands": 4,
+   "dims": [
+    0.064,
+    0.121637,
+    0.057352
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_108",
+   "data": "Object_106",
+   "tri": 3010,
+   "islands": 4,
+   "dims": [
+    0.023999,
+    0.075059,
+    0.011547
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_109",
+   "data": "Object_107",
+   "tri": 3010,
+   "islands": 4,
+   "dims": [
+    0.019999,
+    0.167635,
+    0.011547
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_110",
+   "data": "Object_108",
+   "tri": 3010,
+   "islands": 4,
+   "dims": [
+    0.019999,
+    0.056578,
+    0.057352
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_111",
+   "data": "Object_109",
+   "tri": 1505,
+   "islands": 2,
+   "dims": [
+    0.058999,
+    0.01,
+    0.011547
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_112",
+   "data": "Object_110",
+   "tri": 2951,
+   "islands": 2,
+   "dims": [
+    0.017979,
+    0.017988,
+    0.032
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_113",
+   "data": "Object_111",
+   "tri": 2951,
+   "islands": 2,
+   "dims": [
+    0.017978,
+    0.017988,
+    0.032
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_114",
+   "data": "Object_112",
+   "tri": 3043,
+   "islands": 2,
+   "dims": [
+    0.025999,
+    0.009993,
+    0.009988
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_115",
+   "data": "Object_113",
+   "tri": 3043,
+   "islands": 2,
+   "dims": [
+    0.025999,
+    0.009993,
+    0.009987
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_116",
+   "data": "Object_114",
+   "tri": 3043,
+   "islands": 2,
+   "dims": [
+    0.025999,
+    0.009993,
+    0.009987
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_117",
+   "data": "Object_115",
+   "tri": 3043,
+   "islands": 2,
+   "dims": [
+    0.025999,
+    0.009993,
+    0.009987
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_118",
+   "data": "Object_116",
+   "tri": 3043,
+   "islands": 2,
+   "dims": [
+    0.025999,
+    0.009993,
+    0.009988
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_119",
+   "data": "Object_117",
+   "tri": 3043,
+   "islands": 2,
+   "dims": [
+    0.025999,
+    0.009993,
+    0.009987
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_120",
+   "data": "Object_118",
+   "tri": 2792,
+   "islands": 1,
+   "dims": [
+    0.014,
+    0.059929,
+    0.06
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_121",
+   "data": "Object_119",
+   "tri": 3516,
+   "islands": 1,
+   "dims": [
+    0.014,
+    0.051968,
+    0.052
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_122",
+   "data": "Object_120",
+   "tri": 7480,
+   "islands": 1,
+   "dims": [
+    0.0013,
+    0.162978,
+    0.162978
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_123",
+   "data": "Object_121",
+   "tri": 7480,
+   "islands": 1,
+   "dims": [
+    0.0013,
+    0.162978,
+    0.162978
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_124",
+   "data": "Object_122",
+   "tri": 9810,
+   "islands": 1,
+   "dims": [
+    0.0013,
+    0.1629,
+    0.163
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_125",
+   "data": "Object_123",
+   "tri": 2098,
+   "islands": 13,
+   "dims": [
+    0.0847,
+    0.161974,
+    0.161974
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_126",
+   "data": "Object_124",
+   "tri": 2298,
+   "islands": 2,
+   "dims": [
+    0.0505,
+    0.013,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_127",
+   "data": "Object_125",
+   "tri": 2298,
+   "islands": 2,
+   "dims": [
+    0.0505,
+    0.013,
+    0.015999
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_128",
+   "data": "Object_126",
+   "tri": 2298,
+   "islands": 2,
+   "dims": [
+    0.050501,
+    0.013,
+    0.015999
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_129",
+   "data": "Object_127",
+   "tri": 3050,
+   "islands": 3,
+   "dims": [
+    0.1055,
+    0.039986,
+    0.03995
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_130",
+   "data": "Object_128",
+   "tri": 3430,
+   "islands": 1,
+   "dims": [
+    0.015,
+    0.185,
+    0.185
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_131",
+   "data": "Object_129",
+   "tri": 3678,
+   "islands": 1,
+   "dims": [
+    0.086499,
+    0.029889,
+    0.029862
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_132",
+   "data": "Object_130",
+   "tri": 3906,
+   "islands": 2,
+   "dims": [
+    0.015,
+    0.039792,
+    0.039793
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_133",
+   "data": "Object_131",
+   "tri": 3906,
+   "islands": 2,
+   "dims": [
+    0.015,
+    0.039814,
+    0.039815
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_134",
+   "data": "Object_132",
+   "tri": 3906,
+   "islands": 2,
+   "dims": [
+    0.015,
+    0.039546,
+    0.039545
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_135",
+   "data": "Object_133",
+   "tri": 4432,
+   "islands": 1,
+   "dims": [
+    0.020001,
+    0.118724,
+    0.105495
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_136",
+   "data": "Object_134",
+   "tri": 13964,
+   "islands": 1,
+   "dims": [
+    0.029999,
+    0.080942,
+    0.080942
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_137",
+   "data": "Object_135",
+   "tri": 540,
+   "islands": 6,
+   "dims": [
+    0.012501,
+    0.078904,
+    0.069
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_138",
+   "data": "Object_136",
+   "tri": 3742,
+   "islands": 7,
+   "dims": [
+    0.039998,
+    0.093946,
+    0.093929
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_139",
+   "data": "Object_137",
+   "tri": 10515,
+   "islands": 1,
+   "dims": [
+    0.0645,
+    0.185,
+    0.185
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_140",
+   "data": "Object_138",
+   "tri": 1722,
+   "islands": 2,
+   "dims": [
+    0.015,
+    0.037298,
+    0.037297
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_141",
+   "data": "Object_139",
+   "tri": 1722,
+   "islands": 2,
+   "dims": [
+    0.015,
+    0.037398,
+    0.037399
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_142",
+   "data": "Object_140",
+   "tri": 1722,
+   "islands": 2,
+   "dims": [
+    0.015,
+    0.037398,
+    0.037397
+   ],
+   "vg": 0
+  },
+  {
+   "name": "Object_143",
+   "data": "Object_141",
+   "tri": 327,
+   "islands": 6,
+   "dims": [
+    0.092499,
+    0.0925,
+    0.0925
+   ],
+   "vg": 0
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "report": {
+  "id": "motor",
+  "total": 6,
+  "unique": 6,
+  "active": 6,
+  "groups": 6,
+  "bones": 0,
+  "islands": 17,
+  "origins": 6,
+  "tri": 35949
+ },
+ "rows": [
+  {
+   "name": "icon__0",
+   "data": "icon__0",
+   "tri": 92,
+   "islands": 1,
+   "dims": [
+    0.001,
+    0.055,
+    0.03
+   ],
+   "vg": 0
+  },
+  {
+   "name": "vent__0",
+   "data": "vent__0",
+   "tri": 736,
+   "islands": 1,
+   "dims": [
+    0.141345,
+    0.015,
+    0.140962
+   ],
+   "vg": 0
+  },
+  {
+   "name": "steel__0",
+   "data": "steel__0",
+   "tri": 3119,
+   "islands": 2,
+   "dims": [
+    0.095,
+    0.013866,
+    0.095
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bolt__0",
+   "data": "bolt__0",
+   "tri": 368,
+   "islands": 8,
+   "dims": [
+    0.170401,
+    0.155861,
+    0.193145
+   ],
+   "vg": 0
+  },
+  {
+   "name": "plastic__0",
+   "data": "plastic__0",
+   "tri": 964,
+   "islands": 1,
+   "dims": [
+    0.01775,
+    0.021651,
+    0.025
+   ],
+   "vg": 0
+  },
+  {
+   "name": "korpus__0",
+   "data": "korpus__0",
+   "tri": 30670,
+   "islands": 4,
+   "dims": [
+    0.189694,
+    0.238453,
+    0.21925
+   ],
+   "vg": 0
+  }
+ ]
+}

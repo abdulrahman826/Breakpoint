@@ -1,0 +1,19 @@
+# Breakpoint | Start here
+
+Read the live repository before editing. These notes preserve decisions, not a replacement for current owner instructions. A new maintainer should first reproduce the app and understand what already works.
+
+1. Inspect git status, remotes, branches, recent commits and repository guidance. Preserve local edits. Compare [current checkpoint](STATUS.md), [README](../README.md), [package scripts](../package.json) and the running build. The public historical baseline is [ce99637](https://github.com/abdulrahman826/Breakpoint/tree/ce99637).
+2. From the root with Node 24, npm and desktop Chrome, run npm ci, npm run build, npm run typecheck, npm run lint and npm test. Open dist/index.html offline in a fresh browser profile. Keep sibling files together.
+3. Inspect the two detailed machines in the workbench, diagnosis and specialist studios. Compare the [reference images](references/). Reproduce a case before changing code. Source and current test results outrank old counts and plans.
+4. Read the guides below. Keep changes scoped, test offline and record remaining risks in STATUS. The owner wants local delivery plus GitHub sync. The repo is public. Keep learner data, private paths, authentication data, chat history and unlicensed downloads out. Use the configured owner author identity. Preserve credits and licence files.
+5. Get the [whole repository](https://github.com/abdulrahman826/Breakpoint), including assets and the lockfile. This folder links to the implementation so another agent can work from exactly the same files.
+
+## Reading order
+
+- [Purpose, decisions and demo script](01-product.md)
+- [Architecture and build pipeline](02-architecture.md)
+- [Modelling recipe and motion](03-models.md) and [Blender inventory and licences](inventory.md)
+- [Interface components and camera behaviour](04-interface.md)
+- [Research mapped to features](05-research.md)
+- [Verification and release](06-validation.md)
+- [Latest checkpoint and outstanding work](STATUS.md)

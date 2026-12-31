@@ -1,0 +1,831 @@
+{
+ "report": {
+  "id": "bike",
+  "total": 68,
+  "unique": 68,
+  "active": 67,
+  "groups": 67,
+  "bones": 0,
+  "islands": 68,
+  "origins": 61,
+  "tri": 18660
+ },
+ "rows": [
+  {
+   "name": "bike_brake_caliper_rear",
+   "data": "bike_brake_caliper_rear",
+   "tri": 44,
+   "islands": 1,
+   "dims": [
+    0.06,
+    0.06,
+    0.045
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_brake_disc_rear",
+   "data": "bike_brake_disc_rear",
+   "tri": 156,
+   "islands": 1,
+   "dims": [
+    0.196,
+    0.196,
+    0.006
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_chain_lower",
+   "data": "bike_chain_lower",
+   "tri": 36,
+   "islands": 1,
+   "dims": [
+    0.015217,
+    0.016,
+    0.502901
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_chain_upper",
+   "data": "bike_chain_upper",
+   "tri": 36,
+   "islands": 1,
+   "dims": [
+    0.015217,
+    0.016,
+    0.502901
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_cylinder_barrel",
+   "data": "bike_cylinder_barrel.002",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.157218,
+    0.145,
+    0.163639
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_cylinder_fin_01",
+   "data": "bike_cylinder_fin_01",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.133409,
+    0.168,
+    0.049302
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_cylinder_fin_02",
+   "data": "bike_cylinder_fin_02",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.133409,
+    0.168,
+    0.049302
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_cylinder_fin_03",
+   "data": "bike_cylinder_fin_03",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.133409,
+    0.168,
+    0.049302
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_cylinder_fin_04",
+   "data": "bike_cylinder_fin_04",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.133409,
+    0.168,
+    0.049302
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_cylinder_fin_05",
+   "data": "bike_cylinder_fin_05",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.133409,
+    0.168,
+    0.049302
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_cylinder_head",
+   "data": "bike_cylinder_head.002",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.128002,
+    0.132,
+    0.092048
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_engine_case",
+   "data": "bike_engine_case",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.3,
+    0.085,
+    0.23
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_engine_cover_left",
+   "data": "bike_engine_cover_left",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.21,
+    0.025,
+    0.17
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_exhaust_header",
+   "data": "bike_exhaust_header",
+   "tri": 44,
+   "islands": 1,
+   "dims": [
+    0.032,
+    0.032,
+    0.324037
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_exhaust_mid",
+   "data": "bike_exhaust_mid",
+   "tri": 44,
+   "islands": 1,
+   "dims": [
+    0.036,
+    0.036,
+    0.271708
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_fork_left",
+   "data": "bike_fork_left",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.038,
+    0.038,
+    0.578706
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_fork_right",
+   "data": "bike_fork_right",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.038,
+    0.038,
+    0.578706
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_frame_cradle",
+   "data": "bike_frame_cradle",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.03,
+    0.03,
+    0.28
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_frame_downtube",
+   "data": "bike_frame_downtube",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.036,
+    0.036,
+    0.656049
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_frame_seattube",
+   "data": "bike_frame_seattube",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.032,
+    0.032,
+    0.34
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_frame_subframe",
+   "data": "bike_frame_subframe.001",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.028,
+    0.028,
+    0.310644
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_frame_toptube",
+   "data": "bike_frame_toptube",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.032,
+    0.032,
+    0.70342
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_handlebar",
+   "data": "bike_handlebar",
+   "tri": 52,
+   "islands": 1,
+   "dims": [
+    0.023398,
+    0.024,
+    0.62
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_headlight",
+   "data": "bike_headlight",
+   "tri": 92,
+   "islands": 1,
+   "dims": [
+    0.15,
+    0.15,
+    0.07
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_headstock",
+   "data": "bike_headstock",
+   "tri": 76,
+   "islands": 1,
+   "dims": [
+    0.06,
+    0.06,
+    0.14
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_hub_front",
+   "data": "bike_hub_front",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.09,
+    0.09,
+    0.108
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_hub_rear",
+   "data": "bike_hub_rear",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.09,
+    0.09,
+    0.1392
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_mudguard_front",
+   "data": "bike_mudguard_front.001",
+   "tri": 180,
+   "islands": 1,
+   "dims": [
+    0.364249,
+    0.14,
+    0.320085
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_mudguard_rear",
+   "data": "bike_mudguard_rear",
+   "tri": 180,
+   "islands": 1,
+   "dims": [
+    0.366596,
+    0.172,
+    0.216505
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_muffler",
+   "data": "bike_muffler.001",
+   "tri": 84,
+   "islands": 1,
+   "dims": [
+    0.083145,
+    0.084,
+    0.454305
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_rim_front",
+   "data": "bike_rim_front",
+   "tri": 156,
+   "islands": 1,
+   "dims": [
+    0.33,
+    0.33,
+    0.09
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_rim_rear",
+   "data": "bike_rim_rear",
+   "tri": 156,
+   "islands": 1,
+   "dims": [
+    0.33,
+    0.33,
+    0.116
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_seat",
+   "data": "bike_seat",
+   "tri": 332,
+   "islands": 1,
+   "dims": [
+    0.517,
+    0.232,
+    0.074
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_shock_left",
+   "data": "bike_shock_left",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.028,
+    0.028,
+    0.476445
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_shock_right",
+   "data": "bike_shock_right",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.028,
+    0.028,
+    0.476445
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_sprocket_front",
+   "data": "bike_sprocket_front",
+   "tri": 84,
+   "islands": 1,
+   "dims": [
+    0.083145,
+    0.084,
+    0.012
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_sprocket_rear",
+   "data": "bike_sprocket_rear",
+   "tri": 132,
+   "islands": 1,
+   "dims": [
+    0.189189,
+    0.19,
+    0.01
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_swingarm_left",
+   "data": "bike_swingarm_left",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.032,
+    0.032,
+    0.451221
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_swingarm_right",
+   "data": "bike_swingarm_right",
+   "tri": 60,
+   "islands": 1,
+   "dims": [
+    0.032,
+    0.032,
+    0.451221
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_tank",
+   "data": "bike_tank.001",
+   "tri": 388,
+   "islands": 1,
+   "dims": [
+    0.415,
+    0.252,
+    0.186
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_tyre_front",
+   "data": "bike_tyre_front",
+   "tri": 1344,
+   "islands": 1,
+   "dims": [
+    0.4821,
+    0.4821,
+    0.078579
+   ],
+   "vg": 0
+  },
+  {
+   "name": "bike_tyre_rear",
+   "data": "bike_tyre_rear",
+   "tri": 1344,
+   "islands": 1,
+   "dims": [
+    0.4821,
+    0.4821,
+    0.078579
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_basket",
+   "data": "clutch_basket",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.156,
+    0.156,
+    0.034
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_basket_floor",
+   "data": "clutch_basket_floor",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.143,
+    0.143,
+    0.004
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_cable",
+   "data": "clutch_cable",
+   "tri": 28,
+   "islands": 1,
+   "dims": [
+    0.01,
+    0.01,
+    0.605714
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_cable_adjuster",
+   "data": "clutch_cable_adjuster",
+   "tri": 52,
+   "islands": 1,
+   "dims": [
+    0.025348,
+    0.026,
+    0.038
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_cover",
+   "data": "clutch_cover",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.148,
+    0.148,
+    0.006
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_friction_plate_01",
+   "data": "clutch_friction_plate_01",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.141,
+    0.141,
+    0.003
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_friction_plate_02",
+   "data": "clutch_friction_plate_02",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.141,
+    0.141,
+    0.003
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_friction_plate_03",
+   "data": "clutch_friction_plate_03",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.141,
+    0.141,
+    0.003
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_friction_plate_04",
+   "data": "clutch_friction_plate_04",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.141,
+    0.141,
+    0.003
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_hub",
+   "data": "clutch_hub",
+   "tri": 252,
+   "islands": 1,
+   "dims": [
+    0.088,
+    0.088,
+    0.03
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_lever",
+   "data": "clutch_lever",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.104333,
+    0.030351,
+    0.012
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_01",
+   "data": "clutch_spring_bolt_01",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.007794,
+    0.009,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_01_head",
+   "data": "clutch_spring_bolt_01_head",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.012471,
+    0.0144,
+    0.005
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_02",
+   "data": "clutch_spring_bolt_02",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.007794,
+    0.009,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_02_head",
+   "data": "clutch_spring_bolt_02_head",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.012471,
+    0.0144,
+    0.005
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_03",
+   "data": "clutch_spring_bolt_03",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.007794,
+    0.009,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_03_head",
+   "data": "clutch_spring_bolt_03_head",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.012471,
+    0.0144,
+    0.005
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_04",
+   "data": "clutch_spring_bolt_04",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.007794,
+    0.009,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_spring_bolt_04_head",
+   "data": "clutch_spring_bolt_04_head",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.012471,
+    0.0144,
+    0.005
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_steel_plate_01",
+   "data": "clutch_steel_plate_01",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.12,
+    0.12,
+    0.002
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_steel_plate_02",
+   "data": "clutch_steel_plate_02",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.12,
+    0.12,
+    0.002
+   ],
+   "vg": 0
+  },
+  {
+   "name": "clutch_steel_plate_03",
+   "data": "clutch_steel_plate_03",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.12,
+    0.12,
+    0.002
+   ],
+   "vg": 0
+  },
+  {
+   "name": "engine_oil_filler_cap",
+   "data": "engine_oil_filler_cap",
+   "tri": 76,
+   "islands": 1,
+   "dims": [
+    0.054,
+    0.054,
+    0.022
+   ],
+   "vg": 0
+  },
+  {
+   "name": "part.friction_plate_new",
+   "data": "part.friction_plate_new",
+   "tri": 1024,
+   "islands": 1,
+   "dims": [
+    0.141,
+    0.141,
+    0.003
+   ],
+   "vg": 0
+  },
+  {
+   "name": "spark_plug",
+   "data": "spark_plug",
+   "tri": 44,
+   "islands": 1,
+   "dims": [
+    0.022,
+    0.022,
+    0.075
+   ],
+   "vg": 0
+  },
+  {
+   "name": "spark_plug_cap",
+   "data": "spark_plug_cap",
+   "tri": 44,
+   "islands": 1,
+   "dims": [
+    0.038,
+    0.038,
+    0.045
+   ],
+   "vg": 0
+  }
+ ]
+}

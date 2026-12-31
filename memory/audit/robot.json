@@ -1,0 +1,39 @@
+{
+ "report": {
+  "id": "robot",
+  "total": 2,
+  "unique": 2,
+  "active": 1,
+  "groups": 1,
+  "bones": 11,
+  "islands": 117,
+  "origins": 1,
+  "tri": 13856
+ },
+ "rows": [
+  {
+   "name": "Object_9",
+   "data": "ABB_IRB_m_ABB_IRB_0",
+   "tri": 13776,
+   "islands": 116,
+   "dims": [
+    2.599535,
+    2.470896,
+    1.455504
+   ],
+   "vg": 11
+  },
+  {
+   "name": "Icosphere",
+   "data": "Icosphere",
+   "tri": 80,
+   "islands": 1,
+   "dims": [
+    1.902116,
+    2.0,
+    2.0
+   ],
+   "vg": 0
+  }
+ ]
+}

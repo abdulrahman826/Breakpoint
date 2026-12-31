@@ -1,0 +1,351 @@
+{
+ "report": {
+  "id": "pump",
+  "total": 28,
+  "unique": 28,
+  "active": 26,
+  "groups": 26,
+  "bones": 0,
+  "islands": 35,
+  "origins": 24,
+  "tri": 15140
+ },
+ "rows": [
+  {
+   "name": "part.suction_gasket_new",
+   "data": "part.suction_gasket_new",
+   "tri": 576,
+   "islands": 1,
+   "dims": [
+    0.004,
+    0.1,
+    0.1
+   ],
+   "vg": 0
+  },
+  {
+   "name": "part.wear_ring_new",
+   "data": "part.wear_ring_new",
+   "tri": 576,
+   "islands": 1,
+   "dims": [
+    0.011,
+    0.053,
+    0.053
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_baseplate",
+   "data": "pump_baseplate",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.48,
+    0.185,
+    0.02
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing",
+   "data": "pump_casing",
+   "tri": 8960,
+   "islands": 1,
+   "dims": [
+    0.058,
+    0.196049,
+    0.184099
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing_bolt_01",
+   "data": "pump_casing_bolt_01",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.009526,
+    0.011,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing_bolt_02",
+   "data": "pump_casing_bolt_02",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.009526,
+    0.011,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing_bolt_03",
+   "data": "pump_casing_bolt_03",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.009526,
+    0.011,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing_bolt_04",
+   "data": "pump_casing_bolt_04",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.009526,
+    0.011,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing_bolt_05",
+   "data": "pump_casing_bolt_05",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.009526,
+    0.011,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing_bolt_06",
+   "data": "pump_casing_bolt_06",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.009526,
+    0.011,
+    0.016
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_casing_foot",
+   "data": "pump_casing_foot",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.075,
+    0.105,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_coupling",
+   "data": "pump_coupling",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.056,
+    0.056,
+    0.042
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_discharge_flange",
+   "data": "pump_discharge_flange",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.1,
+    0.1,
+    0.014
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_discharge_pipe",
+   "data": "pump_discharge_pipe",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.06,
+    0.06,
+    0.125
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_impeller",
+   "data": "pump_impeller",
+   "tri": 1560,
+   "islands": 8,
+   "dims": [
+    0.0325,
+    0.094,
+    0.094
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_motor",
+   "data": "pump_motor",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.124,
+    0.124,
+    0.175
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_motor_fan_cover",
+   "data": "pump_motor_fan_cover",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.108,
+    0.108,
+    0.034
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_motor_foot",
+   "data": "pump_motor_foot",
+   "tri": 12,
+   "islands": 1,
+   "dims": [
+    0.15,
+    0.13,
+    0.04
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_shaft",
+   "data": "pump_shaft",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.024,
+    0.024,
+    0.15
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_strainer",
+   "data": "pump_strainer",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.08,
+    0.08,
+    0.055
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_suction_bolt_01",
+   "data": "pump_suction_bolt_01",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.00866,
+    0.01,
+    0.02
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_suction_bolt_02",
+   "data": "pump_suction_bolt_02",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.00866,
+    0.01,
+    0.02
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_suction_bolt_03",
+   "data": "pump_suction_bolt_03",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.00866,
+    0.01,
+    0.02
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_suction_bolt_04",
+   "data": "pump_suction_bolt_04",
+   "tri": 20,
+   "islands": 1,
+   "dims": [
+    0.00866,
+    0.01,
+    0.02
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_suction_flange",
+   "data": "pump_suction_flange",
+   "tri": 576,
+   "islands": 1,
+   "dims": [
+    0.014,
+    0.104,
+    0.104
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_suction_gasket",
+   "data": "pump_suction_gasket",
+   "tri": 576,
+   "islands": 1,
+   "dims": [
+    0.004,
+    0.1,
+    0.1
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_suction_pipe",
+   "data": "pump_suction_pipe",
+   "tri": 188,
+   "islands": 1,
+   "dims": [
+    0.064,
+    0.064,
+    0.062
+   ],
+   "vg": 0
+  },
+  {
+   "name": "pump_wear_ring",
+   "data": "pump_wear_ring",
+   "tri": 576,
+   "islands": 1,
+   "dims": [
+    0.011,
+    0.053,
+    0.053
+   ],
+   "vg": 0
+  }
+ ]
+}
