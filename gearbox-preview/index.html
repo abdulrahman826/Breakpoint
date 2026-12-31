@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data:; connect-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Planetary gearbox · Breakpoint</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header id="bar"></header>
+    <main id="workspace">
+      <section id="stage" aria-label="Gearbox workbench">
+        <div id="shadow"></div>
+        <canvas
+          id="model"
+          tabindex="0"
+          aria-label="Planetary gearbox. Drag or use arrow keys to rotate. Use plus and minus to zoom."
+        ></canvas>
+        <img id="static" src="gearbox.png" hidden alt="Gearbox overview" /><svg
+          id="overlay"
+          aria-hidden="true"
+        ></svg>
+        <div id="tag"></div>
+        <div id="top"></div>
+        <div id="tools"></div>
+        <div id="controls"></div>
+        <canvas id="ink" hidden aria-label="Annotation layer"></canvas>
+      </section>
+      <section id="home"></section>
+      <aside id="panel" aria-label="Activity">
+        <button
+          id="grip"
+          data-do="sheet"
+          aria-label="Resize activity panel"
+        ></button>
+        <div id="head"></div>
+        <div id="body"></div>
+        <div id="foot"></div>
+      </aside>
+    </main>
+    <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Enable JavaScript to run the offline workbench.</noscript>
+  </body>
+</html>

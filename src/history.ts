@@ -40,9 +40,13 @@ type Profile = {
 type Data = { profiles: Profile[]; active: string };
 const key =
   typeof window !== "undefined" &&
-  window.catalog?.some((m) => m.id === "engine")
-    ? "breakpoint.classroom.v1"
-    : "breakpoint.history.v1";
+  window.catalog?.length === 1 &&
+  window.catalog[0].id === "gearbox"
+    ? "breakpoint.gearbox.v1"
+    : typeof window !== "undefined" &&
+        window.catalog?.some((m) => m.id === "engine")
+      ? "breakpoint.classroom.v1"
+      : "breakpoint.history.v1";
 export const day = () => Math.floor(Date.now() / 86400000);
 function fresh(name: string): Profile {
   return {

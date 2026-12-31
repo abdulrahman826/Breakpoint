@@ -12,6 +12,8 @@ For an offline copy, put the folder back at memory/ inside the matching source t
 
 ## Reading order
 
+- [New gearbox UI preview and screenshots](08-gearbox-ui.md) - run npm run gearbox followed by npm run test:gearbox. Open dist/gearbox-preview/index.html before considering further UI work.
+
 - [Current classroom implementation and tests](07-classroom.md)
 
 - [Purpose, decisions and demo script](01-product.md)

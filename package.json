@@ -5,6 +5,8 @@
   "scripts": {
     "build": "node build.mjs",
     "test:demo": "node classroom/mechanics.cjs && node classroom/static.cjs && node classroom/learn.cjs && node classroom/diagnose.cjs",
+    "gearbox": "node build.mjs && node gearbox-preview/build.cjs",
+    "test:gearbox": "node gearbox-preview/test.cjs && node gearbox-preview/portable.cjs",
     "demo": "node build.mjs --demo && node classroom/previews.cjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",

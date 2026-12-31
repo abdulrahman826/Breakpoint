@@ -1,3 +1,20 @@
+# Gearbox preview ready for owner review
+
+Start with [the gearbox interface handover](08-gearbox-ui.md). The separate [preview release](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.3.0-gearbox) is for review. Keep the wider rollout paused. The last four-machine baseline is 5092388.
+
+## Verified in this revision
+
+- npm run gearbox built the offline preview. TypeScript, lint, 39 unit checks, the history suite across 80 original cases and the planetary mechanics checks for all 186 parts passed.
+- npm run test:gearbox ran the lesson, learner profiles, local assignment, presentation and drawing, part exploration, staged separation, assembly and recall in offline Chrome. It completed all five cases in both practice and assessment, including a failed service retry, and checked storage after reload. It also exercised a static fallback with WebGL disabled.
+- Browser layout checks used 1440 by 900, 1024 by 768, 844 by 390, 768 by 1024, 390 by 844 and 320 by 640. Initial mobile label and control overlap was corrected. These are desktop browser viewports.
+- node gearbox-preview/portable.cjs with the extracted ZIP folder checked the static files offline, mesh selection, reduced motion, keyboard controls, the CAD studio return path and deleting a disposable profile. ZIP integrity and extracted bytes were checked. Breakpoint-Gearbox.zip SHA-256 is ef17c5cdb8d9966ed26213ea5312b76628565dd97ef1815504a793bdc48f52b4.
+
+## Next decision
+
+Collect the owner's feedback on the gearbox. Then test real phones and observe learners before any broader rollout. The fault comparison is a visual signal on one model. The fitting exercise has four groups. Instructors use local profiles. These limitations and further evaluation questions are covered in the preview guide below.
+
+---
+
 # Classroom demo checkpoint
 
 Read [the classroom build guide](07-classroom.md) first, then inspect the source. The original baseline is documented in 01 to 06. The classroom edition adds four guided lessons, 20 diagnostic cases across four machines and two new procedural assemblies. Its [release](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.2.0-demo) is separate from the original lab. First handover snapshot is 47c2b23.
