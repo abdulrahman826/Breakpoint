@@ -446,7 +446,7 @@ function gallery() {
 }
 function library() {
   el("page").innerHTML =
-    `<div class="pagehead"><div>${tag("Machine library")}<h1>Explore machines</h1></div><div class="row">${searchBox("libraryFilter", "Find a machine", filter)}<select id="domain" aria-label="Discipline"><option value="">All disciplines</option>${[
+    `<div class="pagehead"><div>${tag("Machine library")}<h1>Explore machines</h1>${demo ? "" : '<a href="study.html">Browse all learning courses →</a>'}</div><div class="row">${searchBox("libraryFilter", "Find a machine", filter)}<select id="domain" aria-label="Discipline"><option value="">All disciplines</option>${[
       ...new Set(all.map((x) => x.domain)),
     ]
       .sort()
@@ -538,7 +538,8 @@ function guide() {
     `
  <div class="scroll">
  
- ${demo && panelTab === "guide" ? btn("tab:learn", icon("BookOpen") + " Guided lesson", "primary learnStart") : ""}
+ ${!demo && panelTab === "guide" ? btn("openCourse", icon("BookOpen") + " Open learning course", "primary learnStart") : ""}
+   ${demo && panelTab === "guide" ? btn("tab:learn", icon("BookOpen") + " Guided lesson", "primary learnStart") : ""}
  ${panelTab === "guide" && !loading && viewer.details.length ? btn("tab:parts", icon("Search") + "Browse " + viewer.details.length + " parts", "secondary") : ""}
  ${panelTab !== "guide" ? "" : m.id === "ac" ? btn("gearStudio", icon("Box") + "AC studio · Cooling cycle", "secondary") : m.id === "gearbox" ? btn("gearStudio", icon("Box") + "Gearbox studio · Bearings", "secondary") : ""}
  ${panelTab === "guide" ? (p ? partDetail(p) : `<p class="description">${esc(m.description)}</p>`) + `<div class="row section"><h3>${detailed() ? "Diagnostic groups" : "Components"}</h3>${tag(parts().length + "")}<span class="fill"></span>${ib("tab:parts", "Search", "Search components")}</div>` : `${searchBox("find", "Search components", search)}${p ? partDetail(p) : ""}`}
@@ -973,6 +974,10 @@ function applyStep(verb: string) {
 }
 
 function dispatch(cmd: string, arg: string) {
+  if (cmd === "openCourse") {
+    location.href = "study.html?machine=" + m.id;
+    return;
+  }
   switch (cmd) {
     case "close":
       dialog().close();

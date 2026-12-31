@@ -4,6 +4,7 @@
   "description": "Breakpoint offline 3D diagnostic lab",
   "scripts": {
     "build": "node build.mjs",
+    "test:academy": "node classroom/check-academy.cjs && node classroom/academy.cjs && node classroom/academy.cjs dist graphics && node classroom/portable-academy.cjs",
     "test:demo": "node classroom/mechanics.cjs && node classroom/static.cjs && node classroom/learn.cjs && node classroom/diagnose.cjs",
     "gearbox": "node build.mjs && node gearbox-preview/build.cjs",
     "test:gearbox": "node gearbox-preview/check-course.cjs && node gearbox-preview/test.cjs && node gearbox-preview/assessment.cjs && node gearbox-preview/portable.cjs",

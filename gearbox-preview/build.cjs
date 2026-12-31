@@ -25,7 +25,7 @@ for (const name of [
 for (const name of ["index.html", "style.css"])
   fs.copyFileSync("gearbox-preview/" + name, out + "/" + name);
 esbuild.buildSync({
-  entryPoints: ["src/gearbox/app.ts"],
+  entryPoints: ["src/academy/start.ts"],
   bundle: true,
   minify: true,
   legalComments: "inline",

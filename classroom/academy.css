@@ -1,0 +1,151 @@
+.study-stage #tag {
+  left: var(--pad);
+  top: 16px;
+  pointer-events: none;
+}
+.study-stage #tag:not([hidden]) ~ #top .title {
+  visibility: hidden;
+}
+.library .brand {
+  font-size: 18px;
+}
+@media (max-width: 550px) {
+  .landing #bar:has(.backlib) .brand {
+    font-size: 0;
+  }
+  .landing .backlib {
+    font-size: 12px;
+  }
+  .landing .intro .meta {
+    flex-wrap: wrap;
+  }
+}
+#fallbackImage {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fallback #fallbackImage {
+  display: block;
+}
+.fallback #model {
+  visibility: hidden;
+}
+#renderMsg {
+  position: absolute;
+  bottom: 15%;
+  left: 10%;
+  max-width: 80%;
+  font-size: 12px;
+}
+.library {
+  overflow: auto;
+}
+.library #workspace {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.shelf {
+  width: min(1260px, 94%);
+  margin: 32px auto 70px;
+}
+.shelf h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  letter-spacing: -0.045em;
+  margin: 14px 0;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+.tiles a {
+  background: white;
+  border: 1px solid #dfe3e7;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: #18232e;
+}
+.tiles img {
+  width: 100%;
+  height: 168px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+.tiles h3 {
+  font-size: 18px;
+  margin: 6px 0 18px;
+}
+.tiles b {
+  font-size: 13px;
+  margin-top: auto;
+  color: #ba400d;
+}
+.tiles a:hover,
+.tiles a:focus-visible {
+  border-color: #ef6227;
+}
+#bar a,
+.backlib {
+  color: #38434b;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+.backlib {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
+}
+.flowpath {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 12px 0;
+}
+.flowpath button {
+  text-align: left;
+  white-space: normal;
+  min-height: 58px;
+  background: #f0f3f6;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 10px;
+}
+.flowpath button.chosen {
+  background: #fff1e8;
+  color: #983308;
+}
+#studyValue {
+  width: 100%;
+}
+#studyOutput {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+  padding: 10px 0;
+}
+.academy-title {
+  font-size: clamp(26px, 3.6vw, 56px) !important;
+}
+@media (max-width: 600px) {
+  .academy-title {
+    font-size: 25px !important;
+  }
+  .library .shelf {
+    padding: 0 10px;
+  }
+  .library #bar .right {
+    display: flex;
+  }
+}

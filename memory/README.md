@@ -1,6 +1,6 @@
 # Breakpoint | Start here
 
-Start with the [gearbox learning edition](09-gearbox-course.md) and [current checkpoint](STATUS.md). Build with npm run gearbox after npm ci and verify with npm run test:gearbox. The wider rollout is paused for owner review.
+Start with the [17-machine learning library](10-learning-library.md) and [current checkpoint](STATUS.md). Build with npm run build after npm ci. Open dist/study.html and verify with npm run test:academy. The [single-machine course](09-gearbox-course.md) documents the original teaching design.
 
 Read the live repository before editing. These notes preserve decisions, not a replacement for current owner instructions. A new maintainer should first reproduce the app and understand what already works.
 

@@ -309,10 +309,15 @@ fs.copyFileSync("planetary/integrated.html", "dist/gearbox.html");
 await import("./ac/pack.mjs");
 fs.copyFileSync("ac/integrated.html", "dist/ac.html");
 
-if (process.argv.includes("--demo"))
-  (await import("./classroom/catalog.mjs")).classroom(
-    result,
-    skills,
-    caseFrom,
-    validate,
-  );
+(await import("./classroom/catalog.mjs")).classroom(
+  result,
+  skills,
+  caseFrom,
+  validate,
+);
+(await import("./classroom/academy.mjs")).academy(
+  result,
+  skills,
+  caseFrom,
+  validate,
+);

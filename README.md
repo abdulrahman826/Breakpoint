@@ -1,5 +1,11 @@
 # Breakpoint engineering lab
 
+**[Download Breakpoint Learning for all 17 machines](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.5.0-learning/Breakpoint-Learning.zip)** · [Guide and screenshots](memory/10-learning-library.md)
+
+Extract the whole ZIP and open **Breakpoint-Learning/study.html** in Chrome. Pick a machine to learn, explore, practise, diagnose or take an assessment. The classic workbench remains in index.html with a direct course button. Each edition has local profiles. To build from source run npm ci and npm run build, open dist/study.html and run npm run test:academy.
+
+## Earlier editions
+
 [Download the gearbox learning edition](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.4.0-gearbox/Breakpoint-Gearbox-Learning.zip) or [see the course guide and screenshots](memory/09-gearbox-course.md). Extract the ZIP and open Breakpoint-Gearbox-Learning/index.html in Chrome. Start with Learn. Use npm run gearbox and npm run test:gearbox to build and verify this edition.
 
 [Download the planetary gearbox UI preview](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.3.0-gearbox/Breakpoint-Gearbox.zip) or [see screenshots and implementation notes](memory/08-gearbox-ui.md). Extract the ZIP, then open Breakpoint-Gearbox/index.html. Build with npm ci and npm run gearbox. Run npm run test:gearbox in desktop Chrome. The preview has its own learner profiles.

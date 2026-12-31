@@ -1,10 +1,13 @@
 import { btn, esc, icon, date } from "../ui";
 import type { Scenario } from "../engine";
 import { pages, faults, inspections } from "./course";
+import { courseQuestions, material } from "../academy/material";
+const machine = window.catalog[0],
+  subject = machine.id === "gearbox" ? undefined : material(machine);
 export const domains = [
   "Identify parts",
   "Explain concepts",
-  "Predict motion",
+  subject ? "Predict changes" : "Predict motion",
   "Calculate",
   "Investigate",
 ];
@@ -62,6 +65,7 @@ export function readPaper(raw?: string): Paper | undefined {
   }
 }
 export function questionsFor(p: Paper, c: Scenario) {
+  if (subject) return courseQuestions(machine, c, p.level);
   const part = ["Sun gear", "Planet gears", "Ring gear", "Carrier"];
   const input = [600, 1200, 1500][p.level];
   const checks = c.tests.map((_, j) => (j + p.caseNo + 1) % 4);
@@ -297,7 +301,7 @@ export function report(p: Paper, c: Scenario, reason: string, links = true) {
             links
               ? btn(
                   "revisit:" + r.page,
-                  pages[r.page][0] + icon("ChevronRight"),
+                  (subject?.pages ?? pages)[r.page][0] + icon("ChevronRight"),
                   "option",
                 )
               : "<p>" + esc(r.name) + "</p>",
@@ -352,7 +356,10 @@ export function item(p: Paper, c: Scenario, reason: string) {
       .map((t) => '<p class="reading">' + esc(t.faulty) + "</p>")
       .join("");
   html += "<h3>" + esc(q.text) + "</h3>";
-  if (i < 2) html += "<p>Select the part on the model or choose a name.</p>";
+  if (i < 2)
+    html += subject
+      ? "<p>Choose a name. Separately modelled parts can also be selected in 3D.</p>"
+      : "<p>Select the part on the model or choose a name.</p>";
   if (i === 8)
     html +=
       "<p>Choose two. Select again to remove a check. Each relevant check earns half the marks.</p>";
@@ -366,7 +373,11 @@ export function item(p: Paper, c: Scenario, reason: string) {
             esc(v) +
             (i === 8
               ? "<small>" +
-                esc(inspections[p.caseNo][(j + p.caseNo + 1) % 4]) +
+                esc(
+                  (subject?.inspections ?? inspections)[p.caseNo][
+                    (j + p.caseNo + 1) % c.tests.length
+                  ],
+                ) +
                 "</small>"
               : "") +
             "</span>" +

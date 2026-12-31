@@ -45,7 +45,9 @@ const key =
     ? "breakpoint.gearbox.v1"
     : typeof window !== "undefined" &&
         window.catalog?.some((m) => m.id === "engine")
-      ? "breakpoint.classroom.v1"
+      ? window.catalog.length > 4
+        ? "breakpoint.academy.v1"
+        : "breakpoint.classroom.v1"
       : "breakpoint.history.v1";
 export const day = () => Math.floor(Date.now() / 86400000);
 function fresh(name: string): Profile {

@@ -481,7 +481,8 @@ export class Viewer {
         k < points.count;
         k += Math.max(1, Math.floor(points.count / 3000))
       )
-        ext.expandByPoint(pt.fromBufferAttribute(points, k).applyMatrix4(m));
+        // Skinned vertices can be far from their stored bind pose.
+        ext.expandByPoint(i.mesh.getVertexPosition(k, pt).applyMatrix4(m));
     }
     const shift = middle(ext);
     shift.z = 0;

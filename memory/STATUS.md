@@ -1,3 +1,11 @@
+# Learning library for 17 machines
+
+The owner approved rollout across the full library. Read [the current course handover](10-learning-library.md) and open study.html from the [v0.5.0 release](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.5.0-learning). Earlier checkpoints below are historical. Keep the classic workbench, early classroom demo and standalone gearbox available. All new course records share one local library profile, separate from earlier editions.
+
+This checkpoint covers 17 learning paths, 85 diagnostic cases and 255 case and depth combinations. Build, lint, type checking, core tests, history replay, legacy offline and touch tests, responsive checks, classroom and gearbox regression suites passed. The learning library checks cover course navigation, guided practice, diagnosis, saved drafts, grading, instructor feedback, mobile layouts, static fallback and WebGL controls. The extracted ZIP was checked in Chrome offline. A concurrent graphics run exceeded the original navigation timeout. The graphics checks were rerun with more time. Robot camera fitting now samples posed vertices. Physical phone performance, instructor review and student outcomes remain open.
+
+Breakpoint-Learning.zip SHA-256 is 28335057a776445da0e4be5c2e31711a9cc3d197ef7cbe572688637de401bf45.
+
 # Gearbox learning edition ready for owner review
 
 See the [course guide](09-gearbox-course.md) and [v0.4.0 learning edition](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.4.0-gearbox). Review with beginners and experienced learners before extending changes to other machines. The checkpoints below describe earlier releases.
