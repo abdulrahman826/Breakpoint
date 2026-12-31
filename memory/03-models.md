@@ -2,7 +2,7 @@
 
 ## Asset selection
 
-[Credits.txt](../Credits.txt) preserves exact creator, source and licence links. The originals in assets are a different layer from the custom teaching reconstructions. The pump and bike came from supplied project files. Do not infer licence permission from free download status. Keep source metadata and document modifications. The [Blender inventory](inventory.md) is the historical inspection of the packaged GLBs, including counts for the old models. The mesh, connected island, part, animated joint and diagnostic group counts answer different questions.
+[Credits.txt](sources.txt) preserves exact creator, source and licence links. The originals in assets are a different layer from the custom teaching reconstructions. The pump and bike came from supplied project files. Do not infer licence permission from free download status. Keep source metadata and document modifications. The [Blender inventory](inventory.md) is the historical inspection of the packaged GLBs, including counts for the old models. The mesh, connected island, part, animated joint and diagnostic group counts answer different questions.
 
 Inspect a candidate in Blender in an empty scene. Check orientation, scale, normals, material slots, UVs, external dependencies, parents, pivots and animation clips. Hide covers and inspect what actually exists. Count connected geometry, shared mesh data, origins, bones and triangles. Compare multiple views. The motor's six exterior meshes cannot yield a stator and rotor by splitting. Many AC meshes were grille elements. Use real part functions to decide what to reconstruct.
 

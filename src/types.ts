@@ -17,6 +17,7 @@ export type Machine = {
   view: [number, number, number];
   omit: number[];
   skin?: Record<string, string>;
+  detailCount?: number;
   animation?: string;
   credit?: { title: string; author: string; source: string; license: string };
 };

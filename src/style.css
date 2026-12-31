@@ -1335,3 +1335,43 @@ progress {
     margin: 0 -5px;
   }
 }
+
+.learnStart {
+  margin: 6px 0 10px;
+  width: 100%;
+}
+.lesson h3 {
+  font-size: 19px;
+  margin: 8px 0 12px;
+}
+.lesson p,
+.lesson output,
+.lesson [role="status"] {
+  line-height: 1.55;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.lesson output,
+.lesson [role="status"]:not(:empty) {
+  display: block;
+  padding: 12px;
+  border-radius: 9px;
+  background: #fff2e9;
+  color: #86350f;
+}
+.lesson input[type="range"] {
+  width: 100%;
+  margin: 18px 0;
+  accent-color: #e94b13;
+}
+.lesson .choice {
+  white-space: normal;
+  text-align: left;
+}
+.lesson textarea {
+  width: 100%;
+  margin: 12px 0;
+}
+.lesson + .panelFoot .primary {
+  flex: 1;
+}

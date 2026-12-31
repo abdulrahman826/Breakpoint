@@ -1,3 +1,4 @@
+import { freshLesson, lesson, lessons, readout, steps, summary } from "./learn";
 import { Viewer } from "./viewer";
 import type { Machine, Part } from "./types";
 import { btn, ib, icon, modal, esc, dialog, el, pad, toast, date } from "./ui";
@@ -25,24 +26,27 @@ import {
   observed,
 } from "./history";
 const all = window.catalog;
-const order = [
-  "jet",
-  "pump",
-  "bike",
-  "gearbox",
-  "robot",
-  "wind",
-  "motor",
-  "diesel",
-  "lathe",
-  "ac",
-  "cnc",
-  "transformer",
-  "ev",
-  "hydraulics",
-  "solar",
-  "compressor",
-];
+const demo = all.some((x) => x.id === "engine");
+const order = demo
+  ? ["gearbox", "ac", "motor", "engine"]
+  : [
+      "jet",
+      "pump",
+      "bike",
+      "gearbox",
+      "robot",
+      "wind",
+      "motor",
+      "diesel",
+      "lathe",
+      "ac",
+      "cnc",
+      "transformer",
+      "ev",
+      "hydraulics",
+      "solar",
+      "compressor",
+    ];
 const machines = all
   .slice()
   .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -54,7 +58,7 @@ let m = a
       ? machine("ac")
       : location.hash === "#gearbox"
         ? machine("gearbox")
-        : machines[0],
+        : (demo && machine(location.hash.slice(1))) || machines[0],
   selected = "",
   solo = false,
   open = true,
@@ -76,12 +80,14 @@ let page = "bench",
   tip = "",
   loading = true;
 const viewer = new Viewer(pick);
-const detailed = () => m.id === "gearbox" || m.id === "ac";
+const detailed = () => demo || m.id === "gearbox" || m.id === "ac";
 const motion = () =>
   detailed()
     ? m.id === "ac"
       ? "fan and compressor motion"
-      : "gear train"
+      : m.id === "gearbox"
+        ? "gear train"
+        : m.animation
     : m.animation;
 let transition = 0;
 function stopTransition() {
@@ -165,7 +171,138 @@ function tools() {
       ? ""
       : btn("retry", "Retry 3D", "secondary");
 }
+let lessonState = freshLesson(),
+  savedLabels = true;
+viewer.onAngle = (angle) => {
+  if (
+    panelTab !== "learn" ||
+    lessonState.step !== 2 ||
+    !["engine", "gearbox"].includes(m.id)
+  )
+    return;
+  const slider = document.querySelector<HTMLInputElement>("#experiment");
+  if (!slider) return;
+  const v = Math.floor((angle * 180) / Math.PI) % lessons[m.id].max;
+  if (v !== lessonState.value) {
+    lessonState.value = v;
+    slider.value = String(v);
+    el("reading").textContent = readout(m.id, v);
+  }
+};
+function leaveLesson() {
+  if (panelTab !== "learn") return;
+  panelTab = "guide";
+  showNames = savedLabels;
+  viewer.showLabels(showNames);
+  viewer.sample(0);
+  resetView();
+  tools();
+}
+function highlight(i: number) {
+  const name = lessons[m.id].route[i];
+  viewer.select(viewer.details.find((p) => p.name.startsWith(name))?.key ?? "");
+}
+function experiment(v: number) {
+  lessonState.value = v;
+  stopTransition();
+  viewer.pause();
+  playing = false;
+  if (amount) spread(0);
+  const variable = m.id === "motor" || m.id === "ac";
+  viewer.sample(
+    variable ? 0 : (v * Math.PI) / 180,
+    variable ? v / 100 : undefined,
+  );
+  tools();
+}
+function stageLesson(step: number) {
+  lessonState = { ...freshLesson(), step };
+  const d = lessons[m.id];
+  resetView();
+  viewer.sample(0);
+  viewer.showLabels((showNames = step !== 3 && savedLabels));
+  if (step === 0) highlight(0);
+  if (step === 2) experiment(d.initial);
+  if (step === 4 && viewer.available) spread(100);
+  if (step === 6) lessonState.note = user().lessons?.[m.id]?.Explanation ?? "";
+  tools();
+  paintPanel();
+}
+function studyAction(cmd: string, arg: string) {
+  const l = lessonState,
+    d = lessons[m.id],
+    i = Number(arg);
+  if (cmd === "lesson") {
+    stageLesson(l.step + (arg === "back" ? -1 : 1));
+    return;
+  }
+  if (cmd === "trace") {
+    l.focus = i;
+    highlight(i);
+    paintPanel(true);
+    return;
+  }
+  if (l.done && cmd !== "reflect") return;
+  const c = m.cases[0];
+  const ok =
+    cmd === "guess"
+      ? i === d.answer
+      : cmd === "recall"
+        ? i === 0
+        : cmd === "link"
+          ? i === l.count
+          : cmd === "evidence"
+            ? c.tests[i].id === c.expert_path[1]
+            : l.note.trim().length > 0;
+  if (!ok) {
+    l.missed = true;
+    l.feedback = (
+      {
+        guess: "Try tracing the energy path once more.",
+        recall: "Try again. " + d.cue,
+        link: "Try again. " + d.order,
+        evidence:
+          "That check looks at a different cause. Try another observation.",
+        reflect: "Write your explanation first.",
+      } as Record<string, string>
+    )[cmd];
+  } else {
+    if (cmd === "link") {
+      l.count++;
+      stopTransition();
+      if (viewer.available) spread(100 - 25 * l.count);
+      tools();
+    }
+    l.done = cmd !== "link" || l.count === 4;
+    if (cmd === "recall") highlight(0);
+    l.feedback =
+      cmd === "guess"
+        ? d.why
+        : cmd === "reflect"
+          ? "Saved for your own review."
+          : l.done
+            ? "Correct."
+            : "Good. Choose the next link.";
+    if (l.done) {
+      const records = (user().lessons ??= {});
+      const log = (records[m.id] ??= {});
+      if (cmd === "reflect") log.Explanation = l.note.trim();
+      else log[steps[l.step]] ??= l.missed ? "With a retry" : "First try";
+      persist();
+    }
+  }
+  paintPanel(true);
+  panel.querySelector('[role="status"]')?.scrollIntoView({ block: "nearest" });
+}
 function pick(key: string) {
+  if (!a && panelTab === "learn") {
+    if (lessonState.step === 3) {
+      const name = viewer.details.find((p) => p.key === key)?.name ?? "";
+      const prefix = m.id === "motor" ? "Phase " : lessons[m.id].route[0];
+      studyAction("recall", name.startsWith(prefix) ? "0" : "1");
+    } else viewer.select(key);
+    return;
+  }
   const detail = viewer.details.find((d) => d.key === key);
   if (!detail && (!part(key) || part(key)?.hidden)) return;
   selected = detail ? detail.group : key;
@@ -197,6 +334,7 @@ function resetView() {
   viewer.home();
 }
 async function load(x: Machine) {
+  leaveLesson();
   stopTransition();
   m = x;
   loading = true;
@@ -299,7 +437,7 @@ function gallery() {
         btn(
           "machine:" + x.id,
           image(x) +
-            `<div>${tag(x.domain)}<h3>${esc(x.name)}</h3><small>${x.id === "ac" ? 111 : x.id === "gearbox" ? 186 : x.parts.filter((p) => !p.hidden).length} selectable · ${x.cases.length} cases</small></div>`,
+            `<div>${tag(x.domain)}<h3>${esc(x.name)}</h3><small>${x.detailCount ?? (x.id === "ac" ? 111 : x.id === "gearbox" ? 186 : x.parts.filter((p) => !p.hidden).length)} selectable · ${x.cases.length} cases</small></div>`,
           "card",
         ),
       )
@@ -391,19 +529,27 @@ function partDetail(p: Part) {
 }
 function guide() {
   const p = (!loading && viewer.currentDetail) || part(selected);
-  return `<div class="panelHead"><div class="row"><h2>Machine guide</h2><span class="fill"></span>${ib("about", "Info", "Model information")}</div>
- ${tabs(["Guide", "Parts"], "guide" === panelTab ? "guide" : "parts", "tab")}</div>
+  const head = `<div class="panelHead"><div class="row"><h2>Machine guide</h2><span class="fill"></span>${ib("about", "Info", "Model information")}</div>
+ ${tabs(demo ? ["Guide", "Learn", "Parts"] : ["Guide", "Parts"], panelTab, "tab")}</div>`;
+  if (panelTab === "learn")
+    return head + lesson(m, lessonState, viewer.available);
+  return (
+    head +
+    `
  <div class="scroll">
  
+ ${demo && panelTab === "guide" ? btn("tab:learn", icon("BookOpen") + " Guided lesson", "primary learnStart") : ""}
  ${panelTab === "guide" && !loading && viewer.details.length ? btn("tab:parts", icon("Search") + "Browse " + viewer.details.length + " parts", "secondary") : ""}
  ${panelTab !== "guide" ? "" : m.id === "ac" ? btn("gearStudio", icon("Box") + "AC studio · Cooling cycle", "secondary") : m.id === "gearbox" ? btn("gearStudio", icon("Box") + "Gearbox studio · Bearings", "secondary") : ""}
- ${panelTab === "guide" ? (p ? partDetail(p) : `<p class="description">${esc(m.description)}</p>`) + `<div class="row section"><h3>${m.id === "ac" || m.id === "gearbox" ? "Diagnostic groups" : "Components"}</h3>${tag(parts().length + "")}<span class="fill"></span>${ib("tab:parts", "Search", "Search components")}</div>` : `${searchBox("find", "Search components", search)}${p ? partDetail(p) : ""}`}
+ ${panelTab === "guide" ? (p ? partDetail(p) : `<p class="description">${esc(m.description)}</p>`) + `<div class="row section"><h3>${detailed() ? "Diagnostic groups" : "Components"}</h3>${tag(parts().length + "")}<span class="fill"></span>${ib("tab:parts", "Search", "Search components")}</div>` : `${searchBox("find", "Search components", search)}${p ? partDetail(p) : ""}`}
  <div id="partList">${listParts()}</div></div>
- <div class="panelFoot">${action("setup", icon("Stethoscope", 19) + "Start diagnosis")}<small>${m.cases.length} fault scenarios · Practice or assessment</small></div>`;
+ <div class="panelFoot">${action("setup", icon("Stethoscope", 19) + "Start diagnosis")}<small>${m.cases.length} fault scenarios · Practice or assessment</small></div>`
+  );
 }
 function newCase() {
-  index = Math.floor(Math.random() * m.cases.length);
-  selection = "random";
+  const guided = panelTab === "learn";
+  index = guided ? 1 : Math.floor(Math.random() * m.cases.length);
+  selection = guided ? "1" : "random";
   practice = true;
   setup();
 }
@@ -419,6 +565,7 @@ function setup() {
   );
 }
 function begin(x: Machine, i: number, isPractice: boolean) {
+  leaveLesson();
   const s = x.cases[i];
   a = {
     machine: x.id,
@@ -723,6 +870,7 @@ function progress() {
     queue = schedule(all);
   el("page").innerHTML =
     `<div class="pagehead"><div>${tag(user().name)}<h1>Learning progress</h1></div>${btn("export", icon("Download") + "Export JSON", "secondary")}</div>
+ ${demo && user().lessons ? `<details><summary>Guided lessons · First attempts and reflections</summary>${machines.map(summary).join("")}</details>` : ""}
  <div class="columns"><section><h2>Skill review</h2><p>Revisit a skill on a different machine when available. The review interval starts at seven days, grows with successful checks without hints and shortens after difficulty. Dates are practice reminders.</p>
  ${queue.map(({ skill, v, next, due, repeat, date: d }) => `<div class="block">${tag(due ? "Due now" : "Review " + date(d * 86400000 + 43200000))}<h3>${esc(skill.name)}</h3><p>${esc(skill.means)}</p><small>${v.success} successes without requested hints in ${v.count} observations</small>${btn("study:" + next.c.id, (repeat ? "Same machine · " : "Transfer · ") + esc(next.m.name) + icon("ArrowRight"), "choice")}</div>`).join("") || '<div class="block">Finish a diagnosis to unlock review suggestions.</div>'}</section>
  <section><h2>Sessions · ${list.length}</h2><p>Up to 150 completed sessions are stored for this learner in this browser. Export to keep a separate copy.</p>
@@ -858,8 +1006,28 @@ function dispatch(cmd: string, arg: string) {
       viewer.select(viewer.currentDetail?.key ?? selected, solo);
       paintPanel();
       break;
+    case "lesson":
+    case "trace":
+    case "guess":
+    case "recall":
+    case "link":
+    case "evidence":
+    case "reflect":
+      if (!a && panelTab === "learn") studyAction(cmd, arg);
+      break;
     case "tab":
+      if (arg === panelTab) return;
+      if (loading && arg === "learn") {
+        toast("Wait for the model to load.");
+        return;
+      }
+      leaveLesson();
       panelTab = arg;
+      if (arg === "learn") {
+        savedLabels = showNames;
+        stageLesson(0);
+        return;
+      }
       search = "";
       paintPanel();
       if (arg === "parts") el("find").focus();
@@ -876,6 +1044,10 @@ function dispatch(cmd: string, arg: string) {
       tools();
       break;
     case "labels":
+      if (panelTab === "learn" && lessonState.step === 3) {
+        toast("Labels return after recall.");
+        break;
+      }
       viewer.showLabels((showNames = !showNames));
       tools();
       break;
@@ -1136,6 +1308,22 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => {
   const t = e.target as HTMLInputElement;
   switch (t.id) {
+    case "experiment":
+      experiment(Number(t.value));
+      el("reading").textContent = readout(m.id, lessonState.value);
+      break;
+    case "reason":
+      lessonState.note = t.value;
+      if (lessonState.done) {
+        lessonState.done = false;
+        lessonState.feedback = "";
+        panel.querySelector(".lesson+.panelFoot .primary")?.remove();
+        panel
+          .querySelector(".lesson [role=status]")
+          ?.replaceChildren("Save your changes to continue.");
+      }
+
+      break;
     case "find":
       search = t.value;
       el("partList").innerHTML = listParts();

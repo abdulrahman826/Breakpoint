@@ -1,5 +1,9 @@
 # Breakpoint engineering lab
 
+[Download the four-machine classroom demo](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.2.0-demo/Breakpoint-Demo.zip) or [read the handover](memory/README.md). Extract the ZIP, open Breakpoint-Demo/index.html and choose Guided lesson. The demo adds a teaching motor, four-stroke motorcycle engine and guided lessons across all four machines. Build it with npm ci then npm run demo using desktop Chrome. Run npm run test:demo after building.
+
+## Full library
+
 An offline prototype with 16 machines and 80 diagnostic cases. The workbench includes 186 selectable parts in the planetary gearbox and 111 in the split air conditioner.
 
 [Download the runnable lab](https://github.com/abdulrahman826/Breakpoint/releases/latest/download/Breakpoint.zip)

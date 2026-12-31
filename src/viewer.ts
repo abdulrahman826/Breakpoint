@@ -94,6 +94,14 @@ export class Viewer {
   private dirty = true;
   private last = 0;
   private angle = 0;
+  onAngle?: (angle: number) => void;
+  private slip?: number;
+  sample(angle: number, slip?: number) {
+    this.angle = angle;
+    this.slip = slip;
+    this.detailed?.pose(this.distance, angle, slip);
+    this.draw();
+  }
   private picked = "";
   private isolated = false;
   private open = true;
@@ -255,7 +263,7 @@ export class Viewer {
           this.fallback("Static view · 3D requires WebGL 2");
           return;
         }
-        if (m.id === "gearbox" || m.id === "ac") {
+        if (m.detailCount || m.id === "gearbox" || m.id === "ac") {
           const model = (this.detailed = assembly(m.id));
           this.root = model.root;
           this.scene.add(model.root);
@@ -274,6 +282,7 @@ export class Viewer {
               });
           }
           this.angle = 0;
+          this.slip = undefined;
           model.pose(0, 0);
           this.radius = size(new T.Box3().setFromObject(model.root)).length();
           this.notice.textContent = "";
@@ -439,7 +448,11 @@ export class Viewer {
     const direction = this.detailed
       ? this.active.id === "ac"
         ? new V(0.43 + 0.92 * f, 0.245 + 0.17 * f, 1)
-        : new V(0.65 + 0.93 * f, 0.38 + 0.17 * f, 1 - 0.29 * f)
+        : this.active.id === "engine"
+          ? new V(0.31 + 0.55 * f, 0.16, 1)
+          : this.active.id === "motor"
+            ? new V(1.15 + 1.1 * f, 0.55, 1)
+            : new V(0.65 + 0.93 * f, 0.38 + 0.17 * f, 1 - 0.29 * f)
       : new V(...this.active.view);
     this.cam.position
       .copy(target)
@@ -505,7 +518,7 @@ export class Viewer {
   explode(n: number) {
     if (n && this.mixer) this.mixer.setTime(0);
     this.distance = n;
-    if (this.detailed) this.detailed.pose(n, this.angle);
+    if (this.detailed) this.detailed.pose(n, this.angle, this.slip);
     this.update();
     if (this.detailed) {
       this.home();
@@ -612,7 +625,16 @@ export class Viewer {
                 "Indoor controller",
                 "Discharge dome",
               ]
-            : ["Sun gear", "Annulus", "Planet C · 24", "Three-arm"];
+            : this.active.id === "engine"
+              ? ["Piston", "Connecting rod", "Intake valve", "Crankpin"]
+              : this.active.id === "motor"
+                ? [
+                    "Stator laminations",
+                    "Output shaft",
+                    "Cooling fan",
+                    "Terminal box",
+                  ]
+                : ["Sun gear", "Annulus", "Planet C · 24", "Three-arm"];
         const shown = this.detailed.entries
           .filter((e) => e.surfaces.some((o) => o.visible))
           .map((e) => e.info);
@@ -717,8 +739,9 @@ export class Viewer {
       this.last = now;
       const dt = Math.min(0.06, delta / 1000) * (this.slow ? 0.25 : 1);
       this.angle += dt * 2.8;
+      this.onAngle?.(this.angle);
       if (this.mixer) this.mixer.update(dt);
-      this.detailed?.pose(this.distance, this.angle);
+      this.detailed?.pose(this.distance, this.angle, this.slip);
       this.draw();
     }
     for (const i of this.items)

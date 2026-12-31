@@ -20,7 +20,9 @@ function serviceGroup(p, ac) {
   if (p.cat === 13) return null;
   return p.cat <= 5 ? 4 : 0;
 }
+import { teaching } from "./classroom/models";
 export function assembly(id) {
+  if (id === "motor" || id === "engine") return teaching(id);
   const ac = id === "ac";
   if (ac) {
     parts.length = 0;
@@ -56,7 +58,7 @@ export function assembly(id) {
     });
     return { info, cover, surfaces };
   });
-  function pose(f, angle) {
+  function pose(f, angle, fan = 1) {
     const t = state(f, angle),
       s = smooth(f, 0.04, 0.95);
     for (const p of elements) {
@@ -78,7 +80,7 @@ export function assembly(id) {
       else if (p.cat !== 13)
         node.position.add(new T.Vector3(190 + 55 * s, -135 - 130 * s, 0));
       else node.position.x += 240 * s;
-      node.userData.motion?.(angle);
+      node.userData.motion?.(p.name === "Axial fan" ? angle * fan : angle);
     }
     root.updateMatrixWorld(true);
   }

@@ -1,12 +1,17 @@
-# Checkpoint before the four-machine build
+# Classroom demo checkpoint
 
-The published baseline has 16 machines and 80 cases. Gearbox (186 selectable parts) and split AC (111) work directly in study and diagnosis. The original motor has only six meshes. The motorcycle is primarily a clutch lesson. Neither source has the moving internals needed next. A scratch copy of the base files did not add any new working features.
+Read [the classroom build guide](07-classroom.md) first, then inspect the source. The original baseline is documented in 01 to 06. The classroom edition adds four guided lessons, 20 diagnostic cases across four machines and two new procedural assemblies. Its [release](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.2.0-demo) is separate from the original lab. First handover snapshot is 47c2b23.
 
-## Approved next work
+## Tested
 
-1. Keep the original library and its saved profiles intact. Create a four-machine demo with gearbox, AC, three-phase induction motor and generic 150 cc single-cylinder four-stroke motorcycle engine. Replace the clutch entry in the demo. The full vehicle with fifteen subsystems is paused.
-2. Build both missing assemblies, then test actual motion, labelled cutaways, staged explosions, search, part isolation and service groups. No automatic shrinking in place of disassembly.
-3. Add segmented lessons, predictions, hidden-label recall, worked examples with gradually reduced guidance, assembly challenges, what-if controls, energy paths, explanations and later review. Separate learning indicators from diagnostic scores.
-4. Test the complete cases, phone layouts, fallback and save/restore. Supply a local demo, archives, previews, source and GitHub updates. Save the broader cognitive UI redesign for later.
+- npm run demo, npm run typecheck, npm run lint and npm test. All 39 checks passed. The history suite replayed the 80 original scenarios, tested corrupted data, storage failures and concurrent profiles.
+- npm run test:demo passed. Mechanical checks sampled 25 angles at three spreads. The browser tests completed 20 cases through verification, checked first-case records after reload, ran every lesson offline, inspected instructor choice and replayed the engine lesson at 390 by 844. Four static previews and lesson paths also ran with WebGL disabled after ZIP extraction.
+- Packaged demo SHA-256 is 90177ff301ec7b4611043e684dd7d50ff92bff7c6334711931b43a79a394f47a. Generated screenshots show disposable test profiles only.
 
-Record new work, verification, remaining gaps and the next useful action here at each handoff. Do not treat plans as features.
+## Open work
+
+1. Observe novice and instructor sessions before the planned UI rearrangement. Test on physical budget phones. Current phone checks use desktop Chrome emulation.
+2. Have a mechanical instructor review clearances, idealised timing, service targets and fault evidence. Validate learning gains separately. Current order exercises follow energy transfer. Physical assembly prerequisites remain future work.
+3. Decide when to promote the motor and engine into the full library. Retain old profiles and the paused motorcycle scope. No global redesign or hosted instructor accounts were requested for this build.
+
+When work resumes, compare this file against git status, release assets and the owner's latest instructions. Update it with the next verified checkpoint.

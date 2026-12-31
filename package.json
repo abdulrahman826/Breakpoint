@@ -4,6 +4,8 @@
   "description": "Breakpoint offline 3D diagnostic lab",
   "scripts": {
     "build": "node build.mjs",
+    "test:demo": "node classroom/mechanics.cjs && node classroom/static.cjs && node classroom/learn.cjs && node classroom/diagnose.cjs",
+    "demo": "node build.mjs --demo && node classroom/previews.cjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "node review.cjs && node history-test.cjs",

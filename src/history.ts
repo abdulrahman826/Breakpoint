@@ -34,10 +34,15 @@ type Profile = {
   name: string;
   records: Attempt[];
   memory: Record<string, Memory>;
+  lessons?: Record<string, Record<string, string>>;
   current?: Attempt;
 };
 type Data = { profiles: Profile[]; active: string };
-const key = "breakpoint.history.v1";
+const key =
+  typeof window !== "undefined" &&
+  window.catalog?.some((m) => m.id === "engine")
+    ? "breakpoint.classroom.v1"
+    : "breakpoint.history.v1";
 export const day = () => Math.floor(Date.now() / 86400000);
 function fresh(name: string): Profile {
   return {
@@ -208,7 +213,21 @@ function validSnapshot(obj: Data) {
       p.records.length > 150 ||
       !p.records.every((a) => validAttempt(a, true)) ||
       (p.current !== undefined && !validAttempt(p.current, false)) ||
-      !validMemory(p.memory)
+      !validMemory(p.memory) ||
+      (p.lessons !== undefined &&
+        (!p.lessons ||
+          typeof p.lessons !== "object" ||
+          Array.isArray(p.lessons) ||
+          !Object.entries(p.lessons).every(
+            ([machine, log]) =>
+              window.catalog.some((m) => m.id === machine) &&
+              log &&
+              typeof log === "object" &&
+              !Array.isArray(log) &&
+              Object.values(log).every(
+                (v) => typeof v === "string" && v.length <= 800,
+              ),
+          )))
     )
       return false;
     ids.add(p.id);

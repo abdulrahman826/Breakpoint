@@ -8,5 +8,5 @@ export function assembly(id: string): {
     cover: boolean;
     surfaces: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[];
   }[];
-  pose: (f: number, angle: number) => void;
+  pose: (f: number, angle: number, slip?: number) => void;
 };

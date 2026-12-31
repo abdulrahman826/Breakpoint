@@ -1,6 +1,6 @@
 # Original Blender audit
 
-Counts refer to imported GLB objects before procedural reconstruction. Active counts objects mapped into visible service groups. Islands count connected pieces after merging equal vertex positions within each object. Neither is a mechanical bill of materials. See [credits and sources](../Credits.txt). Each row links to the original inspection data.
+Counts refer to imported GLB objects before procedural reconstruction. Active counts objects mapped into visible service groups. Islands count connected pieces after merging equal vertex positions within each object. Neither is a mechanical bill of materials. See [credits and sources](sources.txt). Each row links to the original inspection data.
 
 Run npm run build then blender --background --factory-startup --python memory/audit/inspect.py from the root in a disposable checkout. It resets the scene, checks packaged bytes and overwrites these reports. groups.json holds the historical part mappings.
 
