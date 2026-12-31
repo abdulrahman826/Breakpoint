@@ -843,7 +843,8 @@ function paintPanel(keep = false) {
        : `
  ${tip ? '<div class="hint" role="status">' + esc(tip) + "</div>" : ""}
  ${a.practice ? btn("hint", icon("Lightbulb", 16) + "Get a hint", "text") : ""}
- ${tests(s, a)}`
+ ${tests(s, a)}
+ ${a.practice && (m.id === "ac" || m.id === "gearbox") ? btn("gearStudio", icon("Box") + " Inspect in studio", "secondary") : ""}`
  }`;
       foot =
         phase === "tests"
@@ -1289,7 +1290,7 @@ function dispatch(cmd: string, arg: string) {
     case "help":
       modal(
         "Using Breakpoint",
-        `<h3>Explore the model</h3><p>Drag to rotate, pinch or scroll to zoom. Focus the canvas and use left and right arrows or + and −. Select a component in the list or on the model. Use the layer slider to separate groups where available.</p>
+        `${demo ? "" : '<a href="guide.html#classic" target="_blank" rel="noopener">Step-by-step guide</a>'}<h3>Explore the model</h3><p>Drag to rotate, pinch or scroll to zoom. Focus the canvas and use left and right arrows or + and −. Select a component in the list or on the model. Use the layer slider to separate groups where available.</p>
  <h3>Diagnose a fault</h3><p>Choose a machine, start a diagnosis and run at least two tests within the simulated time budget. Use Notes to compare readings. Rate your confidence, choose the repair, verify and explain your findings.</p>
  <p>Cases use authored outcomes for teaching. They do not predict real equipment behaviour or replace approved safety and service instructions.</p>
  <h3>Local data</h3><p>${ephemeral ? "Storage unavailable. This session may be lost on close." : "No account or connection required."} Use one tab at a time. Keep the folder in place and use the same browser. Clearing browser data may remove your records. Export from Progress for a readable copy.</p><a href="Credits.txt" target="_blank" rel="noopener">Credits and licenses</a>`,

@@ -235,6 +235,7 @@ export function questionsFor(p: Paper, c: Scenario) {
   }
   return qs;
 }
+export const validNumber = (s: string) => /^\d+(\.\d+)?$/.test(s);
 export function grade(p: Paper, c: Scenario) {
   const qs = questionsFor(p, c);
   return qs.map((q, i) => {
@@ -247,7 +248,7 @@ export function grade(p: Paper, c: Scenario) {
           ).size / 2
         : q.options.length
           ? Number(a === q.correct)
-          : Number(/^\d+(\.\d+)?$/.test(a) && +a === +q.correct);
+          : Number(validNumber(a) && +a === +q.correct);
     return { max, earned: max * credit };
   });
 }
@@ -394,7 +395,11 @@ export function item(p: Paper, c: Scenario, reason: string) {
       q.unit +
       '<input id="numeric" inputmode="decimal" autocomplete="off" maxlength="12" value="' +
       esc(a) +
-      '" placeholder="Enter a number"></label>';
+      '" placeholder="Enter a number" aria-describedby="numberWarning" aria-invalid="' +
+      !!(a && !validNumber(a)) +
+      '"></label><small id="numberWarning" role="alert" ' +
+      (!a || validNumber(a) ? "hidden" : "") +
+      ">Enter a number without units. Use a decimal point if needed.</small>";
   if (i === 9)
     html +=
       '<label>Which observation supports your choice? Optional, for instructor review<textarea id="examReason" maxlength="600">' +

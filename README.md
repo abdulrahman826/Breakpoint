@@ -1,8 +1,8 @@
 # Breakpoint engineering lab
 
-**[Download Breakpoint Learning for all 17 machines](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.5.0-learning/Breakpoint-Learning.zip)** · [Guide and screenshots](memory/10-learning-library.md)
+**[Download Breakpoint Learning for all 17 machines](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.5.1-learning/Breakpoint-Learning.zip)** · [Guide and screenshots](memory/10-learning-library.md)
 
-Extract the whole ZIP and open **Breakpoint-Learning/study.html** in Chrome. Pick a machine to learn, explore, practise, diagnose or take an assessment. The classic workbench remains in index.html with a direct course button. Each edition has local profiles. To build from source run npm ci and npm run build, open dist/study.html and run npm run test:academy.
+Extract the whole ZIP and open **Breakpoint-Learning/study.html** in Chrome. Choose How to use for the [step-by-step guide](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.5.1-learning/guide.html) or open guide.html offline. Pick a machine to learn, explore, practise, diagnose or take an assessment. The classic workbench remains in index.html with a direct course button. Each edition has local profiles. To build from source run npm ci and npm run build, open dist/study.html and run npm run test:academy.
 
 ## Earlier editions
 

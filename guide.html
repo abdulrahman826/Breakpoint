@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Breakpoint • Student and instructor guide</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 20px;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        color: #243349;
+        background: #f3f6fa;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 24px;
+      }
+      header {
+        padding: 32px;
+        border-radius: 20px;
+        background: #12243b;
+        color: white;
+      }
+      header a {
+        color: white;
+      }
+      header b,
+      .num {
+        color: #ff9668;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.16;
+        letter-spacing: -0.035em;
+        color: #13263d;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 52px);
+        margin: 12px 0;
+        color: white;
+      }
+      h2 {
+        margin: 6px 0 18px;
+        font-size: 28px;
+      }
+      h3 {
+        font-size: 19px;
+        margin: 22px 0 8px;
+      }
+      p {
+        margin: 8px 0 16px;
+      }
+      b,
+      strong {
+        font-weight: 680;
+      }
+      a {
+        color: #134f8a;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: #b6430c;
+      }
+      nav a {
+        display: block;
+        margin: 6px 0;
+        padding: 6px 0;
+        text-decoration: none;
+      }
+      nav a:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #fe884c;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 215px 1fr;
+        gap: 24px;
+        margin-top: 24px;
+      }
+      nav {
+        position: sticky;
+        top: 20px;
+        max-height: 90vh;
+        overflow: auto;
+        font-size: 14px;
+        align-self: start;
+      }
+      section {
+        background: white;
+        padding: 28px;
+        border: 1px solid #e0e7f0;
+        border-radius: 16px;
+        margin-bottom: 18px;
+      }
+      ol,
+      ul {
+        padding-left: 24px;
+        margin: 8px 0;
+      }
+      li {
+        margin: 7px 0;
+        padding-left: 3px;
+      }
+      li::marker {
+        font-weight: bold;
+        color: #b33e09;
+      }
+      aside {
+        margin-top: 16px;
+        background: #fff3ea;
+        border-left: 4px solid #e66225;
+        padding: 14px 16px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      td,
+      th {
+        padding: 10px 8px;
+        vertical-align: top;
+        text-align: left;
+        border-bottom: 1px solid #dce3ed;
+      }
+      th {
+        background: #edf3f9;
+      }
+      td:first-child {
+        width: 30%;
+        font-weight: 600;
+      }
+      .num {
+        color: #a53b09;
+      }
+      .route {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0 0;
+      }
+      .route a {
+        border: 1px solid #94abc5;
+        border-radius: 10px;
+        padding: 6px 12px;
+        text-decoration: none;
+      }
+      .route a:hover {
+        background: white;
+        color: #13263d;
+      }
+      .top {
+        display: block;
+        font-size: 13px;
+        text-align: right;
+        margin-top: 16px;
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 12px;
+        }
+        header,
+        section {
+          padding: 18px;
+        }
+        article {
+          display: block;
+          margin-top: 10px;
+        }
+        nav {
+          position: static;
+          max-height: none;
+          columns: 2;
+          margin: 14px 0;
+        }
+        nav a {
+          break-inside: avoid;
+          margin: 0;
+        }
+        td,
+        th {
+          padding: 8px 4px;
+        }
+        table {
+          font-size: 14px;
+        }
+        body {
+          overflow-wrap: anywhere;
+        }
+      }
+      @media print {
+        @page {
+          margin: 15mm;
+        }
+        body {
+          background: white;
+          font-size: 11pt;
+        }
+        main,
+        section,
+        header {
+          padding: 0;
+        }
+        header,
+        h1,
+        header b {
+          background: white;
+          color: #13263d;
+        }
+        h1 {
+          font-size: 26pt;
+        }
+        article {
+          display: block;
+        }
+        nav,
+        .route,
+        .top {
+          display: none;
+        }
+        section {
+          margin: 22px 0;
+          border: 0;
+          break-inside: avoid;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        li,
+        tr {
+          break-inside: avoid;
+        }
+        a {
+          color: inherit;
+        }
+        table {
+          font-size: 10pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header id="top">
+        <b>BREAKPOINT &nbsp; / &nbsp; FIELD GUIDE &nbsp; 0.5.1</b>
+        <h1>From first lesson to feedback</h1>
+        <p>
+          Start with the orange button on a machine’s home screen. If you
+          already have an assignment, the same button takes you to your next
+          activity.
+        </p>
+        <div class="route">
+          <a href="#start">First visit</a><a href="#diagnose">Solve a case</a
+          ><a href="#assess">Take a test</a><a href="#teach">Teach a class</a>
+        </div>
+      </header>
+      <article>
+        <nav aria-label="Contents">
+          <a href="#start">1. Getting started</a
+          ><a href="#profiles">2. Profiles and storage</a
+          ><a href="#learn">3. Learn a machine</a
+          ><a href="#explore">4. 3D controls</a
+          ><a href="#practice">5. Practice with feedback</a
+          ><a href="#diagnose">6. Investigate a fault</a
+          ><a href="#assess">7. Take an assessment</a
+          ><a href="#progress">8. Progress and reports</a
+          ><a href="#teach">9. Present and assign</a
+          ><a href="#studios">10. AC and gearbox studios</a
+          ><a href="#classic">11. Classic workbench</a
+          ><a href="#help">12. Troubleshooting</a>
+        </nav>
+        <div>
+          <section id="start">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 01</div>
+            <h2>Getting started</h2>
+            <ol>
+              <li>
+                Extract <b>Breakpoint-Learning.zip</b>. Keep the files and the
+                models and views folders together. Open <b>study.html</b> in
+                Chrome. The app works offline.
+              </li>
+              <li>
+                Select a machine in the learning library. For a first visit, try
+                <b>Split air conditioner</b>. The library has 17 courses,
+                including separate courses for the motorcycle engine and clutch.
+              </li>
+              <li>
+                Use the profile icon at the top right to select your name.
+                Choose <b>Start learning</b> or select an activity.
+                <b>Learning goals</b> explains the lesson.
+              </li>
+              <li>
+                Inside an activity, use the Breakpoint logo to return to the
+                machine home screen. Choose <b>All machines</b> to return to the
+                library. The card shows your next activity.
+              </li>
+            </ol>
+            <h3>Which activity should I open?</h3>
+            <table>
+              <tr>
+                <th>Activity</th>
+                <th>What you do</th>
+              </tr>
+              <tr>
+                <td>Learn</td>
+                <td>Understand the machine and follow worked examples.</td>
+              </tr>
+              <tr>
+                <td>Explore</td>
+                <td>Find, separate or isolate parts in the model.</td>
+              </tr>
+              <tr>
+                <td>Practice</td>
+                <td>Try short exercises with decreasing help.</td>
+              </tr>
+              <tr>
+                <td>Diagnose</td>
+                <td>
+                  Use readings to explain a fault and verify a simulated repair.
+                </td>
+              </tr>
+              <tr>
+                <td>Assess</td>
+                <td>
+                  Complete ten independent questions for a mark out of 100.
+                </td>
+              </tr>
+            </table>
+            <aside>
+              <b>Two entry points.</b> Use study.html for courses and tests. The
+              earlier 16-machine workshop is in index.html. Its profiles and
+              records are separate. See
+              <a href="#classic">Classic workbench</a> for its repair exercises.
+            </aside>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="profiles">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 02</div>
+            <h2>Profiles and storage</h2>
+            <ol>
+              <li>
+                Open a machine. Select the avatar or learner name. Under
+                <b>New learner</b>, enter a unique nickname of 1–30 characters
+                and choose <b>Add learner</b>. That learner becomes active.
+              </li>
+              <li>
+                To switch, reopen the menu and select a name. Check the initial
+                beside the avatar before you start. Different learners can use
+                the same device.
+              </li>
+              <li>
+                Choose <b>Reduced motion</b> to toggle it for the current
+                learner and machine. On the gearbox this changes continuous
+                motion to steps. Other courses hide continuous playback while it
+                is on.
+              </li>
+              <li>
+                To keep a readable copy, open
+                <b>Progress → Export my report</b>. Save the JSON file
+                privately. It can contain notes, feedback and answers. The app
+                has no automatic import or cloud sync.
+              </li>
+              <li>
+                To remove a profile, export it first, choose
+                <b>Delete current profile</b> and confirm only if you intend to
+                erase its records across all courses. Close the dialog to
+                cancel.
+              </li>
+            </ol>
+            <aside>
+              Keep the app in the same folder and use the same browser profile.
+              Work in one app tab at a time. If you see <b>Session only</b>,
+              export before leaving the page. Moving to another machine also
+              loads a new page.
+            </aside>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="learn">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 03</div>
+            <h2>Learn a machine</h2>
+            <ol>
+              <li>
+                Open <b>Learn → Course</b>. Use <b>Help me choose</b> for a
+                suggested starting page, or select a pathway and a chapter. You
+                can jump to a named page or use the seven chapter markers.
+              </li>
+              <li>
+                Choose <b>Foundation</b> for everyday examples,
+                <b>Engineering</b> for relationships and calculations, or
+                <b>Advanced</b> for design limits and deeper questions. Use the
+                depth selector to change levels.
+              </li>
+              <li>
+                Read the opening example and follow <b>Next</b>. In the
+                component pages, select a part name to see its job. On the
+                connections page, choose each study point in turn. Open
+                <b>Word guide</b> to look up a term or revisit a page.
+              </li>
+              <li>
+                Read the worked calculation. Move the slider, compare two values
+                and explain what changed. With a constant rate, total = rate ×
+                input. To work backwards, divide total by rate.
+              </li>
+              <li>
+                On the prediction page, choose a result. Read the explanation if
+                you miss it, then retry to unlock <b>Next</b>. Compare the fault
+                examples and their healthy readings.
+              </li>
+              <li>
+                Write a short explanation in your own words.
+                <b>Save and compare</b> reveals a model explanation. If you
+                skipped the prediction, use <b>Complete the prediction</b>. The
+                course records completion once both are done. Choose
+                <b>Start practice</b>.
+              </li>
+            </ol>
+            <aside>
+              <b>Example.</b> A motor rotating at a steady 1,440 turns per
+              minute makes 4,320 turns in three minutes. Divide 4,320 by 1,440
+              to recover the time. The calculator illustrates a relationship and
+              does not change the 3D motor.
+            </aside>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="explore">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 04</div>
+            <h2>3D controls</h2>
+            <ol>
+              <li>
+                Open <b>Explore</b>. Drag the model to rotate it. Scroll or
+                pinch to zoom, or use the + and − controls. With the canvas
+                focused, use the left and right arrows and + or −.
+                <b>Reset camera</b> restores the framing.
+              </li>
+              <li>
+                Search by name or number and use <b>System</b> to filter the
+                list. Select a row or a visible part. Read the component
+                description and use <b>Isolate part</b> to hide surrounding
+                parts. Choose <b>Restore</b> or clear the selection to recover
+                the assembly.
+              </li>
+              <li>
+                Use the available views. <b>Exterior</b> shows the casing.
+                <b>Open</b> reveals supported internal areas.
+                <b>Explode</b> separates groups. Drag the slider to stop at a
+                particular separation or choose <b>Assemble</b> to close it.
+              </li>
+              <li>
+                Where available, select <b>Play</b>, then change between normal
+                and quarter speed. Choose <b>Pause</b> before inspecting a
+                moving component. Playback may reassemble the model first.
+              </li>
+              <li>
+                Use the expand icon for model focus. Press it again or use Esc
+                to restore the panel. On a phone, tap or drag the panel handle
+                to resize it and scroll inside the panel for more controls.
+              </li>
+            </ol>
+            <aside>
+              Model detail varies. For example, the robot arm is one selectable
+              group. A “Concept only” label means the internal function is
+              explained separately. Choose the named answer instead of trying to
+              click hidden geometry. Static previews still allow text-based
+              activities.
+            </aside>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="practice">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 05</div>
+            <h2>Practice with feedback</h2>
+            <ol>
+              <li>
+                Choose <b>Practice</b>, then a skill. The five common skills
+                cover identification, functions, prediction, calculation and
+                fault evidence. The gearbox uses its own activities below.
+              </li>
+              <li>
+                <b>Watch</b> gives a worked example. Read how the answer follows
+                from the observations.
+              </li>
+              <li>
+                Select <b>Try with help</b>. Use the clue, then choose a part or
+                an answer. For calculations, type the number and select
+                <b>Check answer</b>. Retry after reading the explanation.
+              </li>
+              <li>
+                Select <b>Try alone</b> and solve the next version
+                independently. Use <b>Next skill</b> to advance or
+                <b>All skills</b> to change topic.
+                <b>Review the lesson</b> opens the relevant explanation. Return
+                through Practice.
+              </li>
+              <li>
+                After comparing healthy and faulty readings, choose
+                <b>Diagnose</b>. Practice results stay separate from the
+                ten-question test.
+              </li>
+            </ol>
+            <h3>Planetary gearbox activities</h3>
+            <ol>
+              <li>
+                In Learn, vary the lever length, count gear teeth and follow the
+                input through the sun, planets, fixed ring and carrier. Use the
+                one-turn control, rotation arrows and rotation slider. Comparing
+                tooth counts changes the calculation only.
+              </li>
+              <li>
+                In Explore, compare <b>Exterior</b>, <b>X-ray</b>,
+                <b>Section</b>, <b>Mechanism</b> and <b>Exploded</b>. Use the
+                studio for individual bearings.
+              </li>
+              <li>
+                In Practice, choose <b>Find a part</b>, identify the named gear
+                and repeat with the other parts. In <b>Follow movement</b>,
+                watch three input turns and compare one carrier turn.
+              </li>
+              <li>
+                In <b>Fit the parts</b>, follow the teaching sequence. Fit the
+                carrier with pins, then planet gears, sun gear and ring gear.
+                Use the on-screen choices or model. This sequence is a learning
+                exercise.
+              </li>
+              <li>
+                In <b>Solve a problem</b>, calculate speed, then try torque. For
+                the fixed-ring 3-to-1 example, divide input speed by three and
+                multiply input torque by three before losses.
+              </li>
+              <li>
+                Choose <b>Compare healthy and faulty motion</b>. Alternate
+                Healthy and Chipped tooth and watch where the pulse occurs as
+                each planet passes.
+              </li>
+            </ol>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="diagnose">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 06</div>
+            <h2>Investigate a fault</h2>
+            <ol>
+              <li>
+                Open <b>Diagnose</b>. Choose <b>Show a worked case</b> for a
+                demonstration or <b>Learn the warning signs</b> for examples.
+                Select a reported problem and read the complaint.
+              </li>
+              <li>
+                Choose <b>Guided</b> to compare normal readings or
+                <b>Challenge</b> to hide them. Select <b>Begin diagnosis</b>.
+              </li>
+              <li>
+                Choose at least two different checks. Their minute values are
+                simulated costs. Record what changed and what stayed normal in
+                <b>Notes</b>. Use <b>Hint</b> if stuck. A disabled check may
+                already be recorded.
+              </li>
+              <li>
+                Select <b>Make diagnosis</b>. Compare the evidence and select a
+                <b>Likely cause</b>. Choose the affected group on the model or
+                from the list. Select Low, Medium or High confidence. Choose
+                <b>More tests</b> if you need another clue.
+              </li>
+              <li>
+                Choose <b>Apply simulated service</b>. At least one relevant
+                reading is required. If the app rejects the cause or group, read
+                its feedback and revise your choice.
+              </li>
+              <li>
+                Select <b>Verify repair</b>. Compare the result with the earlier
+                reading. Explain which observation rules out an alternative
+                cause. Choose <b>Finish &amp; review</b> to see the reference
+                path, time, hints, retries and strategy score.
+              </li>
+              <li>
+                To pause, return home and use <b>Resume case</b> later. Only one
+                diagnosis may be open per learner. To abandon it, choose
+                <b>End case → Discard attempt</b>. This removes that unfinished
+                case and its notes.
+              </li>
+            </ol>
+            <aside>
+              <b>Worked example · Split AC, Case 01</b><br />Run “Locate the
+              flow restriction” and “Compare outdoor fan and air speed”. The fan
+              holds speed but leaves block the outlet guard. Choose
+              <b>Obstructed outdoor guard</b> and <b>Fan guard</b>. Apply the
+              simulated service and verify. Explain why normal fan speed points
+              away from a failed drive.
+            </aside>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="assess">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 07</div>
+            <h2>Take an assessment</h2>
+            <ol>
+              <li>
+                Choose <b>Assess</b> or <b>Open assessment</b>. Read the marks
+                and time limit. Select the question depth. The sample is
+                ungraded. Choose <b>Start assessment</b> when ready.
+              </li>
+              <li>
+                Use <b>Next</b> and the back arrow, or open <b>Review</b> and
+                select a question. The first two accept a named answer or a
+                supported part on the model. Choose <b>Flag for review</b> to
+                mark any question for another look.
+              </li>
+              <li>
+                For calculations enter a number only, such as <b>300</b>. Use a
+                decimal point if needed. The unit appears beside the field.
+                Resolve “Invalid number” before submitting.
+              </li>
+              <li>
+                Question 9 asks for two checks. Tap a selected check again to
+                remove it before choosing another. In question 10 read both
+                findings, choose the fault and optionally write your reasoning
+                for the instructor.
+              </li>
+              <li>
+                Choose <b>Review</b>. Revisit blank, partial, invalid or flagged
+                answers. Select <b>Submit → Submit answers</b> only when
+                finished. Submitted answers cannot be edited.
+              </li>
+              <li>
+                For an unfinished paper, choose <b>Resume assessment</b>. A
+                timer continues while you are away. If the deadline passes while
+                the paper is closed, reopening it submits the saved answers.
+              </li>
+            </ol>
+            <h3>How marks work</h3>
+            <table>
+              <tr>
+                <th>Questions</th>
+                <th>Section</th>
+                <th>Default</th>
+              </tr>
+              <tr>
+                <td>1–2</td>
+                <td>Identify parts</td>
+                <td>15</td>
+              </tr>
+              <tr>
+                <td>3–4</td>
+                <td>Explain concepts</td>
+                <td>20</td>
+              </tr>
+              <tr>
+                <td>5–6</td>
+                <td>Predict changes or motion</td>
+                <td>20</td>
+              </tr>
+              <tr>
+                <td>7–8</td>
+                <td>Calculate</td>
+                <td>20</td>
+              </tr>
+              <tr>
+                <td>9–10</td>
+                <td>Investigate</td>
+                <td>25</td>
+              </tr>
+            </table>
+            <p>
+              Each pair shares its marks equally. With default weights, one
+              relevant check on question 9 earns 6.25 marks and two earn 12.5.
+              Blank answers earn zero. There is no guessing penalty. Written
+              reasoning is for human review.
+            </p>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="progress">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 08</div>
+            <h2>Progress and reports</h2>
+            <ol>
+              <li>
+                Open the chart icon for <b>Progress</b>. Confirm the learner and
+                machine. Check the last lesson page, completion, explanation and
+                first attempts. A later-day check is tracked separately.
+              </li>
+              <li>
+                Expand an assessment report. Compare the section bars, then
+                expand individual answers to see your response, the expected
+                answer, the reason and any instructor feedback. Up to ten recent
+                papers are kept per machine.
+              </li>
+              <li>
+                Use a suggested revision link to reopen the relevant lesson. If
+                you missed a calculation, repeat its worked example before
+                starting a new attempt.
+              </li>
+              <li>
+                After completing a diagnosis, use <b>Review plan</b> to find a
+                due skill. Choose a review to open a related case. Scroll to the
+                case history to inspect earlier evidence and repairs. A profile
+                stores up to 150 completed cases.
+              </li>
+              <li>
+                Select <b>Export my report</b> to download your profile. The
+                diagnosis strategy score measures the investigation. The
+                separate assessment score measures your ten answers.
+              </li>
+            </ol>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="teach">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 09</div>
+            <h2>Present and assign</h2>
+            <h3>Demonstrate a component</h3>
+            <ol>
+              <li>
+                Open the machine and choose the graduation-cap icon for
+                <b>Instructor</b>. Select a component under
+                <b>Spotlight a component</b>, then choose
+                <b>Present to class</b>.
+              </li>
+              <li>
+                Use <b>Ask</b> to choose a prompt. Invite a prediction, then
+                select <b>Reveal answer</b>. Hide it again or dismiss the
+                question.
+              </li>
+              <li>
+                Choose <b>Draw</b> and drag over the model to annotate. Toggle
+                Draw off to return to model controls. Use the bin icon to clear
+                annotations. They are temporary. Select <b>Exit</b> to return to
+                Explore.
+              </li>
+            </ol>
+            <h3>Give a learner an activity</h3>
+            <ol>
+              <li>
+                Create a local learner profile first. Switch back to your own
+                profile, open the target machine and choose <b>Instructor</b>.
+                Set the fault privately before sharing the screen.
+              </li>
+              <li>
+                Under <b>Create an activity</b>, choose the fault, then Guided
+                diagnosis, Challenge diagnosis or Independent assessment. Select
+                the correct local learner.
+              </li>
+              <li>
+                For assessments, expand <b>Assessment timing and marks</b>.
+                Enter 0 for untimed or 1–180 whole minutes. Use five positive
+                whole section weights totalling 100. The selected fault supplies
+                the investigation questions. The learner chooses question depth.
+              </li>
+              <li>
+                Choose <b>Assign activity</b>. Switch to the learner’s profile
+                and select the assigned activity on that machine’s home screen.
+                A new assignment sets the next activity. Finish an existing
+                attempt first. Assigning again replaces the pending selection.
+              </li>
+            </ol>
+            <h3>Review a submission</h3>
+            <ol>
+              <li>
+                Return to the same machine, choose
+                <b>Instructor → Local learner reports</b> and select the
+                learner.
+              </li>
+              <li>
+                Read the reflection, expand the dated assessment or case and
+                compare the response with the evidence. Enter a specific
+                comment, then choose <b>Save feedback</b>.
+              </li>
+              <li>
+                Have the learner open <b>Progress</b> and expand that report to
+                read the comment.
+              </li>
+            </ol>
+            <aside>
+              Profiles share a browser. There are no passwords, remote
+              assignments or proctoring. For separate devices, give students the
+              machine and case number, then request exported reports. The
+              assignment and feedback controls apply locally.
+            </aside>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="studios">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 10</div>
+            <h2>AC and gearbox studios</h2>
+            <ol>
+              <li>
+                In <b>Explore</b> choose <b>AC studio · Cooling cycle</b> or
+                <b>Bearing &amp; CAD studio</b>. They are also available in the
+                classic machine guide. Use a WebGL 2 browser.
+              </li>
+              <li>
+                In the AC studio choose System, Indoor, Outdoor or Compressor.
+                Choose <b>Cooling cycle</b> to follow refrigerant through
+                compression, heat release, expansion and heat absorption. Match
+                each coloured path to the legend.
+              </li>
+              <li>
+                In the gearbox studio choose <b>Full unit</b>,
+                <b>Gear train</b> or <b>Bearing</b>. To inspect a particular
+                bearing, select its race or ball first. Expand a component group
+                to see individual parts. Choose <b>Source CAD</b> to inspect the 142 imported mesh objects in a static view. Switch to <b>Working model</b> for animation and the 186 selectable parts.
+              </li>
+              <li>
+                Drag to orbit. Use the home and zoom icons to reframe. Toggle
+                <b>Labels</b> or <b>Open case</b> where available. Select
+                <b>Explode</b>, move the separation slider or choose a stage,
+                then reassemble. Use <b>Run</b>, the speed button and
+                <b>Pause</b> to examine motion.
+              </li>
+              <li>
+                Choose a part in the list or on the model, isolate it, then use
+                <b>Show all parts</b>. Open <b>About</b> for model notes and
+                licences.
+              </li>
+              <li>
+                Choose the Breakpoint logo to return to exploration or
+                <b>Diagnosis</b> to return to the lab. The destination follows
+                the version from which you entered.
+              </li>
+            </ol>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="classic">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 11</div>
+            <h2>Classic workbench</h2>
+            <ol>
+              <li>
+                Choose <b>Classic workbench</b> in the library or open
+                <b>index.html</b>. Browse the machine strip or choose
+                <b>Library</b>, search by name and filter by discipline. Select
+                a machine.
+              </li>
+              <li>
+                Use <b>Guide</b> for the overview and <b>Parts</b> for search.
+                Inspect, isolate, open covers, toggle labels or separate
+                components where supported. Choose
+                <b>Open learning course</b> to use the new lessons and
+                ten-question test.
+              </li>
+              <li>
+                For the original fault exercise choose <b>Start diagnosis</b>,
+                Practice or Assessment, then a case or <b>Surprise me</b>.
+                Instructors can expand the fault list to choose by name. Select
+                <b>Begin session</b>.
+              </li>
+              <li>
+                Run at least two tests within the simulated time budget.
+                Complete prerequisite tests if a check is locked. Use Notes to
+                compare results. Practice offers <b>Get a hint</b> and
+                <b>Show next step</b>. In AC and gearbox practice you can also choose <b>Inspect in studio</b> below the tests. Use Diagnosis to return to your recorded readings.
+              </li>
+              <li>
+                Choose <b>Plan repair</b> and rate confidence. For a standard
+                case choose the likely cause and component or service group,
+                then <b>Service assembly</b>. Use <b>Return to tests</b> when
+                available.
+              </li>
+              <li>
+                After the service or final step, select <b>Verify repair</b>.
+                Explain the evidence and choose <b>Finish &amp; review</b>. Open
+                Progress to review sessions, try a skill on another machine or
+                choose <b>Export JSON</b>.
+              </li>
+            </ol>
+            <h3>Special multi-step exercises</h3>
+            <p>
+              <b>Pump · suction leak.</b> In the simulation, select a suction
+              bolt and Remove, select the suction flange and Remove, select the
+              suction gasket and Replace, then select the flange and Refit.
+              Select a matching bolt, enter the displayed torque specification,
+              choose Torque and then Prime. Verify the repair.
+            </p>
+            <p>
+              <b>Clutch · slipping plates.</b> Select the clutch cover and
+              Remove. Select a friction plate and Replace. Select a spring bolt,
+              enter the on-screen specification and choose Torque. Select the
+              cover and Refit, then verify.
+            </p>
+            <aside>
+              One selection represents the matching bolt or plate set. These are
+              simulated classroom actions. Real equipment requires approved
+              procedures and qualified supervision.
+            </aside>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+          <section id="help">
+            <div class="num">BREAKPOINT &nbsp; / &nbsp; 12</div>
+            <h2>Troubleshooting</h2>
+            <table>
+              <tr>
+                <th>Symptom</th>
+                <th>What to do</th>
+              </tr>
+              <tr>
+                <td>Missing model</td>
+                <td>
+                  Extract the full ZIP. Keep the assets together. Reopen in a
+                  browser with WebGL 2. Use the static view and named choices if
+                  3D is unavailable.
+                </td>
+              </tr>
+              <tr>
+                <td>No Play or Explode</td>
+                <td>
+                  Check Reduced motion, clear isolation and leave the
+                  assessment. Some models have no animation or only one
+                  selectable group.
+                </td>
+              </tr>
+              <tr>
+                <td>Panel too small</td>
+                <td>
+                  Leave model focus. Drag the phone handle up, then scroll
+                  within the activity. Rotate the phone for more width.
+                </td>
+              </tr>
+              <tr>
+                <td>No Next button</td>
+                <td>
+                  Answer the prediction or complete the exercise. On the final
+                  lesson page write an explanation and choose Save and compare.
+                </td>
+              </tr>
+              <tr>
+                <td>Another case open</td>
+                <td>
+                  Follow the resume link, finish or discard the previous
+                  investigation, then return to the desired machine.
+                </td>
+              </tr>
+              <tr>
+                <td>Results missing</td>
+                <td>
+                  Check the machine, active profile, browser and original file
+                  location. Classic workbench, earlier editions and the learning
+                  library use separate records.
+                </td>
+              </tr>
+              <tr>
+                <td>Storage warning</td>
+                <td>
+                  Export immediately. Close duplicate app tabs and reopen in the
+                  original browser. Avoid clearing site data. Changes made in
+                  session-only mode may be lost.
+                </td>
+              </tr>
+            </table>
+            <p>
+              Use Ctrl+F to find a button name in this guide. For a paper copy,
+              use Ctrl+P and choose your printer or Save as PDF.
+            </p>
+            <a href="#top" class="top">↑ Contents</a>
+          </section>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

@@ -6,6 +6,7 @@ const read = (p) => fs.readFileSync(p),
   json = (p) => JSON.parse(read(p));
 const output = "dist";
 fs.mkdirSync(output + "/models", { recursive: true });
+fs.copyFileSync("guide.html", output + "/guide.html");
 fs.mkdirSync(output + "/views", { recursive: true });
 buildSync({
   entryPoints: ["src/engine.ts"],

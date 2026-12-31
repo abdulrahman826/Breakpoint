@@ -22,6 +22,7 @@ import {
   domains,
   defaults,
   item,
+  validNumber,
 } from "./exam";
 import {
   btn,
@@ -179,7 +180,12 @@ let mode = -1,
   challenge = 0,
   config = 0,
   reason = "",
-  motion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  motion = preferredMotion();
+function preferredMotion() {
+  return log().reducedMotion
+    ? log().reducedMotion === "on"
+    : matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 let previousView = 2,
   previousAmount = 0;
 const current = () =>
@@ -281,6 +287,7 @@ function reset() {
 }
 function landing() {
   mode = -1;
+  motion = preferredMotion();
   teaching = false;
   reset();
   bar();
@@ -419,13 +426,14 @@ function choose(i: number) {
         ? 3
         : a.run.step
           ? 2
-          : a.confidence
+          : a.run.log.length >= 2 &&
+              (log().casePage === "repair" || (!log().casePage && a.confidence))
             ? 1
             : 0
       : 0;
-    service = -1;
+    service = a ? m.parts.findIndex((p) => p.key === log().serviceGroup) : -1;
     summary = undefined;
-    caseIndex = Number(log().assignment || 0);
+    caseIndex = log().difficulty === "2" ? 0 : Number(log().assignment || 0);
     challenge = log().difficulty === "1" ? 1 : 0;
   }
   update(true);
@@ -631,7 +639,11 @@ function lesson(n: number) {
   persist();
   example = n === 0 ? 0 : n === 1 ? 30 : 3;
   focus = routeIndex = 0;
-  reason = log().explanation || "";
+  reason = log().reflectionDraft ?? log().explanation ?? "";
+  if (step === 14 && log().reflectionDraft === undefined && reason) {
+    done = true;
+    feedback = answer;
+  }
   s.guide = true;
   s.view = 3;
   if (step < 2) s.view = 2;
@@ -1001,10 +1013,6 @@ function studyAction(cmd: string, i: number) {
     feedback = done ? answer : course!.t.change[3];
     if (done) {
       result("Prediction");
-      if (log().explanation) {
-        log().completed = "yes";
-        persist();
-      }
     } else miss = true;
     render();
   } else if (cmd === "overview")
@@ -1225,7 +1233,10 @@ function learnPanel() {
       esc(reason) +
       "</textarea></label>" +
       btn("reflect", "Save and compare", "option") +
-      note(feedback, done);
+      note(feedback, done) +
+      (done && !log().Prediction
+        ? btn("lesson:11", "Complete the prediction", "link")
+        : "");
     next = done ? primary("mode:2", "Start practice") : "";
   }
   if (step >= 3 && step < 8 && live)
@@ -1326,8 +1337,12 @@ function explorePanel() {
       list() +
       "</div>",
     course
-      ? libraryLink
-      : '<a href="gearbox.html" class="link">' +
+      ? m.id === "ac"
+        ? '<a href="ac.html?course" class="link">AC studio · Cooling cycle ↗</a>'
+        : libraryLink
+      : '<a href="gearbox.html' +
+          (multi ? "?course" : "") +
+          '" class="link">' +
           icon("Boxes") +
           " Bearing &amp; CAD studio " +
           icon("ArrowUpRight") +
@@ -1605,6 +1620,7 @@ function exercise(cmd: string, i: number) {
 
 function result(key: string) {
   const l = log();
+  if (key === "Prediction" && l.explanation) l.completed = "yes";
   l[key] ??= miss ? "With help" : "First try";
   l[key + "Day"] ??= String(day());
   if (+l[key + "Day"] < day())
@@ -1653,6 +1669,14 @@ function place(i: number) {
   render();
 }
 const scenario = (a: Attempt) => cases.find((c) => c.id === a.scenario)!;
+function clearCaseDraft() {
+  delete log().serviceGroup;
+  delete log().casePage;
+}
+function rememberGroup() {
+  log().serviceGroup = m.parts[service]?.key ?? "";
+  persist();
+}
 function startCase() {
   const c = cases[caseIndex];
   user().current = {
@@ -1669,6 +1693,7 @@ function startCase() {
     time: Date.now(),
     finished: false,
   };
+  clearCaseDraft();
   log().caseLevel = String(challenge);
   if (
     caseIndex === Number(log().assignment) &&
@@ -1766,14 +1791,15 @@ function casePanel() {
         " case before starting another. Your evidence is still saved.</p>",
       '<a class="backlib" href="study.html?machine=' +
         other.id +
-        '">Resume ' +
+        '&amp;mode=diagnose">Resume ' +
         esc(other.name) +
         " →</a>",
     );
     return;
   }
   if (!a) {
-    const assignment = log().assignment !== undefined;
+    const assignment =
+      log().assignment !== undefined && log().difficulty !== "2";
     const intro = practice
       ? "An operator reports a problem. Investigate it, choose a cause, then check whether your repair worked."
       : "Solve the case without hints or fault highlights. The test strategy score and repair attempts are shown separately.";
@@ -1951,8 +1977,14 @@ function caseAction(cmd: string, arg: string) {
         c.tests.find((t) => t.id === k)!.label
       : "You have both key readings. What single cause explains them?";
   }
-  if (cmd === "tests") phase = 0;
-  if (cmd === "diagnose" && a.run.log.length >= 2) phase = 1;
+  if (cmd === "tests") {
+    phase = 0;
+    log().casePage = "tests";
+  }
+  if (cmd === "diagnose" && a.run.log.length >= 2) {
+    phase = 1;
+    log().casePage = "repair";
+  }
   if (cmd === "repair") {
     if (
       !a.run.log.some((x) => c.tests.find((t) => t.id === x.id)?.informative)
@@ -1985,6 +2017,7 @@ function caseAction(cmd: string, arg: string) {
     if (a.run.verified) phase = 3;
   }
   if (cmd === "finish" && a.run.verified) {
+    clearCaseDraft();
     finish(a);
     summary = a;
     reset();
@@ -2130,7 +2163,10 @@ function examPanel() {
     : "<small>" + (ephemeral ? "Session only" : "Saved locally") + "</small>";
   if (screen === "review") {
     const pending = p.answers.filter(
-      (a, i) => !a || (i === 8 && a.split(",").length < 2),
+      (a, i) =>
+        !a ||
+        ([6, 7].includes(i) && !validNumber(a)) ||
+        (i === 8 && a.split(",").length < 2),
     ).length;
     panel(
       "ASSESS · REVIEW",
@@ -2151,9 +2187,11 @@ function examPanel() {
                 " · " +
                 (!a
                   ? "Blank"
-                  : i === 8 && !a.includes(",")
-                    ? "Partial"
-                    : "Answered") +
+                  : [6, 7].includes(i) && !validNumber(a)
+                    ? "Invalid number"
+                    : i === 8 && !a.includes(",")
+                      ? "Partial"
+                      : "Answered") +
                 (p.flags[i] ? " · Flag" : ""),
             ),
           )
@@ -2411,6 +2449,9 @@ function profile() {
       btn("motion", "Reduced motion · " + (motion ? "On" : "Off"), "option") +
       "<p>Use one tab per device. Profiles are stored in this browser at this file location. Export before moving the folder. Local profiles are shared on this device.</p>" +
       btn("remove", "Delete current profile", "link") +
+      (multi
+        ? '<p><a href="guide.html" target="_blank" rel="noopener">How to use Breakpoint</a></p>'
+        : "") +
       '<p><a href="Credits.txt" target="_blank">Credits & licences</a></p>',
   );
 }
@@ -2717,6 +2758,8 @@ function action(cmd: string, arg = "") {
     );
   if (cmd === "motion") {
     motion = !motion;
+    log().reducedMotion = motion ? "on" : "off";
+    persist();
     pause();
     profile();
     tools();
@@ -2838,6 +2881,7 @@ function action(cmd: string, arg = "") {
     }
     done = true;
     feedback = answer;
+    delete log().reflectionDraft;
     log().explanation = reason.trim();
     log().completed = log().Prediction ? "yes" : "";
     persist();
@@ -2989,6 +3033,7 @@ function action(cmd: string, arg = "") {
     return;
   }
   if (cmd === "discard") {
+    clearCaseDraft();
     delete user().current;
     persist();
     dialog().close();
@@ -3058,6 +3103,7 @@ s.pick = (id) => {
   spotlight(id, p.name);
   if (mode >= 3 && current() && phase === 1 && el("service")) {
     service = m.parts.findIndex((x) => x.key === p.group);
+    rememberGroup();
     input("service").value = String(service + 1);
     el("service").scrollIntoView({ block: "nearest" });
   }
@@ -3097,6 +3143,9 @@ document.addEventListener("input", (e) => {
   }
   if (t.id === "numeric" && sheet && !sheet.time) {
     sheet.answers[sheet.index] = t.value.trim();
+    const invalid = !!t.value.trim() && !validNumber(t.value.trim());
+    t.setAttribute("aria-invalid", String(invalid));
+    el("numberWarning").hidden = !invalid;
     storeExam();
   }
   if (t.id === "examReason" && sheet && !sheet.time) {
@@ -3109,9 +3158,12 @@ document.addEventListener("input", (e) => {
   }
   if (t.id === "reason") {
     reason = t.value;
+    log().reflectionDraft = reason;
+    persist();
     if (done) {
       done = false;
-      el("foot").hidden = true;
+      feedback = "";
+      el("foot").querySelector('[data-do="mode:2"]')?.remove();
       el("body").querySelector(".notice")?.remove();
     }
   }
@@ -3159,8 +3211,11 @@ document.addEventListener("change", (e) => {
   }
   if (t.id === "level") {
     if (course && mode === 2) {
-      feedback = "";
-      done = miss = false;
+      level = n;
+      log().level = String(n);
+      persist();
+      practice(tab, stage);
+      return;
     }
     level = n;
     log().level = String(n);
@@ -3180,6 +3235,7 @@ document.addEventListener("change", (e) => {
   }
   if (t.id === "service") {
     service = n - 1;
+    rememberGroup();
     spotlight(0, "");
     update();
   }
@@ -3225,5 +3281,9 @@ el("grip").onpointerup = (e) => {
 };
 if (multi && new URLSearchParams(location.search).get("mode") === "diagnose")
   choose(3);
-else if (location.hash === "#gearbox") choose(1);
+else if (
+  location.hash === "#gearbox" ||
+  (multi && new URLSearchParams(location.search).get("mode") === "explore")
+)
+  choose(1);
 else landing();

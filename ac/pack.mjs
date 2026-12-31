@@ -20,7 +20,7 @@ const html = read("ac/frame.html")
     () =>
       "document.getElementById('licenses').textContent=" +
       JSON.stringify(read("dist/Credits.txt").split("\n\nthree\n").at(-1)) +
-      ";try{" +
+      ";if(location.search==='?course' && document.getElementById('lab')){document.getElementById('lab').href='study.html?machine=ac&mode=diagnose';document.getElementById('back').href='study.html?machine=ac&mode=explore'}try{" +
       code +
       "}catch(e){console.error(e);document.getElementById('status').textContent='3D requires WebGL 2. Enable graphics acceleration and reopen.'}",
   );

@@ -1,6 +1,6 @@
 # Learning library for 17 machines
 
-[Download the offline edition](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.5.0-learning/Breakpoint-Learning.zip). Extract the entire folder and open **study.html** in Chrome. The library opens without a server. The original diagnostic workbench remains in index.html. In that workbench, choose Open learning course for the selected machine or browse all courses from Library.
+[Download the offline edition](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.5.1-learning/Breakpoint-Learning.zip). Extract the entire folder and open **study.html** in Chrome. The library opens without a server. The original diagnostic workbench remains in index.html. In that workbench, choose Open learning course for the selected machine or browse all courses from Library.
 
 [Library](references/library-home.png) · [Split AC](references/library-ac.png) · [Motor calculation](references/library-worked.png) · [Guided practice](references/library-guided.png) · [Diagnosis](references/library-evidence.png) · [Assessment](references/library-report.png) · [Small screen](references/library-phone.png)
 
@@ -38,7 +38,15 @@ Run npm ci, npm run gearbox, npm run typecheck, npm run lint, npm test, npm run 
 
 [Content checks](../classroom/check-academy.cjs) verify the 85 service paths and 255 case and level combinations, including answer keys, source pages and blank, partial and full marks. [Browser checks](../classroom/academy.cjs) exercise offline use, storage, draft recovery, attempts, machine switching, static fallback, viewports and 3D controls. [Portable checks](../classroom/portable-academy.cjs) accept a folder argument and independently answer an advanced AC paper, verify instructor feedback isolation and open motor exercises.
 
-For release, keep study.html, study-data.js, study.css, study.js, index.html, app.js, catalog.js, style.css, gearbox.html, ac.html, Credits.txt, mono.woff2, inter.woff2, models and views together. Exclude generated test bundles and temporary directories. Test the extracted copy. Verify archive digests against the release assets.
+For release, keep guide.html, study.html, study-data.js, study.css, study.js, index.html, app.js, catalog.js, style.css, gearbox.html, ac.html, Credits.txt, mono.woff2, inter.woff2, models and views together. Exclude generated test bundles and temporary directories. Test the extracted copy. Verify archive digests against the release assets.
+
+## Guide and workflow regression checks
+
+The [offline guide](../guide.html) covers first use, profiles, all five activities, reports, instructors, both studios, the classic workshop and troubleshooting. It opens from How to use in the library, the profile menu or classic help. Keep guide.html beside study.html. The downloadable guide works by itself. Use Ctrl+F for a feature or Ctrl+P for print.
+
+[Workflow regression checks](../classroom/workflows.cjs) cover saved reflection drafts, navigation after edits, reversed completion order, independent assignment isolation, restoring the diagnosis page and selected service group, handling invalid numeric answers, export and switching learner. [Navigation checks](../classroom/navigation.cjs) cover guide links and layout, studio round trips, drawings and prompts, reduced motion after a reload, focus and filtering. Both scripts accept an extracted package folder as an argument. They are part of npm run test:academy. Run node ac/check.cjs and node planetary/check.cjs for classic studio coverage.
+
+The existing profile format is retained. Optional strings reflectionDraft, serviceGroup, casePage and reducedMotion are scoped by learner and machine. Completing or discarding a diagnosis clears its draft choices. Editing a saved reflection preserves the previously submitted explanation for instructor review until Save and compare is clicked again. Invalid numbers are flagged during review and earn no marks. A scheduled assessment no longer preselects its fault on the diagnosis screen. This does not secure a local classroom app against deliberate inspection.
 
 ## Remaining validation
 

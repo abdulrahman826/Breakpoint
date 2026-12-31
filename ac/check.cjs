@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=req
 ;(async()=>{const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});try{let p=await b.newPage({viewport:{width:1380,height:850},offline:true})
 let errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
 let url=pathToFileURL(__dirname+'/../dist/index.html').href+'#ac'
-await p.goto(url);const btn='#transport [data-do=gearStudio]';await p.click(btn);await p.waitForSelector('#labelLayer button')
+await p.goto(url);const btn='#panel [data-do=gearStudio]';await p.click(btn);await p.waitForSelector('#labelLayer button')
 assert.match(await p.innerText('#count'),/111/);await p.screenshot({path:__dirname+'/overview.png'})
 await p.click('#outdoor');await p.locator('#spread').evaluate(e=>{e.value=1000;e.dispatchEvent(new Event('input'))})
 await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.screenshot({path:__dirname+'/expanded.png'})

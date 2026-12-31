@@ -1,3 +1,13 @@
+# Workflow fixes and feature guide
+
+Open [the current guide](../guide.html) or [see the preview](references/guide-preview.png). [Release v0.5.1](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.5.1-learning) keeps the 17 courses and existing storage keys. See [workflow regression notes](10-learning-library.md) before editing.
+
+Reproduced and corrected lost draft explanations, missing navigation after editing, gearbox completion in reverse order, discarded service selection on reload, independent case selection appearing in diagnosis and malformed numbers marked answered. Reduced motion follows a learner on a machine including a return from a studio. Studio links route back to the launching edition. Classic practice also offers Inspect in studio after the test list on AC and gearbox. The classic studio test selectors were updated to follow the guide panel.
+
+Validation covered the build, types, lint, core and history checks, library, standalone gearbox, classic offline, responsive and touch workflows, classroom demo, both studios and the guide. The gearbox studio enumerated 186 assembly, 85 gear train, 11 bearing and 142 source CAD IDs. The library checks include 85 diagnostic paths and 255 combinations of case and difficulty. Browser and software WebGL checks do not replace student trials, physical device tests or instructor review.
+
+Breakpoint-Learning.zip SHA-256 is 4e2d9b51ea575f14daa7974552238bb7d908dd1e4cbf72f40ba027c1923b9f53.
+
 # Learning library for 17 machines
 
 The owner approved rollout across the full library. Read [the current course handover](10-learning-library.md) and open study.html from the [v0.5.0 release](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.5.0-learning). Earlier checkpoints below are historical. Keep the classic workbench, early classroom demo and standalone gearbox available. All new course records share one local library profile, separate from earlier editions.

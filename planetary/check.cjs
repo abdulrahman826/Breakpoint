@@ -6,7 +6,7 @@ p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='er
 const url=pathToFileURL(path.resolve(process.argv[2]||'dist','index.html')).href+'#gearbox'
 const paint=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
 await p.goto(url)
-await p.locator('#transport [data-do="gearStudio"]').click()
+await p.locator('#panel [data-do="gearStudio"]').click()
 await p.waitForSelector('#labelLayer button')
 assert.match(await p.locator('#count').innerText(),/186/)
 await paint()
@@ -34,11 +34,11 @@ for(const [mode,count] of [['whole',186],['train',85],['bearing',11],['cad',142]
  console.log(mode,count,'part IDs, group and single isolate passed')
 }
 await p.click('#lab')
-await p.waitForSelector('#transport [data-do=gearStudio]')
+await p.waitForSelector('#panel [data-do=gearStudio]')
 assert.match(await p.locator('h1').innerText(),/Planetary/)
 await p.click('[data-do=setup]');await p.selectOption('#caseChoice','0');await p.click('[data-do=begin]')
 await p.locator('.test button:enabled').first().click()
-await p.click('#transport [data-do=gearStudio]');await p.waitForSelector('#labelLayer button');await p.click('#lab')
+await p.click('#panel [data-do=gearStudio]');await p.waitForSelector('#labelLayer button');await p.click('#lab')
 await p.waitForSelector('.test.taken')
 assert.equal(await p.locator('.test.taken').count(),1)
 assert.deepEqual(errors,[])

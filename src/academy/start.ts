@@ -11,7 +11,7 @@ async function launch() {
       document.title = "Learning library · Breakpoint";
       document.body.className = "library";
       el("bar").innerHTML =
-        '<b class="brand">BREAKPOINT</b><div class="right"><a href="index.html">Classic workbench</a></div>';
+        '<b class="brand">BREAKPOINT</b><div class="right"><a href="guide.html" target="_blank" rel="noopener">How to use</a><a href="index.html">Classic workbench</a></div>';
       const p = user();
       el("workspace").innerHTML =
         '<div class="shelf"><div class="eyebrow">LEARNING LIBRARY · ' +

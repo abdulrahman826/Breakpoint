@@ -6,6 +6,22 @@
 .study-stage #tag:not([hidden]) ~ #top .title {
   visibility: hidden;
 }
+.library .right {
+  display: flex;
+  gap: 18px;
+}
+@media (max-width: 500px) {
+  .library #bar {
+    height: auto;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .library .right {
+    margin-left: 0;
+  }
+}
 .library .brand {
   font-size: 18px;
 }
