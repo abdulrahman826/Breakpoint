@@ -52,6 +52,7 @@ import {
 } from "../history";
 import { start, lock, test, repair, score } from "../engine";
 import { examples, singular } from "../academy/examples";
+import { basics, closeups, plainParts } from "../academy/basics";
 import { runtime } from "../academy/runtime";
 import {
   material,
@@ -462,6 +463,18 @@ function panel(
   el("head").innerHTML =
     '<div class="eyebrow">' + kicker + "</div><h2>" + title + "</h2>" + extra;
   el("body").innerHTML = body;
+  if (mode === 0)
+    el("head")
+      .querySelector(".eyebrow")!
+      .insertAdjacentHTML(
+        "beforeend",
+        btn(
+          "skip",
+          "Skip",
+          "link skipPage",
+          "Skip this page and save it for later",
+        ),
+      );
   el("foot").innerHTML = foot;
   el("foot").hidden = !foot;
 }
@@ -648,7 +661,8 @@ function lesson(n: number) {
   s.view = 3;
   if (step < 2) s.view = 2;
   if (course) {
-    if (step === 7) showTopic(0);
+    if (step === 0) moment(0);
+    else if (step === 7) showTopic(0);
     else if (step >= 3 && step <= 6) showTopic(step - 3);
     else if (step === 13) showFault(0);
     else {
@@ -730,6 +744,86 @@ function comparisons(i: number) {
     )
     .join("");
 }
+function savedSkips() {
+  return (log().skipped || "")
+    .split(",")
+    .filter(Boolean)
+    .map(Number)
+    .filter((n) => Number.isInteger(n) && pages[n]);
+}
+function rememberSkip(skip: boolean) {
+  const list = savedSkips().filter((n) => n !== step);
+  if (skip) list.push(step);
+  if (list.length) log().skipped = list.sort((a, b) => a - b).join(",");
+  else delete log().skipped;
+  persist();
+}
+function later() {
+  const list = savedSkips();
+  return list.length
+    ? '<details class="reading"><summary>Skipped · ' +
+        list.length +
+        " to revisit</summary>" +
+        list.map((i) => option("revisit:" + i, esc(pages[i][0]))).join("") +
+        "</details>"
+    : "";
+}
+function firstLook() {
+  const [job, ...moments] = basics[m.id];
+  return (
+    '<p class="lead">' +
+    esc(job) +
+    '</p><div class="story">' +
+    moments
+      .map(([, name, description], j) =>
+        btn(
+          "moment:" + j,
+          "<b>" +
+            (j + 1) +
+            "</b><span>" +
+            esc(name) +
+            (j === focus ? "<small>" + esc(description) + "</small>" : "") +
+            "</span>" +
+            icon(j === focus ? "Check" : "ChevronRight", 16),
+          j === focus ? "current" : "",
+          "aria-expanded=" + (j === focus),
+        ),
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function moment(i: number) {
+  const [, ...steps] = basics[m.id],
+    idx = steps[i][0];
+  focus = i;
+  pause();
+  s.solo = false;
+  s.amount = 0;
+  s.view = 3;
+  const target = closeups[m.id]?.[i];
+  const key = target ? parts.findIndex((p) => p.name === target) + 1 : 0;
+  s.guide = !key;
+  spotlight(
+    key || keyParts[idx],
+    key ? target : keyParts[idx] ? names[idx] : "Concept · " + names[idx],
+  );
+  if (m.id === "engine" || m.id === "motor")
+    runtime.preview?.(
+      m.id === "engine" ? (i + 0.5) * Math.PI : i * Math.PI * 0.7,
+    );
+  update(true);
+  render();
+}
+function lessonSettings() {
+  return (
+    '<div class="lessonSettings">' +
+    select("level", "Learning depth", levels, level) +
+    terms() +
+    "</div>"
+  );
+}
+
 function studyPanel() {
   const { t } = course!,
     ch = chapter(step),
@@ -755,9 +849,16 @@ function studyPanel() {
         : ""
       : "<small>Concept only · this model groups internal parts together.</small>";
   let body = '<p class="lead">' + esc(p[1]) + "</p>";
-  if (step === 0)
-    body +=
-      '<article class="detail">By the end you will recognise four components, predict a change and explain a fault using two observations.</article>';
+  if (step === 0) body = firstLook();
+  if (!level && step >= 3 && step <= 6 && plainParts[m.id])
+    body = '<p class="lead">' + esc(plainParts[m.id][step - 3]) + "</p>";
+  if (level === 0 && step === 2)
+    body =
+      '<p class="lead">' +
+      esc(examples[m.id][1]) +
+      "</p><details><summary>How it works in detail</summary><p>" +
+      esc(t.deeper) +
+      "</p></details>";
   if (step === 1)
     body +=
       '<article class="detail"><b>' +
@@ -768,7 +869,6 @@ function studyPanel() {
       (level > 0 ? "<p>" + esc(t.deeper) + "</p>" : "");
   if (step === 2) {
     body +=
-      route(-1) +
       '<article class="reading"><b>Remember</b><p>' +
       esc(course!.questions[1][0]) +
       " " +
@@ -779,7 +879,13 @@ function studyPanel() {
   if (step >= 3 && step <= 6)
     body +=
       partNote(step - 3) +
-      route(step - 3) +
+      (level
+        ? route(step - 3)
+        : '<p class="nextCue">' +
+          (step === 6
+            ? "Next, see how the parts work together."
+            : "Up next · " + esc(names[step - 2])) +
+          "</p>") +
       (level ? "<p>" + esc(t.deeper) + "</p>" : "");
   if (step === 7)
     body +=
@@ -831,12 +937,19 @@ function studyPanel() {
       " while the rate stays constant. This calculator does not change the model.</p>";
   if (step === 11)
     body +=
-      "<p>" +
+      "<details><summary>Need a clue?</summary><p>" +
       esc(t.change[3]) +
-      "</p><h3>What follows?</h3>" +
+      "</p></details><h3>What follows?</h3>" +
       option("forecast:0", t.change[2]) +
       option("forecast:1", t.change[1], done) +
       note(feedback, done);
+  if (step === 12 && level === 0)
+    body =
+      '<p class="lead">' +
+      esc(basics[m.id][0] + " " + t.change[3]) +
+      "</p><details><summary>Engineering detail</summary><p>" +
+      esc(t.limit) +
+      "</p></details>";
   if (step === 12)
     body +=
       (level === 2
@@ -859,7 +972,11 @@ function studyPanel() {
       "<p>" +
       esc(cases[focus].complaint) +
       "</p>" +
-      comparisons(focus) +
+      (level
+        ? comparisons(focus)
+        : "<details><summary>Compare both readings</summary>" +
+          comparisons(focus) +
+          "</details>") +
       '<div class="detail">' +
       esc(faults[focus][1]) +
       "<p>" +
@@ -875,7 +992,7 @@ function studyPanel() {
       (done && !log().Prediction
         ? btn("lesson:11", "Complete the prediction", "link")
         : "");
-  body += select("level", "Learning depth", levels, level) + terms();
+  body += lessonSettings();
   const next =
     step === 14
       ? done
@@ -886,7 +1003,13 @@ function studyPanel() {
         : primary("lesson:" + (step + 1), "Next");
   panel(
     "CHAPTER " + (ch + 1) + " OF 7 · " + levels[level],
-    p[0],
+    step === 0
+      ? "What does it do?"
+      : step === 7
+        ? "How it fits together"
+        : step === 12 && level === 0
+          ? "What to remember"
+          : p[0],
     body,
     (step ? ib("lesson:" + (step - 1), "ArrowLeft", "Previous page") : "") +
       btn("course", icon("Book") + " Course", "link") +
@@ -1059,6 +1182,7 @@ function lessonMenu() {
     "<p>Start at the beginning or open a topic directly. You can change depth at any time.</p>" +
       select("pathway", "Choose your pathway", levels, level) +
       btn("placement", "Help me choose", "link") +
+      later() +
       chapters
         .map(
           (v, i) =>
@@ -1083,6 +1207,9 @@ function learnPanel() {
   const ch = chapter(step),
     p = pages[step];
   let body = '<p class="lead">' + explain(p[1]) + "</p>";
+  if (level === 0 && step === 0)
+    body =
+      '<p class="lead">A gearbox slows a fast motor down so it can turn a heavier load. Try lifting the bucket below.</p>';
   if (level > 0 && step !== 11) body += "<p>" + explain(p[2]) + "</p>";
   if (level === 2 && step !== 11)
     body += '<p class="tech">' + explain(p[3]) + "</p>";
@@ -1110,27 +1237,28 @@ function learnPanel() {
 
   if (step >= 3 && step <= 6) {
     const j = step - 3;
-    body +=
-      "<h3>Where to look</h3><p>" +
-      explain(extras[j][level]) +
-      '</p><div class="route">' +
-      names
-        .map((n, i) =>
-          btn(
-            "lesson:" + (3 + i),
-            "<b>" +
-              pad(i + 1) +
-              "</b><span>" +
-              n +
-              "<small>" +
-              cues[i] +
-              "</small></span>" +
-              icon(i === j ? "LocateFixed" : "ChevronRight", 17),
-            i === j ? "chosen" : "",
-          ),
-        )
-        .join("") +
-      "</div>";
+    if (level)
+      body +=
+        "<h3>Where to look</h3><p>" +
+        explain(extras[j][level]) +
+        '</p><div class="route">' +
+        names
+          .map((n, i) =>
+            btn(
+              "lesson:" + (3 + i),
+              "<b>" +
+                pad(i + 1) +
+                "</b><span>" +
+                n +
+                "<small>" +
+                cues[i] +
+                "</small></span>" +
+                icon(i === j ? "LocateFixed" : "ChevronRight", 17),
+              i === j ? "chosen" : "",
+            ),
+          )
+          .join("") +
+        "</div>";
   }
   if (step === 7)
     body +=
@@ -1241,10 +1369,16 @@ function learnPanel() {
   }
   if (step >= 3 && step < 8 && live)
     body += btn("one", icon("Play") + " Watch one input turn", "link");
-  body += select("level", "Learning depth", levels, level) + terms();
+  body += lessonSettings();
   panel(
     "CHAPTER " + (ch + 1) + " OF 7 · " + levels[level],
-    p[0],
+    step === 0
+      ? "What does it do?"
+      : step === 7
+        ? "How it fits together"
+        : step === 12 && level === 0
+          ? "What to remember"
+          : p[0],
     body,
     (step ? ib("lesson:" + (step - 1), "ArrowLeft", "Previous page") : "") +
       btn("course", icon("Book") + " Course", "link") +
@@ -1620,6 +1754,7 @@ function exercise(cmd: string, i: number) {
 
 function result(key: string) {
   const l = log();
+  if (key === "Prediction") rememberSkip(false);
   if (key === "Prediction" && l.explanation) l.completed = "yes";
   l[key] ??= miss ? "With help" : "First try";
   l[key + "Day"] ??= String(day());
@@ -2377,7 +2512,9 @@ function progress() {
         : l.page
           ? "Last page " + (1 + Number(l.page))
           : "Lesson not started") +
-      "</p><h3>Understanding</h3>" +
+      "</p>" +
+      later() +
+      "<h3>Understanding</h3>" +
       map
         .map(
           (k, i) =>
@@ -2662,7 +2799,19 @@ function action(cmd: string, arg = "") {
     practice(2);
     return;
   }
+  if (cmd === "skip" && mode === 0) {
+    rememberSkip(true);
+    if (step === 14) choose(2);
+    else lesson(step + 1);
+    return;
+  }
+  if (cmd === "moment" && course) {
+    moment(i);
+    return;
+  }
   if (cmd === "lesson" || cmd === "revisit") {
+    if (cmd === "lesson" && mode === 0 && i === step + 1 && !dialog().open)
+      rememberSkip(false);
     dialog().close();
     if (mode !== 0) choose(0);
     lesson(i);
@@ -2881,6 +3030,7 @@ function action(cmd: string, arg = "") {
     }
     done = true;
     feedback = answer;
+    rememberSkip(false);
     delete log().reflectionDraft;
     log().explanation = reason.trim();
     log().completed = log().Prediction ? "yes" : "";

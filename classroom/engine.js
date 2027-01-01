@@ -1,3 +1,4 @@
+import { engineDetails, rollingSet } from "./detail";
 import { T, box, cyl, ring, torus, pipe, rod, bolt, mesh } from "../ac/kit";
 const tau = 2 * Math.PI,
   O = [0, 0, 0];
@@ -14,7 +15,7 @@ function section(p, m, r, R, h, y = 0) {
       bevelEnabled: false,
       curveSegments: 32,
     }),
-    [0, y + h / 2, 0],
+    [0, y - h / 2, 0],
   ).rotation.x = -Math.PI / 2;
 }
 export function engine(part) {
@@ -146,8 +147,19 @@ export function engine(part) {
       [0, 0, s > 0 ? 201 : -129],
       s > 0,
     );
-    ring(bearing, "silver", O, 12, 23, 12);
-    torus(bearing, "black", [0, 0, 6], 18, 2);
+    ring(bearing, "silver", O, 20.5, 23, 12);
+    rollingSet(
+      part,
+      3,
+      side + " main bearing",
+      [0, 0, s * 37],
+      s > 0 ? 201 : -129,
+      17.5,
+      3,
+      12,
+      spin,
+      s > 0,
+    );
     let cover = part(
       5,
       "Housing",
@@ -186,7 +198,8 @@ export function engine(part) {
     [0, 105, 0],
     [-85, 15, 0],
   );
-  section(barrel, "steel", 28.25, 35, 103);
+  section(barrel, "steel", 29, 35, 103);
+  section(barrel, "chrome", 28.25, 29, 103);
   for (let i = 0; i < 10; i++) section(barrel, "edge", 35, 48, 3, i * 10 - 46);
   let skin = part(
     1,
@@ -313,6 +326,8 @@ export function engine(part) {
   cyl(plug, "white", O, 4, 21, "y");
   bolt(plug, [0, -10, 0], 6, "y");
   cyl(plug, "chrome", [0, -18, 0], 3, 15, "y");
+  for (let i = 0; i < 10; i++)
+    torus(plug, "steel", [0, -12 - i, 0], 3, 0.49, "y");
   for (let i = 0; i < 6; i++)
     torus(plug, "white", [0, i * 2 - 3, 0], 4, 0.8, "y");
   let inj = part(
@@ -471,6 +486,18 @@ export function engine(part) {
     clutch,
   );
   ring(pressure, "steel", O, 12, 40, 6);
+  for (let r of [14, 16, 34, 37, 39])
+    torus(pressure, "chrome", [0, 0, 3], r, 0.32);
+  for (let i = 0; i < 5; i++) {
+    const t = (tau * i) / 5;
+    box(
+      pressure,
+      "silver",
+      [26 * Math.cos(t), 26 * Math.sin(t), 3],
+      [24, 11, 3],
+      1,
+    ).rotation.z = t;
+  }
   for (let j = 0; j < 5; j++) {
     const t = (tau * j) / 5;
     const p = part(
@@ -495,6 +522,7 @@ export function engine(part) {
     );
     bolt(p, [26 * Math.cos(t), 26 * Math.sin(t), 15], 5);
   }
+  engineDetails(part, slide, spin);
   let oil = part(
     5,
     "Lubrication",

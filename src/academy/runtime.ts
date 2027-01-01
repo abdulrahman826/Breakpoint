@@ -11,4 +11,7 @@ type Scene = Pick<
   | "play"
   | "pause"
 >;
-export const runtime = {} as { scene: Scene };
+export const runtime = {} as {
+  scene: Scene;
+  preview?: (angle: number) => void;
+};

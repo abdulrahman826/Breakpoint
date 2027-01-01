@@ -2,7 +2,7 @@ import { Viewer } from "../viewer";
 import type { Machine } from "../types";
 import { topicsByMachine } from "./topics";
 import { el } from "../ui";
-import type { runtime } from "./runtime";
+import { runtime } from "./runtime";
 
 export async function createScene(m: Machine): Promise<typeof runtime.scene> {
   const scene = {
@@ -35,6 +35,9 @@ export async function createScene(m: Machine): Promise<typeof runtime.scene> {
   });
   viewer.showLabels(false);
   await viewer.load(m);
+  runtime.preview = (a) => {
+    if (viewer.available) viewer.sample(a);
+  };
   if (m.id === "motor")
     (el("fallbackImage") as HTMLImageElement).src = "views/study-motor.png";
   const parts = viewer.details.length

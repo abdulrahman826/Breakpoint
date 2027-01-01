@@ -1,3 +1,4 @@
+import { finish, motorDetails, rollingSet } from "./detail";
 import { engine } from "./engine";
 import {
   T,
@@ -48,11 +49,17 @@ export function teaching(id) {
       surfaces: [],
     });
     const offset = new T.Vector3(...delta);
+    const rotatingOffset = / ball \d+$|^Cage bar |^Shaft key$/.test(name)
+      ? offset.clone()
+      : null;
+    const zAxis = new T.Vector3(0, 0, 1);
     moves.push((f, a, slip) => {
       node.position.set(...base);
       move?.(node, a, slip);
       node.position.addScaledVector(
-        offset,
+        rotatingOffset
+          ? rotatingOffset.copy(offset).applyAxisAngle(zAxis, node.rotation.z)
+          : offset,
         smooth(f, stage * 0.15, stage * 0.15 + 0.54),
       );
     });
@@ -63,6 +70,7 @@ export function teaching(id) {
     const finishes = new Map();
     root.children[i].traverse((o) => {
       if (!o.isMesh) return;
+      finish(id, o);
       if (!finishes.has(o.material))
         finishes.set(o.material, o.material.clone());
       o.material = finishes.get(o.material);
@@ -120,6 +128,8 @@ function motor(part) {
       0,
     );
     ring(bell, "blue", O, 32, 90, 12);
+    ring(bell, "blue", [0, 0, s * 6], 77, 80, 5);
+    torus(bell, "steel", [0, 0, s * 6], 86, 0.8);
     ring(bell, "steel", [0, 0, s * 7], 32, 40, 12);
     torus(bell, "silver", O, 90, 1);
     for (let j = 0; j < 8; j++) {
@@ -141,6 +151,9 @@ function motor(part) {
       );
       cyl(screw, "steel", [0, 0, -s * 15], 3, 30);
       bolt(screw, O, 5);
+      cyl(screw, "dark", [0, 0, s * 2.25], 2.65, 0.3, "z", 6);
+      for (let j = 0; j < 7; j++)
+        torus(screw, "iron", [0, 0, -s * (20 + j * 1.45)], 3, 0.42);
     }
     let bearing = part(
       s > 0 ? 2 : 7,
@@ -153,10 +166,18 @@ function motor(part) {
       null,
       2,
     );
-    ring(bearing, "chrome", O, 16, 21, 15);
     ring(bearing, "steel", O, 29, 32, 15);
-    for (let j = 0; j < 14; j++)
-      ball(bearing, "silver", radial((tau * j) / 14, 25), [4, 4, 4]);
+    rollingSet(
+      part,
+      s > 0 ? 2 : 7,
+      end + " bearing",
+      [0, 0, s * 80],
+      s > 0 ? 260 : -86,
+      25,
+      4,
+      14,
+      turn,
+    );
     let race = part(
       7,
       "Rotor",
@@ -198,6 +219,8 @@ function motor(part) {
       3,
     );
     c.rotation.z = a + tau / 36;
+    for (const j of [-3, -1, 1, 3])
+      rod(c, "copper", [57, j, -54], [57, j, 54], 0.83);
     for (let k = -1; k <= 1; k++)
       pipe(
         c,
@@ -259,6 +282,11 @@ function motor(part) {
     2,
   );
   ring(rotor, "iron", O, 16, 46, 102);
+  for (let s of [-1, 1]) {
+    ring(rotor, "steel", [0, 0, s * 51], 16, 36, 1);
+    for (let n = 0; n < 8; n++)
+      cyl(rotor, "dark", radial((n * tau) / 8, 30, s * 51.6), 3, 0.4);
+  }
   for (let z = -49; z <= 49; z += 5) torus(rotor, "steel", [0, 0, z], 46, 0.45);
   for (let i = 0; i < 24; i++) {
     let a = (tau * i) / 24;
@@ -376,7 +404,18 @@ function motor(part) {
   );
   box(plate, "silver", O, [2, 42, 66]);
   for (let y = -12; y <= 12; y += 6)
-    box(plate, "iron", [1, y, 0], [0.5, 2, 49], 0);
+    for (let j = 0; j < 4; j++)
+      box(
+        plate,
+        "iron",
+        [1, y, 16 - j * 11],
+        [0.45, 1.3, 5 + ((y + 12 + j) % 4)],
+        0,
+      );
+  for (const y of [-17, 17])
+    for (const z of [-29, 29]) cyl(plate, "steel", [1, y, z], 1.4, 1, "x");
+  box(plate, "blue", [1.1, 0, -24], [0.45, 32, 5]);
+  motorDetails(part);
   let field = part(
     -1,
     "Diagram",

@@ -1532,3 +1532,95 @@ details.reading summary {
     max-height: 145px;
   }
 }
+
+#head:has(.skipPage) .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#head .skipPage {
+  margin: -5px 0 -5px auto;
+  color: #506378;
+  font:
+    600 13px/1.3 Inter,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 7px 6px;
+}
+.skipPage:hover {
+  background: #edf2f7;
+}
+.story {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.story button {
+  display: grid;
+  grid-template-columns: 28px 1fr 18px;
+  text-align: left;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #dce3e9;
+  border-radius: 13px;
+  padding: 12px;
+  white-space: normal;
+  color: #213548;
+  font-size: 15px;
+}
+.story b {
+  display: grid;
+  place-items: center;
+  background: #eef2f6;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+.story .current {
+  border-color: #efab81;
+  background: #fff7f1;
+}
+.story .current b {
+  background: #c3440a;
+  color: white;
+}
+.story small {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  color: #354658;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.lessonSettings {
+  border-top: 1px solid #e2e7ee;
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  margin-top: 20px;
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+.lessonSettings label {
+  margin: 0;
+  flex: 1;
+}
+.lessonSettings .link {
+  padding: 9px 2px;
+  font-size: 13px;
+}
+.nextCue {
+  color: #526679;
+  font-size: 14px;
+}
+@media (max-width: 550px) {
+  .story button {
+    padding: 9px;
+  }
+  .lessonSettings {
+    margin-top: 10px;
+  }
+}

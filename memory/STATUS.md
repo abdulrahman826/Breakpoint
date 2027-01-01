@@ -1,4 +1,8 @@
-# Workflow fixes and feature guide
+# Simpler lessons and updated machines
+
+See [the new checkpoint](11-lessons-and-models.md) for Foundation, Skip, and the induction motor and motorcycle engine. The [learning download](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.6.0-learning) opens at study.html. Use the existing browser profile and origin to retain local progress.
+
+## Previous workflow fixes and feature guide
 
 Open [the current guide](../guide.html) or [see the preview](references/guide-preview.png). [Release v0.5.1](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.5.1-learning) keeps the 17 courses and existing storage keys. See [workflow regression notes](10-learning-library.md) before editing.
 
