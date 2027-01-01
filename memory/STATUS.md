@@ -1,4 +1,12 @@
-# Simpler lessons and updated machines
+# Main application | v0.6.1
+
+[Download Breakpoint.zip](https://github.com/abdulrahman826/Breakpoint/releases/latest/download/Breakpoint.zip). Extract and open Breakpoint/index.html. Both the main application and study.html now open the same learning library. Keep launch.js beside index.html. The local server uses the synchronized Breakpoint-Learning folder. The separate classroom demo retains its own entry point.
+
+build.mjs assembles the demo before wiring src/launch.js into the main entry. Normal visits use location.replace to open study.html with the existing query and fragment. The Classic workbench link uses index.html?classic, and the earlier #ac and #gearbox links keep their original destinations. No learner data is migrated. Preserve the browser, profile, location and port for saved progress.
+
+Run npm run build and node classroom/portable-academy.cjs against dist or pass the extracted Breakpoint directory. Verify the library, direct engine link, Classic, studio returns, and Skip. Classic test suites must opt in through ?classic. Publish the main archive as Breakpoint.zip for the stable download URL.
+
+## Simpler lessons and updated machines
 
 See [the new checkpoint](11-lessons-and-models.md) for Foundation, Skip, and the induction motor and motorcycle engine. The [learning download](https://github.com/abdulrahman826/Breakpoint/releases/tag/v0.6.0-learning) opens at study.html. Use the existing browser profile and origin to retain local progress.
 

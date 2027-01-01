@@ -27,7 +27,16 @@ const { chromium } = require("playwright"),
   };
   page.setDefaultTimeout(15000);
   try {
-    await page.goto(pathToFileURL(root + "/index.html").href + "#ac");
+    const entry = pathToFileURL(root + "/index.html").href;
+    await page.goto(entry);
+    await page.waitForSelector(".tiles");
+    assert.equal(await page.locator(".tiles > a").count(), 17);
+    await page.getByText("Classic workbench", { exact: true }).click();
+    await page.waitForSelector('[data-do="openCourse"]');
+    await page.goto(entry + "?machine=engine");
+    await page.waitForSelector(".intro");
+    assert.match(await page.innerText(".intro"), /motorcycle/i);
+    await page.goto(entry + "#ac");
     await click("openCourse");
     await page.waitForSelector(".intro");
     assert.match(await page.innerText(".intro"), /air conditioner/i);

@@ -9,7 +9,7 @@ const { chromium } = require("playwright"),
   try {
     const ctx = await browser.newContext({ offline: true });
     const page = await ctx.newPage(),
-      url = pathToFileURL(process.cwd() + "/dist/index.html").href;
+      url = pathToFileURL(process.cwd() + "/dist/index.html").href + "?classic";
     const issues = [];
     page.on("pageerror", (e) => issues.push(e.message));
     await page.goto(url);

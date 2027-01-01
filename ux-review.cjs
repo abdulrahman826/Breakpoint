@@ -12,7 +12,7 @@ const { chromium } = require("playwright"),
       viewport: { width: 1280, height: 720 },
     });
     p.on("pageerror", console.error);
-    await p.goto(pathToFileURL(process.cwd() + "/dist/index.html").href);
+    await p.goto(pathToFileURL(process.cwd() + "/dist/index.html").href + "?classic");
     await p.waitForSelector("#spread");
     async function check(name) {
       await p.waitForTimeout(250);

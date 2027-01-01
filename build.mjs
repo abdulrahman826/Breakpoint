@@ -316,6 +316,16 @@ fs.copyFileSync("ac/integrated.html", "dist/ac.html");
   caseFrom,
   validate,
 );
+// Leave the standalone classroom demo's entry point untouched.
+const classic = read("src/index.html").toString();
+const entry = classic.replace(
+  /<script defer src="catalog\.js"><\/script>\s*<script defer src="app\.js"><\/script>/,
+  '<script defer src="launch.js"></script>',
+);
+if (entry === classic) throw Error("Missing workbench scripts in entry template");
+fs.writeFileSync("dist/index.html", entry);
+fs.copyFileSync("src/launch.js", "dist/launch.js");
+
 (await import("./classroom/academy.mjs")).academy(
   result,
   skills,

@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { pathToFileURL } = require("node:url");
 const { join } = require("node:path");
-const url = pathToFileURL(join(__dirname, "dist/index.html")).href;
+const url = pathToFileURL(join(__dirname, "dist/index.html")).href + "?classic";
 async function qa() {
   const b = await chromium.launch({
     channel: "chrome",

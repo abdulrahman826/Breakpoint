@@ -1,6 +1,6 @@
 # Breakpoint | Start here
 
-Open the [student and instructor guide](../guide.html) for feature instructions. Read [simpler lessons and model changes](11-lessons-and-models.md). Start with the [17-machine learning library](10-learning-library.md) and [current checkpoint](STATUS.md). Build with npm run build after npm ci. Open dist/study.html and verify with npm run test:academy. The [single-machine course](09-gearbox-course.md) documents the original teaching design.
+Open the [student and instructor guide](../guide.html) for feature instructions. Read [simpler lessons and model changes](11-lessons-and-models.md). Start with the [17-machine learning library](10-learning-library.md) and [current checkpoint](STATUS.md). Build with npm run build after npm ci. Open dist/index.html and verify with npm run test:academy. The [single-machine course](09-gearbox-course.md) documents the original teaching design.
 
 Read the live repository before editing. These notes preserve decisions, not a replacement for current owner instructions. A new maintainer should first reproduce the app and understand what already works.
 

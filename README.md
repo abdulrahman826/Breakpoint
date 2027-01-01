@@ -1,8 +1,10 @@
 # Breakpoint engineering lab
 
-**[Download Breakpoint Learning for all 17 machines](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.6.0-learning/Breakpoint-Learning.zip)** · [Guide and screenshots](memory/11-lessons-and-models.md)
+**[Download Breakpoint](https://github.com/abdulrahman826/Breakpoint/releases/latest/download/Breakpoint.zip)** | [Guide](https://github.com/abdulrahman826/Breakpoint/releases/latest/download/guide.html) | [Screenshots](memory/11-lessons-and-models.md)
 
-Extract the whole ZIP and open **Breakpoint-Learning/study.html** in Chrome. Choose How to use for the [step-by-step guide](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.6.0-learning/guide.html) or open guide.html offline. Pick a machine to learn, explore, practise, diagnose or take an assessment. The classic workbench remains in index.html with a direct course button. Each edition has local profiles. To build from source run npm ci and npm run build, open dist/study.html and run npm run test:academy.
+Extract the complete ZIP and open **Breakpoint/index.html** in Chrome. Choose a machine to learn, explore, practise, diagnose or take an assessment. Skip saves a reminder in Progress. Try the induction motor or four-stroke motorcycle engine for detailed cutaways. Existing study.html links still work. Select Classic workbench in the library for earlier repair exercises and profiles.
+
+To build from source, run npm ci and npm run build. Open dist/index.html and run npm run test:academy.
 
 ## Earlier editions
 
@@ -12,15 +14,9 @@ Extract the whole ZIP and open **Breakpoint-Learning/study.html** in Chrome. Cho
 
 [Download the four-machine classroom demo](https://github.com/abdulrahman826/Breakpoint/releases/download/v0.2.0-demo/Breakpoint-Demo.zip) or [read the handover](memory/README.md). Extract the ZIP, open Breakpoint-Demo/index.html and choose Guided lesson. The demo adds a teaching motor, four-stroke motorcycle engine and guided lessons across all four machines. Build it with npm ci then npm run demo using desktop Chrome. Run npm run test:demo after building.
 
-## Full library
+## Classic workbench
 
-An offline prototype with 16 machines and 80 diagnostic cases. The workbench includes 186 selectable parts in the planetary gearbox and 111 in the split air conditioner.
-
-[Download the runnable lab](https://github.com/abdulrahman826/Breakpoint/releases/latest/download/Breakpoint.zip)
-
-## Running the lab
-
-Extract all of Breakpoint.zip into one folder, then open Breakpoint/index.html in current desktop Chrome. Keep the models, views, fonts and scripts together. No installer, login or internet connection is required. This repository contains the source for the lab.
+Open Classic workbench from the main library to use the earlier 16-machine workshop. The instructions below refer to Classic.
 
 Use Library to select a machine. Drag to rotate, zoom with the wheel, click a labelled group or use Parts to search. Use Isolate part for an unobstructed view. Explode separates available groups. Motion, section views and disassembly depend on the asset.
 
